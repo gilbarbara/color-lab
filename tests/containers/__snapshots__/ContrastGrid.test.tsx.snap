@@ -123,7 +123,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         0
       </div>
@@ -133,7 +133,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         13
       </div>
@@ -143,7 +143,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         24
       </div>
@@ -153,7 +153,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         37
       </div>
@@ -235,7 +235,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         0
       </div>
@@ -254,7 +254,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         8
       </div>
@@ -264,7 +264,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         19
       </div>
@@ -274,7 +274,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         32
       </div>
@@ -284,7 +284,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         44
       </div>
@@ -356,7 +356,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         11
       </div>
@@ -366,7 +366,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         0
       </div>
@@ -385,7 +385,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         10
       </div>
@@ -395,7 +395,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         22
       </div>
@@ -405,7 +405,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         34
       </div>
@@ -477,7 +477,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         21
       </div>
@@ -487,7 +487,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         17
       </div>
@@ -497,7 +497,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         8
       </div>
@@ -516,7 +516,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         11
       </div>
@@ -526,7 +526,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         23
       </div>
@@ -536,7 +536,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         36
       </div>
@@ -598,7 +598,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         33
       </div>
@@ -608,7 +608,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         28
       </div>
@@ -618,7 +618,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         20
       </div>
@@ -628,7 +628,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         9
       </div>
@@ -647,7 +647,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         11
       </div>
@@ -657,7 +657,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         24
       </div>
@@ -667,7 +667,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         37
       </div>
@@ -719,7 +719,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         44
       </div>
@@ -729,7 +729,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         40
       </div>
@@ -739,7 +739,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         31
       </div>
@@ -749,7 +749,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         21
       </div>
@@ -759,7 +759,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         9
       </div>
@@ -778,7 +778,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         12
       </div>
@@ -788,7 +788,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         25
       </div>
@@ -798,7 +798,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         36
       </div>
@@ -860,7 +860,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         43
       </div>
@@ -870,7 +870,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         33
       </div>
@@ -880,7 +880,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         21
       </div>
@@ -890,7 +890,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         10
       </div>
@@ -909,7 +909,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         12
       </div>
@@ -919,7 +919,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         24
       </div>
@@ -929,7 +929,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         33
       </div>
@@ -939,7 +939,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         38
       </div>
@@ -1001,7 +1001,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         35
       </div>
@@ -1011,7 +1011,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         23
       </div>
@@ -1021,7 +1021,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         11
       </div>
@@ -1040,7 +1040,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         11
       </div>
@@ -1050,7 +1050,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         20
       </div>
@@ -1060,7 +1060,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         25
       </div>
@@ -1132,7 +1132,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         35
       </div>
@@ -1142,7 +1142,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         24
       </div>
@@ -1152,7 +1152,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         10
       </div>
@@ -1171,7 +1171,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         8
       </div>
@@ -1181,7 +1181,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         13
       </div>
@@ -1263,7 +1263,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         34
       </div>
@@ -1273,7 +1273,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         21
       </div>
@@ -1283,7 +1283,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         8
       </div>
@@ -1302,7 +1302,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         0
       </div>
@@ -1384,7 +1384,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         40
       </div>
@@ -1394,7 +1394,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         27
       </div>
@@ -1404,7 +1404,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         15
       </div>
@@ -1414,7 +1414,7 @@ exports[`ContrastGrid > Render > render correctly > grid 1`] = `
         data-state="fail"
         data-testid="ContrastGrid-Cell"
         role="cell"
-        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 4px, transparent 4px 8px);"
+        style="background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 4px, transparent 4px, transparent 8px);"
       >
         0
       </div>

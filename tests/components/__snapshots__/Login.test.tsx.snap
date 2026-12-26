@@ -14,7 +14,7 @@ exports[`Login > Render > renders modal when open 1`] = `
   tabindex="-1"
 >
   <div
-    style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+    style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
   >
     <button
       aria-label="Dismiss"
@@ -336,7 +336,7 @@ exports[`Login > Render > renders modal when open 1`] = `
     </div>
   </div>
   <div
-    style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+    style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
   >
     <button
       aria-label="Dismiss"

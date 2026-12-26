@@ -93,42 +93,42 @@ exports[`ColorCharts/LightnessChart > renders correctly 1`] = `
           aria-expanded="false"
           aria-label="Step 50: lightness 97%"
           class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-secondary ring-1 ring-content1 transition-transform hover:scale-150"
-          style="left: 0%; top: 7.700000000000003%;"
+          style="left: 0%; top: 7.7%;"
           type="button"
         />
         <button
           aria-expanded="false"
           aria-label="Step 100: lightness 93%"
           class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-secondary ring-1 ring-content1 transition-transform hover:scale-150"
-          style="left: 10%; top: 10.902199999999997%;"
+          style="left: 10%; top: 10.9022%;"
           type="button"
         />
         <button
           aria-expanded="false"
           aria-label="Step 200: lightness 88%"
           class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-secondary ring-1 ring-content1 transition-transform hover:scale-150"
-          style="left: 20%; top: 15.585800000000006%;"
+          style="left: 20%; top: 15.5858%;"
           type="button"
         />
         <button
           aria-expanded="false"
           aria-label="Step 300: lightness 82%"
           class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-secondary ring-1 ring-content1 transition-transform hover:scale-150"
-          style="left: 30%; top: 21.05870000000001%;"
+          style="left: 30%; top: 21.0587%;"
           type="button"
         />
         <button
           aria-expanded="false"
           aria-label="Step 400: lightness 75%"
           class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-secondary ring-1 ring-content1 transition-transform hover:scale-150"
-          style="left: 40%; top: 27.116599999999995%;"
+          style="left: 40%; top: 27.1166%;"
           type="button"
         />
         <button
           aria-expanded="false"
           aria-label="Step 500: lightness 68%"
           class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-secondary ring-1 ring-content1 transition-transform hover:scale-150"
-          style="left: 50%; top: 33.65150000000001%;"
+          style="left: 50%; top: 33.6515%;"
           type="button"
         />
         <button
@@ -149,14 +149,14 @@ exports[`ColorCharts/LightnessChart > renders correctly 1`] = `
           aria-expanded="false"
           aria-label="Step 800: lightness 44%"
           class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-secondary ring-1 ring-content1 transition-transform hover:scale-150"
-          style="left: 80%; top: 55.509800000000006%;"
+          style="left: 80%; top: 55.5098%;"
           type="button"
         />
         <button
           aria-expanded="false"
           aria-label="Step 900: lightness 35%"
           class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-secondary ring-1 ring-content1 transition-transform hover:scale-150"
-          style="left: 90%; top: 63.42079999999999%;"
+          style="left: 90%; top: 63.4208%;"
           type="button"
         />
         <button

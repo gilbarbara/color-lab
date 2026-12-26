@@ -30,7 +30,7 @@ exports[`ReorderColors > Render > renders the popover 1`] = `
     <li
       class="flex cursor-grab items-center gap-2 rounded-medium px-1 py-1.5 select-none has-[button:focus]:bg-default-100 has-[button:focus]:ring-2 has-[button:focus]:ring-focus hover:bg-default-100 active:cursor-grabbing"
       draggable="false"
-      style="z-index: unset; transform: none; -webkit-user-select: none; user-select: none; touch-action: pan-x;"
+      style="z-index: unset; transform: none; user-select: none; touch-action: pan-x;"
     >
       <button
         aria-describedby="_r_6_"
@@ -64,7 +64,7 @@ exports[`ReorderColors > Render > renders the popover 1`] = `
     <li
       class="flex cursor-grab items-center gap-2 rounded-medium px-1 py-1.5 select-none has-[button:focus]:bg-default-100 has-[button:focus]:ring-2 has-[button:focus]:ring-focus hover:bg-default-100 active:cursor-grabbing"
       draggable="false"
-      style="z-index: unset; transform: none; -webkit-user-select: none; user-select: none; touch-action: pan-x;"
+      style="z-index: unset; transform: none; user-select: none; touch-action: pan-x;"
     >
       <button
         aria-describedby="_r_6_"
@@ -98,7 +98,7 @@ exports[`ReorderColors > Render > renders the popover 1`] = `
     <li
       class="flex cursor-grab items-center gap-2 rounded-medium px-1 py-1.5 select-none has-[button:focus]:bg-default-100 has-[button:focus]:ring-2 has-[button:focus]:ring-focus hover:bg-default-100 active:cursor-grabbing"
       draggable="false"
-      style="z-index: unset; transform: none; -webkit-user-select: none; user-select: none; touch-action: pan-x;"
+      style="z-index: unset; transform: none; user-select: none; touch-action: pan-x;"
     >
       <button
         aria-describedby="_r_6_"

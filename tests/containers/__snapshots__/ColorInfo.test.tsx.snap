@@ -17,7 +17,7 @@ exports[`ColorInfo > Render > renders correctly 1`] = `
   tabindex="-1"
 >
   <div
-    style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+    style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
   >
     <button
       aria-label="Dismiss"
@@ -235,14 +235,14 @@ exports[`ColorInfo > Render > renders correctly 1`] = `
           </p>
           <div
             class="grid items-end gap-1 justify-center"
-            style="grid-template-columns: repeat(11, minmax(0, 32px)); height: 192px;"
+            style="grid-template-columns: repeat(11, minmax(0px, 32px)); height: 192px;"
           >
             <button
               aria-label="Step 50, chroma 0.015"
               aria-pressed="false"
               class="w-full rounded-t-sm transition-opacity cursor-pointer hover:opacity-100"
               data-testid="ColorInfo-ChromaDistributionChart-Bar"
-              style="background-color: oklch(0.97 0.0155 270); height: max(4px, 9.50920245398773%);"
+              style="background-color: oklch(0.97 0.0155 270); height: max(4px, 9.5092%);"
               type="button"
             />
             <button
@@ -250,7 +250,7 @@ exports[`ColorInfo > Render > renders correctly 1`] = `
               aria-pressed="false"
               class="w-full rounded-t-sm transition-opacity cursor-pointer hover:opacity-100"
               data-testid="ColorInfo-ChromaDistributionChart-Bar"
-              style="background-color: oklch(0.94603 0.02811 270); height: max(4px, 17.245398773006134%);"
+              style="background-color: oklch(0.94603 0.02811 270); height: max(4px, 17.2454%);"
               type="button"
             />
             <button
@@ -258,7 +258,7 @@ exports[`ColorInfo > Render > renders correctly 1`] = `
               aria-pressed="false"
               class="w-full rounded-t-sm transition-opacity cursor-pointer hover:opacity-100"
               data-testid="ColorInfo-ChromaDistributionChart-Bar"
-              style="background-color: oklch(0.9022 0.05169 270); height: max(4px, 31.71165644171779%);"
+              style="background-color: oklch(0.9022 0.05169 270); height: max(4px, 31.7117%);"
               type="button"
             />
             <button
@@ -266,7 +266,7 @@ exports[`ColorInfo > Render > renders correctly 1`] = `
               aria-pressed="false"
               class="w-full rounded-t-sm transition-opacity cursor-pointer hover:opacity-100"
               data-testid="ColorInfo-ChromaDistributionChart-Bar"
-              style="background-color: oklch(0.84544 0.08324 270); height: max(4px, 51.06748466257668%);"
+              style="background-color: oklch(0.84544 0.08324 270); height: max(4px, 51.0675%);"
               type="button"
             />
             <button
@@ -274,7 +274,7 @@ exports[`ColorInfo > Render > renders correctly 1`] = `
               aria-pressed="false"
               class="w-full rounded-t-sm transition-opacity cursor-pointer hover:opacity-100"
               data-testid="ColorInfo-ChromaDistributionChart-Bar"
-              style="background-color: oklch(0.77823 0.12212 270); height: max(4px, 74.920245398773%);"
+              style="background-color: oklch(0.77823 0.12212 270); height: max(4px, 74.9202%);"
               type="button"
             />
             <button
@@ -322,13 +322,13 @@ exports[`ColorInfo > Render > renders correctly 1`] = `
               aria-pressed="false"
               class="w-full rounded-t-sm transition-opacity cursor-pointer hover:opacity-100"
               data-testid="ColorInfo-ChromaDistributionChart-Bar"
-              style="background-color: oklch(0.2 0.13168 270); height: max(4px, 80.78527607361963%);"
+              style="background-color: oklch(0.2 0.13168 270); height: max(4px, 80.7853%);"
               type="button"
             />
           </div>
           <div
             class="grid gap-1 mt-2 justify-center"
-            style="grid-template-columns: repeat(11, minmax(0, 32px));"
+            style="grid-template-columns: repeat(11, minmax(0px, 32px));"
           >
             <span
               class="text-center text-[10px] tabular-nums text-foreground-500"
@@ -2193,7 +2193,7 @@ exports[`ColorInfo > Render > renders correctly 1`] = `
     </div>
   </div>
   <div
-    style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+    style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
   >
     <button
       aria-label="Dismiss"

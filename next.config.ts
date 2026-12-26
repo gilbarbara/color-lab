@@ -24,6 +24,9 @@ const REQUIRED_FIREBASE_ENV = [
 
 const nextConfig: NextConfig = {
   agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
   output: 'standalone',
   outputFileTracingRoot: ROOT,
   env: {

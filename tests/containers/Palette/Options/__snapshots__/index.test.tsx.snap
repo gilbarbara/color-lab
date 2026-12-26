@@ -48,7 +48,7 @@ exports[`Options > Render > renders default state 1`] = `
               aria-hidden="true"
               data-a11y-ignore="aria-hidden-focus"
               data-testid="hidden-select-container"
-              style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+              style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
             >
               <label>
                 <select
@@ -173,7 +173,7 @@ exports[`Options > Render > renders default state 1`] = `
               aria-hidden="true"
               data-a11y-ignore="aria-hidden-focus"
               data-testid="hidden-select-container"
-              style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+              style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
             >
               <label>
                 <select
@@ -397,7 +397,7 @@ exports[`Options > Render > renders default state 1`] = `
                 <div
                   class="h-full absolute bg-foreground"
                   data-slot="filler"
-                  style="left: 0%; width: 47.05882352941176%;"
+                  style="left: 0%; width: 47.0588%;"
                 />
                 <div
                   aria-label="Slider thumb 1"
@@ -406,10 +406,10 @@ exports[`Options > Render > renders default state 1`] = `
                   data-slot="thumb"
                   index="0"
                   orientation="horizontal"
-                  style="position: absolute; left: 47.05882352941176%; transform: translate(-50%, -50%); touch-action: none;"
+                  style="position: absolute; left: 47.0588%; transform: translate(-50%, -50%); touch-action: none;"
                 >
                   <div
-                    style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                    style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
                   >
                     <input
                       aria-describedby=""
@@ -522,7 +522,7 @@ exports[`Options > Render > renders default state 1`] = `
                   style="position: absolute; left: 97.9%; transform: translate(-50%, -50%); touch-action: none;"
                 >
                   <div
-                    style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                    style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
                   >
                     <input
                       aria-describedby=""
@@ -745,7 +745,7 @@ exports[`Options > Render > renders with saturationOverride enabled 1`] = `
               aria-hidden="true"
               data-a11y-ignore="aria-hidden-focus"
               data-testid="hidden-select-container"
-              style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+              style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
             >
               <label>
                 <select
@@ -871,7 +871,7 @@ exports[`Options > Render > renders with saturationOverride enabled 1`] = `
               aria-hidden="true"
               data-a11y-ignore="aria-hidden-focus"
               data-testid="hidden-select-container"
-              style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+              style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
             >
               <label>
                 <select
@@ -1095,7 +1095,7 @@ exports[`Options > Render > renders with saturationOverride enabled 1`] = `
                 <div
                   class="h-full absolute bg-foreground"
                   data-slot="filler"
-                  style="left: 0%; width: 47.05882352941176%;"
+                  style="left: 0%; width: 47.0588%;"
                 />
                 <div
                   aria-label="Slider thumb 1"
@@ -1104,10 +1104,10 @@ exports[`Options > Render > renders with saturationOverride enabled 1`] = `
                   data-slot="thumb"
                   index="0"
                   orientation="horizontal"
-                  style="position: absolute; left: 47.05882352941176%; transform: translate(-50%, -50%); touch-action: none;"
+                  style="position: absolute; left: 47.0588%; transform: translate(-50%, -50%); touch-action: none;"
                 >
                   <div
-                    style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                    style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
                   >
                     <input
                       aria-describedby=""
@@ -1219,7 +1219,7 @@ exports[`Options > Render > renders with saturationOverride enabled 1`] = `
                   style="position: absolute; left: 50%; transform: translate(-50%, -50%); touch-action: none;"
                 >
                   <div
-                    style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                    style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
                   >
                     <input
                       aria-describedby=""
@@ -1443,7 +1443,7 @@ exports[`Options > Render > renders with variant and lock selected 1`] = `
               aria-hidden="true"
               data-a11y-ignore="aria-hidden-focus"
               data-testid="hidden-select-container"
-              style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+              style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
             >
               <label>
                 <select
@@ -1569,7 +1569,7 @@ exports[`Options > Render > renders with variant and lock selected 1`] = `
               aria-hidden="true"
               data-a11y-ignore="aria-hidden-focus"
               data-testid="hidden-select-container"
-              style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+              style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
             >
               <label>
                 <select
@@ -1793,7 +1793,7 @@ exports[`Options > Render > renders with variant and lock selected 1`] = `
                 <div
                   class="h-full absolute bg-foreground"
                   data-slot="filler"
-                  style="left: 0%; width: 47.05882352941176%;"
+                  style="left: 0%; width: 47.0588%;"
                 />
                 <div
                   aria-label="Slider thumb 1"
@@ -1802,10 +1802,10 @@ exports[`Options > Render > renders with variant and lock selected 1`] = `
                   data-slot="thumb"
                   index="0"
                   orientation="horizontal"
-                  style="position: absolute; left: 47.05882352941176%; transform: translate(-50%, -50%); touch-action: none;"
+                  style="position: absolute; left: 47.0588%; transform: translate(-50%, -50%); touch-action: none;"
                 >
                   <div
-                    style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                    style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
                   >
                     <input
                       aria-describedby=""
@@ -1918,7 +1918,7 @@ exports[`Options > Render > renders with variant and lock selected 1`] = `
                   style="position: absolute; left: 97.9%; transform: translate(-50%, -50%); touch-action: none;"
                 >
                   <div
-                    style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                    style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
                   >
                     <input
                       aria-describedby=""

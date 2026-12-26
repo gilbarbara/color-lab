@@ -345,7 +345,7 @@ exports[`pages/ApcaVsWcag > renders correctly 1`] = `
             />
             <div
               class="pointer-events-none absolute size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-black ring-2 ring-white/20 transition-transform group-focus-visible:scale-125 z-10"
-              style="left: 78.20231511888886%; top: 8.252964744844437%;"
+              style="left: 78.2023%; top: 8.25296%;"
             />
           </div>
           <div
@@ -386,13 +386,13 @@ exports[`pages/ApcaVsWcag > renders correctly 1`] = `
             </svg>
             <span
               class="absolute left-1.5 mt-1.5 rounded-sm bg-black/75 px-1.5 py-0.5 text-xs leading-none font-medium text-white whitespace-nowrap"
-              style="top: 53.92253959345463%;"
+              style="top: 53.9225%;"
             >
               WCAG flips
             </span>
             <span
               class="absolute left-1.5 mt-1.5 rounded-sm bg-black/75 px-1.5 py-0.5 text-xs leading-none font-medium text-white whitespace-nowrap"
-              style="top: 35.882524775278945%;"
+              style="top: 35.8825%;"
             >
               APCA flips
             </span>

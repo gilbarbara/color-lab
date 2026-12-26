@@ -31,8 +31,8 @@ describe('pages/ApcaVsWcag/panel', () => {
     const expected = lcToPointer(h, l, c);
     const actual = getThumbPosition();
 
-    expect(actual.x).toBeCloseTo(expected.x, 6);
-    expect(actual.y).toBeCloseTo(expected.y, 6);
+    expect(actual.x).toBeCloseTo(expected.x, 3);
+    expect(actual.y).toBeCloseTo(expected.y, 3);
   });
 
   it('puts neutrals on the left edge', () => {

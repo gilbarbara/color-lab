@@ -540,7 +540,7 @@ exports[`Preview > Render > renders collapsed 1`] = `
                         style="position: absolute; left: 33%; transform: translate(-50%, -50%); touch-action: none;"
                       >
                         <div
-                          style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                          style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
                         >
                           <input
                             aria-describedby=""
@@ -1297,7 +1297,7 @@ exports[`Preview > Render > renders expanded > controls 1`] = `
               style="position: absolute; left: 33%; transform: translate(-50%, -50%); touch-action: none;"
             >
               <div
-                style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
               >
                 <input
                   aria-describedby=""
@@ -1989,7 +1989,7 @@ exports[`Preview > Render > renders expanded 1`] = `
                         style="position: absolute; left: 33%; transform: translate(-50%, -50%); touch-action: none;"
                       >
                         <div
-                          style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                          style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
                         >
                           <input
                             aria-describedby=""
