@@ -211,14 +211,14 @@ importers:
         specifier: ^4.3.5
         version: 4.3.5
       '@transience/color-picker':
-        specifier: ^0.6.0
-        version: 0.6.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
+        specifier: ^0.7.0
+        version: 0.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
       '@wrksz/themes':
         specifier: ^2.1.2
         version: 2.1.2(next@16.5.3(@babel/core@7.29.7(supports-color@7.2.0))(@opentelemetry/api@1.10.0)(@playwright/test@1.66.1)(@types/node@24.19.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)
       colorizr:
-        specifier: ^5.1.1
-        version: 5.1.1
+        specifier: ^6.0.0
+        version: 6.0.0
       firebase:
         specifier: ^13.5.1
         version: 13.5.1(@types/react@19.3.4)(next@16.5.3(@babel/core@7.29.7(supports-color@7.2.0))(@opentelemetry/api@1.10.0)(@playwright/test@1.66.1)(@types/node@24.19.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)
@@ -3375,8 +3375,8 @@ packages:
     peerDependencies:
       '@testing-library/dom': '>=7.21.4'
 
-  '@transience/color-picker@0.6.0':
-    resolution: {integrity: sha512-asJP2SmupIjUO9mD648Si/anj56y6z7m483G+uyrODfbeh7dMsLmP0BbaIYCa3D1HC3oJiFw+ZdykF3KAl5+oA==}
+  '@transience/color-picker@0.7.0':
+    resolution: {integrity: sha512-WFIY9BHI/38vaLQ/Zbc++kb7zHpZczuB0uS6ONkWF265r/vTSQ9HtzSVhd/MN1vBmSJ01yGQ5sMNwzBc7rwzDg==}
     peerDependencies:
       react: 16.8 - 19
       react-dom: 16.8 - 19
@@ -3843,8 +3843,8 @@ packages:
     resolution: {integrity: sha512-1rXeuUUiGGrykh+CeBdu5Ie7OJwinCgQY0bc7GCRxy5xVHy+moaqkpL/jqQq0MtQOeYcrqEz4abc5f0KtU7W4A==}
     engines: {node: '>=12.5.0'}
 
-  colorizr@5.1.1:
-    resolution: {integrity: sha512-NK+aBGNcsFOfPMFzhbqYg07Cm/qNSUi90Wrddq6JyuTI88xSOt7aP5BTkPTrZPE4asXmxnTqo+lTGywtZ5ucvQ==}
+  colorizr@6.0.0:
+    resolution: {integrity: sha512-LSsC3vB/sR18SzkB9ywHvi2Pb+VHLlue6toMDdLI5OMaI7v0riseR1w7PkBqeu2UK0UlUeBRXb21qVT/NOVSVg==}
 
   comment-parser@1.4.9:
     resolution: {integrity: sha512-+2AvZKjJaNq9GQljm3tr0utwrig5BL+jgJGvz5rDpGKNIp+ojcRXWUwBbh/sGIi1QCprR6PsKFakub+w1v+4hQ==}
@@ -5190,8 +5190,8 @@ packages:
   tailwind-merge@3.4.0:
     resolution: {integrity: sha512-uSaO4gnW+b3Y2aWoWfFpX62vn2sR3skfhbjsEnaBI81WD1wBLlHZe5sWf0AqjksNdYTbGBEd0UasQMT3SNV15g==}
 
-  tailwind-merge@3.7.0:
-    resolution: {integrity: sha512-XPPUyAc+cvspz3lHTcR/QgPfW2A0lv/xQNIjX3HGhLR+Nq2lHaLq5MtTesHn8GUr3W3DguT2KT5x3NVgRtYwmA==}
+  tailwind-merge@3.7.3:
+    resolution: {integrity: sha512-mso1nJGehpi+6B8vjy21KqSBRiH07O2gTohSaf7TjbNTYRtT8CHqKJ+6IykDEhfE8e1UpKX7Cx5WjL3QI7jbrQ==}
 
   tailwind-variants@3.2.2:
     resolution: {integrity: sha512-Mi4kHeMTLvKlM98XPnK+7HoBPmf4gygdFmqQPaDivc3DpYS6aIY6KiG/PgThrGvii5YZJqRsPz0aPyhoFzmZgg==}
@@ -9485,13 +9485,13 @@ snapshots:
     dependencies:
       '@testing-library/dom': 10.4.2
 
-  '@transience/color-picker@0.6.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)':
+  '@transience/color-picker@0.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)':
     dependencies:
       clsx: 2.1.1
-      colorizr: 5.1.1
+      colorizr: 6.0.0
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      tailwind-merge: 3.7.0
+      tailwind-merge: 3.7.3
       tailwindcss: 4.3.5
 
   '@tybys/wasm-util@0.10.2':
@@ -9926,7 +9926,7 @@ snapshots:
       color-convert: 2.0.1
       color-string: 1.9.1
 
-  colorizr@5.1.1: {}
+  colorizr@6.0.0: {}
 
   comment-parser@1.4.9: {}
 
@@ -11465,7 +11465,7 @@ snapshots:
 
   tailwind-merge@3.4.0: {}
 
-  tailwind-merge@3.7.0: {}
+  tailwind-merge@3.7.3: {}
 
   tailwind-variants@3.2.2(tailwind-merge@3.4.0)(tailwindcss@4.3.5):
     dependencies:

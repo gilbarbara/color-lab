@@ -333,15 +333,14 @@ function parseOklchUrlValue(urlValue: string): OklchString | null {
 
   // Legacy URLs used 0-1 for lightness, new URLs use 0-100
   const l = rawL <= 1 ? rawL : rawL / 100;
-  const values = { l, c, h };
+  // Hand-edited URLs get the nearest valid color: hue wraps here and toOklch clamps
+  // chroma to P3. Only lightness outside 0..1 is rejected.
+  const values = { l, c, h: ((h % 360) + 360) % 360 };
 
   if (!isInRangeOklch(values) || !Number.isFinite(h)) {
     return null;
   }
 
-  // isInRangeOklch has no upper chroma bound and ignores hue; route through toOklch (parseCSS-
-  // backed) so out-of-gamut chroma / out-of-range hue are clamped or rejected here instead of throwing
-  // later inside colorizr's scale().
   try {
     return toOklch(formatOklch(values));
   } catch {
@@ -530,7 +529,7 @@ function reconcileLightnessBounds<T extends { maxLightness?: number; minLightnes
   return next;
 }
 
-/** Drop a `lock` that isn't one of the valid step keys for `steps` (colorizr ignores it anyway). */
+/** Drop a `lock` that isn't one of the valid step keys for `steps` (scale() throws on it). */
 function reconcileLock<T extends { lock?: number }>(options: T, steps: number): T {
   if (options.lock === undefined || getScaleStepKeys(steps).includes(options.lock)) {
     return options;

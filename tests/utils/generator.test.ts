@@ -461,6 +461,36 @@ describe('utils/generator', () => {
       expect(result.maxLightness).toBe(0.8);
     });
 
+    it('keeps a lock that is a valid step', () => {
+      const color = createColorEntry('Primary', CRIMSON);
+      const globalOptions = { ...getDefaultGlobalOptions(CRIMSON), lock: 400, steps: 9 };
+
+      expect(getEffectiveOptions(color, globalOptions).lock).toBe(400);
+    });
+
+    it('drops a global lock that is not a valid step', () => {
+      const color = createColorEntry('Primary', CRIMSON);
+      const globalOptions = { ...getDefaultGlobalOptions(CRIMSON), lock: 400, steps: 8 };
+
+      expect(getEffectiveOptions(color, globalOptions).lock).toBeUndefined();
+      expect(globalOptions.lock).toBe(400);
+    });
+
+    it('falls back to the global lock when the override is not a valid step', () => {
+      const color = createColorEntry('Primary', CRIMSON, { lock: 400 });
+      const globalOptions = { ...getDefaultGlobalOptions(CRIMSON), lock: 300, steps: 8 };
+
+      expect(getEffectiveOptions(color, globalOptions).lock).toBe(300);
+      expect(color.overrides).toEqual({ lock: 400 });
+    });
+
+    it('drops the lock when neither the override nor the global lock is a valid step', () => {
+      const color = createColorEntry('Primary', CRIMSON, { lock: 400 });
+      const globalOptions = { ...getDefaultGlobalOptions(CRIMSON), lock: 250, steps: 8 };
+
+      expect(getEffectiveOptions(color, globalOptions).lock).toBeUndefined();
+    });
+
     it('never includes group in the effective options (stays out of scale())', () => {
       const color = createColorEntry('Primary', CRIMSON, { steps: 15 }, 'brand');
       const globalOptions = getDefaultGlobalOptions(CRIMSON);

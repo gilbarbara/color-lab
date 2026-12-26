@@ -72,7 +72,7 @@ exports[`ColorCharts/ChromaChart > renders correctly 1`] = `
           <polyline
             class="text-foreground-400"
             fill="none"
-            points="0,88.69263373282666 10,80.81664717918737 20,68.43211049400759 30,52.472961122478814 40,32.61692487576731 50,8.14710610932475 60,5 70,17.075416544869917 80,29.67699503069277 90,42.761984799766154 100,56.290923706518555"
+            points="0,88.69263373282666 10,80.81664717918737 20,68.43211049400759 30,52.472961122478814 40,32.61692487576731 50,8.14710610932475 60,5 70,17.075416544869917 80,29.67699503069277 90,42.761984799766154 100,56.29421221864952"
             stroke="currentColor"
             stroke-dasharray="3 3"
             stroke-linecap="round"
@@ -83,7 +83,7 @@ exports[`ColorCharts/ChromaChart > renders correctly 1`] = `
           <polyline
             class="text-warning-500"
             fill="none"
-            points="0,88.69263373282666 10,80.81664717918737 20,68.43211049400759 30,52.47624963460976 40,32.61692487576731 50,11.452060800935389 60,11.452060800935389 70,17.07212803273896 80,29.67699503069277 90,42.761984799766154 100,56.290923706518555"
+            points="0,88.69263373282666 10,80.81664717918737 20,68.43211049400759 30,52.47624963460976 40,32.61692487576731 50,11.452060800935389 60,11.452060800935389 70,17.075416544869917 80,29.67699503069277 90,42.761984799766154 100,56.29421221864952"
             stroke="currentColor"
             stroke-linecap="round"
             stroke-linejoin="round"
@@ -154,7 +154,7 @@ exports[`ColorCharts/ChromaChart > renders correctly 1`] = `
           aria-expanded="false"
           aria-label="Step 700: chroma 0.237"
           class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-warning-500 ring-1 ring-content1 transition-transform hover:scale-150"
-          style="left: 70%; top: 17.0721%;"
+          style="left: 70%; top: 17.0754%;"
           type="button"
         />
         <button
@@ -175,7 +175,7 @@ exports[`ColorCharts/ChromaChart > renders correctly 1`] = `
           aria-expanded="false"
           aria-label="Step 950: chroma 0.118"
           class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-warning-500 ring-1 ring-content1 transition-transform hover:scale-150"
-          style="left: 100%; top: 56.2909%;"
+          style="left: 100%; top: 56.2942%;"
           type="button"
         />
       </div>

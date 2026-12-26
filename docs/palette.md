@@ -22,7 +22,7 @@ Technical reference for the multi-color palette system.
 ### Delimiters
 
 | Char | Purpose |
-|------|---------|
+| --- | --- |
 | `/` | Between colors |
 | `-` | Between name, value, options |
 | `_` | **Inside** a value only — between L, C, H in OKLCH, and between the components of a curve range/peak |
@@ -37,28 +37,28 @@ Technical reference for the multi-color palette system.
 
 OKLCH is the only format **emitted** by the encoder. Hex is **accepted on parse** for back-compat with shared/saved legacy URLs — converted to OKLCH on load via `urlToColorValue` in `src/utils/url.ts`. Legacy URLs are also canonicalised in the address bar on load — `useUrlSync` calls `window.history.replaceState(null, '', canonicalUrl)` so shared legacy links converge to the OKLCH form for everyone (no back-button pollution). See [Runtime Sync &amp; Identity](#runtime-sync--identity).
 
-| Format | URL Example | Parsed Value | Direction |
-|--------|-------------|--------------|-----------|
-| OKLCH | `64_0.142_329` | `oklch(64% 0.142 329)` | emit + parse |
-| Hex (legacy) | `FF0044` | `oklch(...)` (converted) | parse only |
+| Format       | URL Example    | Parsed Value             | Direction    |
+| ------------ | -------------- | ------------------------ | ------------ |
+| OKLCH        | `64_0.142_329` | `oklch(64% 0.142 329)`   | emit + parse |
+| Hex (legacy) | `FF0044`       | `oklch(...)` (converted) | parse only   |
 
 OKLCH lightness in URLs is a percentage (`64` = `64%`). The legacy `0_1` form (`0.64_0.142_329`) is still accepted by the parser.
 
 ### Option Keys
 
-| Short | Full Name          | Type     | Default      |
-|-------|--------------------|----------|--------------|
-| `i`   | steps              | number (3–20) | 11      |
-| `n`   | minLightness       | number (0–1) | 0.26     |
-| `x`   | maxLightness       | number (0–1) | 0.97     |
-| `f`   | lightnessCurve     | curve (0.1–5) | 1.3     |
-| `c`   | chromaCurve        | curve (0–1)  | 0        |
-| `h`   | hueShift           | curve (±90)  | 0        |
-| `s`   | saturation         | number (0–100) | (from color) |
-| `o`   | saturationOverride | boolean  | false        |
-| `m`   | mode               | `l`/`d`/`r` | `l` (light) |
-| `k`   | lock               | number   | -            |
-| `v`   | variant            | enum     | -            |
+| Short | Full Name          | Type            | Default       |
+| ----- | ------------------ | --------------- | ------------- |
+| `i`   | steps              | number (3–20)   | 11            |
+| `n`   | minLightness       | number (0–1)    | 0.26          |
+| `x`   | maxLightness       | number (0–1)    | 0.97          |
+| `f`   | lightnessCurve     | curve (0.1–5)   | 1.3           |
+| `c`   | chromaCurve        | curve (0–1)     | 0             |
+| `h`   | hueShift           | curve (±90)     | 0             |
+| `s`   | saturation         | number (0–100)  | (from color)  |
+| `o`   | saturationOverride | boolean         | false         |
+| `m`   | mode               | `l`/`d`/`r`     | `l` (light)   |
+| `k`   | lock               | number          | -             |
+| `v`   | variant            | enum            | -             |
 | `g`   | group              | `b`/`n`/`s`/`d` | - (ungrouped) |
 
 All keys except `s` and `o` are valid in both places they can appear: the query string (global) and a color segment (per-color override). `s`/`o` are query-only — saturation is palette-wide, so `ColorOverrides` has no such key and a `s:` chunk in a color segment is ignored.
@@ -73,19 +73,17 @@ All keys except `s` and `o` are valid in both places they can appear: the query 
 
 **Curve values (`f`, `c`, `h`)** — all three accept the same three shapes; the shape carries the UI mode (Simple vs Split / movable peak):
 
-| Shape | URL form | Example | Parses to |
-|-------|----------|---------|-----------|
-| scalar | `NUMBER` | `f=1.8` | `number` (Simple) |
-| range | `LOW_HIGH` | `h=0.2_0.8` | `ScaleRange` (Split) |
-| peak | `pAMOUNT_PEAK` | `c=p0.3_0.5` | `ScaleChromaPeak` (**`c` only**) |
+| Shape  | URL form       | Example      | Parses to                        |
+| ------ | -------------- | ------------ | -------------------------------- |
+| scalar | `NUMBER`       | `f=1.8`      | `number` (Simple)                |
+| range  | `LOW_HIGH`     | `h=0.2_0.8`  | `ScaleRange` (Split)             |
+| peak   | `pAMOUNT_PEAK` | `c=p0.3_0.5` | `ScaleChromaPeak` (**`c` only**) |
 
 For `h` (hueShift), a scalar means symmetric drift. See `serializeCurveOptionValue` / the curve parser in `../src/utils/url.ts`.
 
-`g` rides in the same chunk but is **not a scale option**: it is organizational metadata
-(see [Color Groups](#color-groups)), parsed by `parseGroup` and never routed through
-`OPTION_KEYS` or fed to `scale()`. An unknown code parses as ungrouped.
+`g` rides in the same chunk but is **not a scale option**: it is organizational metadata (see [Color Groups](#color-groups)), parsed by `parseGroup` and never routed through `OPTION_KEYS` or fed to `scale()`. An unknown code parses as ungrouped.
 
-Out-of-range and unparseable values are dropped silently rather than clamped, so a hand-edited URL can never put type-violating state into the store.
+Out-of-range and unparseable options are dropped silently rather than clamped, so a hand-edited URL can never put type-violating state into the store. Color values are more lenient: hue wraps to 0–360 and chroma clamps to the P3 gamut, while lightness outside 0–100% drops the color.
 
 ### URL Examples
 
@@ -138,11 +136,11 @@ Out-of-range and unparseable values are dropped silently rather than clamped, so
 
 ```typescript
 interface ColorEntry {
-  group?: ColorGroup;               // 'brand' | 'neutral' | 'semantic' | 'decorative'
-  id: string;                       // UUID, assigned on creation
+  group?: ColorGroup; // 'brand' | 'neutral' | 'semantic' | 'decorative'
+  id: string; // UUID, assigned on creation
   name: string;
   overrides?: Partial<ScaleOptions>;
-  value: OklchString;               // branded; minted only via toOklch()
+  value: OklchString; // branded; minted only via toOklch()
 }
 ```
 
@@ -154,7 +152,7 @@ Storage invariant is enforced at the type level. `OklchString` is a branded `str
 type OklchString = string & { readonly __brand: 'OklchString' };
 ```
 
-The only constructor is `toOklch(value: string): OklchString` in `src/utils/color.ts`, which validates via `parseCSS` (throws on invalid input) and canonicalises via `formatCSS({ format: 'oklch' })`. Every write to `ColorEntry.value` flows through `toOklch()` — `addColor`, `createPalette`, the URL parser (`urlToColorValue`), and the in-app color edit handlers all wrap their inputs at the boundary. Direct `as OklchString` casts are a code smell.
+The only constructor is `toOklch(value: string): OklchString` in `src/utils/color.ts`, which validates via `isValidColor` (throws on invalid or out-of-range input), clamps chroma to the P3 gamut, and canonicalises via `formatOklch`. Every write to `ColorEntry.value` flows through `toOklch()` — `addColor`, `createPalette`, the URL parser (`urlToColorValue`), and the in-app color edit handlers all wrap their inputs at the boundary. Direct `as OklchString` casts are a code smell.
 
 ### GlobalScaleOptions
 
@@ -167,7 +165,7 @@ interface GlobalScaleOptions extends ScaleOptions {
   maxLightness: number;
   minLightness: number;
   saturation: number;
-  saturationOverride: boolean;      // If false, use color's natural saturation
+  saturationOverride: boolean; // If false, use color's natural saturation
   steps: number;
 }
 ```
@@ -176,7 +174,7 @@ interface GlobalScaleOptions extends ScaleOptions {
 
 ```typescript
 interface GeneratorState {
-  colors: ColorEntry[];             // 1-10 colors
+  colors: ColorEntry[]; // 1-10 colors
   globalOptions: GlobalScaleOptions;
 }
 ```
@@ -236,7 +234,7 @@ Components never read `generatorStore` directly — always via `useGenerator`.
 
 `generatorUrl` is the exception: it serializes every color, so it genuinely depends on `colors`.
 
-`COLOR_PROJECTIONS` and `COMPUTED_DEPS` in that file are the source of truth for which keys exist and what each subscribes to — read them rather than a list here. A component that needs the colors only *at click time*, never to render, should skip the subscription entirely and read them from `useGeneratorStoreApi().getState()`, as `AddColor` and `ReorderColors` do.
+`COLOR_PROJECTIONS` and `COMPUTED_DEPS` in that file are the source of truth for which keys exist and what each subscribes to — read them rather than a list here. A component that needs the colors only _at click time_, never to render, should skip the subscription entirely and read them from `useGeneratorStoreApi().getState()`, as `AddColor` and `ReorderColors` do.
 
 ### Active color tracking
 
@@ -295,7 +293,7 @@ Called once alongside `useUrlSync`; owns the `?id=` query only (colors are `useU
 ### `../src/utils/generator.ts`
 
 | Function | Purpose |
-|----------|---------|
+| --- | --- |
 | `createPalette(color?)` | Create fresh palette (random color if none) |
 | `filterColorsByGroups(colors, groups)` | Narrow colors to the selected groups (empty selection = all; ungrouped excluded otherwise) |
 | `getUsedGroups(colors)` | Distinct groups present in the palette, in `COLOR_GROUPS` key order |
@@ -317,7 +315,7 @@ Enforces `MAX_COLORS` (defined in `../src/config/globals.tsx`, imported here —
 ### `src/utils/url.ts`
 
 | Function | Purpose |
-|----------|---------|
+| --- | --- |
 | `serializePaletteToUrl(state)` | `GeneratorState` → structural URL path + global-options query (OKLCH-only output) |
 | `parsePaletteFromUrl(url)` | URL string → `ParsedPalette \| null` (accepts hex on parse for back-compat) |
 | `getPaletteIdFromUrl(search)` | Extract `id` from query string (`null` if absent) |
@@ -351,7 +349,7 @@ An optional organizational label on a color — `brand`, `neutral`, `semantic`, 
 
 **Assignment** happens in `ColorGroupMenu`, which renders on two surfaces — the sidebar color card (`ColorList/ColorActions.tsx`) and the palette scale row (`Palette/Scale.tsx`) — discriminated by a `source` prop for analytics. Re-picking the current group, or picking `None`, unassigns. The group is palette state: it lives on `ColorEntry.group` and round-trips through the URL as `g:{code}`.
 
-**Filtering** is a *view lens*, not a selection. `appStore.groupFilter` (a `ColorGroup[]`, in-memory only — never persisted, so a reload starts at "All") is toggled by the chips in `Palette/GroupToolbar.tsx`, which only renders groups actually in use. `useGroupFilteredColors` applies it to `Palette/Grid` and `Palette/List`. Nothing else reads it: **Export All, Share, and the sidebar color list always act on the whole palette.**
+**Filtering** is a _view lens_, not a selection. `appStore.groupFilter` (a `ColorGroup[]`, in-memory only — never persisted, so a reload starts at "All") is toggled by the chips in `Palette/GroupToolbar.tsx`, which only renders groups actually in use. `useGroupFilteredColors` applies it to `Palette/Grid` and `Palette/List`. Nothing else reads it: **Export All, Share, and the sidebar color list always act on the whole palette.**
 
 The filter drops back to "All" on: a reload, New Palette (`clearPalette`), **adding a color**, and **loading a different palette**. The last two go through `appStore.resetGroupFilter()`:
 
@@ -363,7 +361,7 @@ The filter drops back to "All" on: a reload, New Palette (`clearPalette`), **add
 The filter also self-heals in two layers, because a group can vanish from the palette (its last color was unassigned or removed) while the filter still names it:
 
 - `useGroupFilteredColors` intersects the filter with the used groups, so an all-vanished filter collapses back to "show all" instead of rendering an empty view the user can't recover from (the chip is already gone).
-- `useGroupFilterSync` (called in `Generator`, alongside the other sync hooks) then *retires* the dead group from `appStore` via `pruneGroupFilter`. Without it, re-assigning that group to any color would silently re-apply a filter the user believes they cleared. It lives in `Generator` rather than `GroupToolbar` because the toolbar unmounts in the preview view, which would leave the filter unpruned.
+- `useGroupFilterSync` (called in `Generator`, alongside the other sync hooks) then _retires_ the dead group from `appStore` via `pruneGroupFilter`. Without it, re-assigning that group to any color would silently re-apply a filter the user believes they cleared. It lives in `Generator` rather than `GroupToolbar` because the toolbar unmounts in the preview view, which would leave the filter unpruned.
 
 ---
 

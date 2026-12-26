@@ -1,9 +1,9 @@
 import { useSetState } from '@gilbarbara/hooks';
 import { Input } from '@heroui/react';
 import { type ColorMode } from '@transience/color-picker';
-import { convertCSS } from 'colorizr';
+import { convertCSS, isValidColor } from 'colorizr';
 
-import { formatOklch, isValidColorValue } from '~/utils/color';
+import { formatOklch } from '~/utils/color';
 
 interface ColorInputProps {
   color: string;
@@ -59,7 +59,12 @@ export default function ColorInput(props: ColorInputProps) {
       return;
     }
 
-    if (isValidColorValue(trimmed)) {
+    // A valid color, but toOklch drops its alpha and would store black
+    if (trimmed.toLowerCase() === 'transparent') {
+      return;
+    }
+
+    if (isValidColor(trimmed)) {
       onChange(trimmed);
     }
   };

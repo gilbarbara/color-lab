@@ -322,7 +322,7 @@ exports[`ColorInfo > Render > renders correctly 1`] = `
               aria-pressed="false"
               class="w-full rounded-t-sm transition-opacity cursor-pointer hover:opacity-100"
               data-testid="ColorInfo-ChromaDistributionChart-Bar"
-              style="background-color: oklch(0.2 0.13168 270); height: max(4px, 80.7853%);"
+              style="background-color: oklch(0.2 0.13167 270); height: max(4px, 80.7791%);"
               type="button"
             />
           </div>
