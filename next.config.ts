@@ -67,6 +67,9 @@ const sentryConfig = withSentryConfig(nextConfig, {
   // release by git SHA, minting a fresh, event-less release on every build.
   release: { name: `v${packageJSON.version}` },
   widenClientFileUpload: true,
+  // Traces server-side libraries only. Firestore, the one it supports here, runs in
+  // the browser, and patching it logs a false transform error on every build.
+  buildTimeInstrumentation: false,
   webpack: { treeshake: { removeDebugLogging: true } },
 });
 
