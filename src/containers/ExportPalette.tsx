@@ -9,6 +9,7 @@ import useGenerator from '~/hooks/useGenerator';
 import { trackEvent } from '~/utils/analytics';
 import { generateExport, generatePaletteExport } from '~/utils/export';
 import { getEffectiveOptions } from '~/utils/generator';
+import { serializePaletteToUrl } from '~/utils/url';
 
 import Button from '~/components/Button';
 import CheckboxToggle from '~/components/CheckboxToggle';
@@ -73,7 +74,7 @@ function ScaleItem(props: ScaleItemProps) {
 }
 
 export default function ExportPalette() {
-  const { colors, globalOptions } = useGenerator('colors', 'globalOptions');
+  const { colors, globalOptions, name } = useGenerator('colors', 'globalOptions', 'name');
   // Keyed by color id, not index: a reorder leaves the palette the same length, so an
   // index-keyed selection silently follows the position and exports the wrong colors.
   // Tracking the *deselected* ids rather than the selected ones also means a newly added
@@ -141,9 +142,14 @@ export default function ExportPalette() {
   }: Pick<ExportRenderProps, 'colorFormat' | 'formatType'>): string => {
     const selectedScales: ScaleExportData[] = getScalesData()
       .filter(({ id }) => !isDeselected(id))
-      .map(({ name, steps }) => ({ name, steps }));
+      .map(scaleData => ({ name: scaleData.name, steps: scaleData.steps }));
 
-    return generatePaletteExport(selectedScales, { colorFormat, formatType });
+    // Built from the store, which has no saved-palette id: an old export reopens as an unsaved
+    // copy instead of re-attaching a stale snapshot to the live saved palette.
+    const paletteUrl = serializePaletteToUrl({ colors, globalOptions, name });
+    const sourceUrl = `${window.location.origin}${paletteUrl}`;
+
+    return generatePaletteExport(selectedScales, { colorFormat, formatType, sourceUrl });
   };
 
   return (
@@ -236,7 +242,7 @@ export default function ExportPalette() {
                 Select at least one color to preview the export.
               </div>
             ) : (
-              <pre className="overflow-auto rounded-lg bg-surface-alt p-4 font-mono text-sm">
+              <pre className="overflow-auto rounded-lg bg-surface-alt p-4 font-mono text-sm whitespace-pre-wrap wrap-anywhere">
                 <code>{allCode}</code>
               </pre>
             )}

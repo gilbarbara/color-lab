@@ -381,7 +381,7 @@ exports[`ExportScale > Render > renders modal correctly when open 1`] = `
           id="_r_8_"
         >
           <pre
-            class="h-full overflow-auto rounded-lg bg-surface-alt p-4 font-mono text-sm"
+            class="h-full overflow-auto rounded-lg bg-surface-alt p-4 font-mono text-sm whitespace-pre-wrap wrap-anywhere"
           >
             <code>
               --color-primary-50: #fff0f0;

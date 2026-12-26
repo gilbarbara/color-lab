@@ -3,15 +3,22 @@ import { useAppStore } from '~/stores/appStore';
 import { createTestPalette, CYAN, GRAY, RED } from '~/test-fixtures';
 import { getGeneratorStore, mockClipboard } from '~/test-mocks';
 import { act, fireEvent, render, screen, waitFor } from '~/test-utils';
+import { serializePaletteToUrl } from '~/utils/url';
 
 import ExportPalette from '~/containers/ExportPalette';
 
 describe('ExportPalette', () => {
+  const initialUrl = window.location.href;
+
   beforeEach(() => {
     vi.clearAllMocks();
     mockClipboard.writeText.mockResolvedValue(undefined);
     useAppStore.setState({ exportFormatType: 'css', exportColorFormat: 'oklch', gamut: 'p3' });
     getGeneratorStore().setState(createTestPalette(2));
+  });
+
+  afterEach(() => {
+    window.history.replaceState(null, '', initialUrl);
   });
 
   describe('Render', () => {
@@ -132,6 +139,45 @@ describe('ExportPalette', () => {
       await waitFor(() => {
         expect(mockClipboard.writeText).toHaveBeenCalledWith(preview);
       });
+    });
+
+    it('Copy All appends the palette url without the saved-palette id or the fragment', async () => {
+      const palette = { ...createTestPalette(2), name: 'Brand' };
+      const link = `${window.location.origin}${serializePaletteToUrl(palette)}`;
+
+      getGeneratorStore().setState(palette);
+      window.history.replaceState(null, '', `${link}&id=abc123#top`);
+
+      render(<ExportPalette />);
+
+      fireEvent.click(screen.getByRole('button', { name: /export all/i }));
+
+      await waitFor(() => {
+        expect(screen.getByRole('dialog')).toBeInTheDocument();
+      });
+
+      fireEvent.click(screen.getByRole('button', { name: /copy all/i }));
+
+      expect(link).toContain('name=Brand');
+      await waitFor(() => {
+        expect(mockClipboard.writeText).toHaveBeenCalledWith(
+          expect.stringContaining(`/* Edit this palette: ${link} */`),
+        );
+      });
+    });
+
+    it('updates the palette url when the palette is renamed while open', async () => {
+      render(<ExportPalette />);
+
+      fireEvent.click(screen.getByRole('button', { name: /export all/i }));
+
+      await waitFor(() => {
+        expect(screen.getByRole('dialog')).toBeInTheDocument();
+      });
+
+      act(() => getGeneratorStore().getState().setName('Renamed'));
+
+      expect(screen.getByText(/Edit this palette: .*name=Renamed/)).toBeInTheDocument();
     });
 
     it('toggles a single scale on and off', async () => {
