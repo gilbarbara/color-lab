@@ -98,6 +98,8 @@ export interface ColorEntry {
 export interface ExportOptions {
   colorFormat: ExportColorFormat;
   formatType: ExportFormatType;
+  /** Palette URL appended as a footer comment so the export can be reopened in the app. */
+  sourceUrl?: string;
 }
 
 export interface GeneratorActions {

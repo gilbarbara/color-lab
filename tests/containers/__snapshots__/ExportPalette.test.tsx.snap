@@ -638,7 +638,7 @@ exports[`ExportPalette > Render > renders modal correctly when open 1`] = `
               </div>
             </div>
             <pre
-              class="overflow-auto rounded-lg bg-surface-alt p-4 font-mono text-sm"
+              class="overflow-auto rounded-lg bg-surface-alt p-4 font-mono text-sm whitespace-pre-wrap wrap-anywhere"
             >
               <code>
                 /* Color 1 */
@@ -679,6 +679,8 @@ exports[`ExportPalette > Render > renders modal correctly when open 1`] = `
 --color-color-3-800: oklch(60.58% 0.124 0);
 --color-color-3-900: oklch(54.56% 0.149 0);
 --color-color-3-950: oklch(48% 0.164 0);
+
+/* Edit this palette: http://localhost:3000/p/Color+1-70.2_0.236_30/Color+2-70.2_0.168_180/Color+3-59.99_0_0?c=0.8_0.75&f=1.05_1.4&n=0.48 */
               </code>
             </pre>
           </div>

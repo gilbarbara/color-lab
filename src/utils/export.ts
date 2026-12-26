@@ -135,6 +135,37 @@ function sanitizeComment(value: string): string {
 }
 
 /**
+ * Sanitize text for an XML comment, which may not contain `--` or end in `-`.
+ * Percent-encoding keeps an embedded URL resolving to the same target. The last hyphen of a run
+ * stays: in a palette URL it separates the color name from its value.
+ */
+function sanitizeXmlComment(value: string): string {
+  return value.replace(/[\r\n\u2028\u2029]+/g, ' ').replace(/-(?=-|$)/g, '%2D');
+}
+
+/**
+ * Append a one-line footer comment in the target syntax. The SVG comment goes
+ * inside the root element so importers that parse only the root still keep it.
+ */
+function withFooter(code: string, footer: string, syntax: 'css' | 'js' | 'svg'): string {
+  if (!footer) {
+    return code;
+  }
+
+  switch (syntax) {
+    case 'css': {
+      return `${code}\n\n/* ${sanitizeComment(footer)} */`;
+    }
+    case 'js': {
+      return `${code}\n\n// ${sanitizeComment(footer)}`;
+    }
+    default: {
+      return code.replace(/<\/svg>$/, `  <!-- ${sanitizeXmlComment(footer)} -->\n</svg>`);
+    }
+  }
+}
+
+/**
  * Convert a color string to the target format.
  * Uses colorizr's convertCSS() directly to preserve wide gamut colors in OKLCH.
  * Colors are only clamped to sRGB when converting to hex/hsl/rgb formats.
@@ -217,23 +248,24 @@ export function generateExport(name: string, steps: ScaleSteps, options: ExportO
  * Main entry point for generating palette export code (multiple scales).
  */
 export function generatePaletteExport(palette: ScaleExportData[], options: ExportOptions): string {
-  const { colorFormat, formatType } = options;
+  const { colorFormat, formatType, sourceUrl } = options;
+  const footer = sourceUrl ? `Edit this palette: ${sourceUrl}` : '';
 
   switch (formatType) {
     case 'tailwind3': {
-      return generatePaletteTailwind3(palette, colorFormat);
+      return withFooter(generatePaletteTailwind3(palette, colorFormat), footer, 'js');
     }
     case 'tailwind4': {
-      return generatePaletteTailwind4(palette, colorFormat);
+      return withFooter(generatePaletteTailwind4(palette, colorFormat), footer, 'css');
     }
     case 'css': {
-      return generatePaletteCSS(palette, colorFormat);
+      return withFooter(generatePaletteCSS(palette, colorFormat), footer, 'css');
     }
     case 'scss': {
-      return generatePaletteSCSS(palette, colorFormat);
+      return withFooter(generatePaletteSCSS(palette, colorFormat), footer, 'css');
     }
     case 'svg': {
-      return generatePaletteSVG(palette);
+      return withFooter(generatePaletteSVG(palette), footer, 'svg');
     }
     default: {
       return '';

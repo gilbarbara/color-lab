@@ -1,4 +1,4 @@
-import { BLUE_SCALE, CRIMSON, PLUM_SCALE } from '~/test-fixtures';
+import { BLUE_SCALE, createTestPalette, CRIMSON, PLUM_SCALE } from '~/test-fixtures';
 import {
   colorFormatLabels,
   colorFormats,
@@ -14,6 +14,7 @@ import {
   generateTailwind4,
   getAvailableColorFormats,
 } from '~/utils/export';
+import { parsePaletteFromUrl, serializePaletteToUrl } from '~/utils/url';
 
 import type { ExportFormatType } from '~/types';
 
@@ -334,6 +335,80 @@ describe('utils/export', () => {
       expect(result).toContain('>Primary</text>');
       expect(result).toContain('>Secondary</text>');
       expect(result).toContain('<rect');
+    });
+
+    describe('sourceUrl footer', () => {
+      const sourceUrl = 'https://lab.colormeup.co/p/Plum-51.3_0.111_329.19?name=Brand';
+
+      it.each([
+        ['css', `/* Edit this palette: ${sourceUrl} */`],
+        ['scss', `/* Edit this palette: ${sourceUrl} */`],
+        ['tailwind4', `/* Edit this palette: ${sourceUrl} */`],
+        ['tailwind3', `// Edit this palette: ${sourceUrl}`],
+      ] as const)('appends a %s footer as the last line', (formatType, footer) => {
+        const result = generatePaletteExport(samplePalette, {
+          colorFormat: 'hex',
+          formatType,
+          sourceUrl,
+        });
+
+        expect(result.endsWith(`\n\n${footer}`)).toBe(true);
+      });
+
+      it('places the svg footer inside the root element', () => {
+        const result = generatePaletteExport(samplePalette, {
+          colorFormat: 'hex',
+          formatType: 'svg',
+          sourceUrl,
+        });
+
+        expect(result.endsWith(`  <!-- Edit this palette: ${sourceUrl} -->\n</svg>`)).toBe(true);
+      });
+
+      it('omits the footer without a sourceUrl', () => {
+        const result = generatePaletteExport(samplePalette, {
+          colorFormat: 'hex',
+          formatType: 'css',
+        });
+
+        expect(result).not.toContain('Edit this palette');
+      });
+
+      it('neutralizes a comment terminator in the url', () => {
+        const result = generatePaletteExport(samplePalette, {
+          colorFormat: 'hex',
+          formatType: 'css',
+          sourceUrl: 'https://x.test/p/A*/b',
+        });
+
+        expect(result).toContain('/* Edit this palette: https://x.test/p/A* /b */');
+      });
+
+      it('encodes double hyphens in the svg comment', () => {
+        const result = generatePaletteExport(samplePalette, {
+          colorFormat: 'hex',
+          formatType: 'svg',
+          sourceUrl: 'https://x.test/p/A--b-',
+        });
+
+        expect(result).toContain('<!-- Edit this palette: https://x.test/p/A%2D-b%2D -->');
+      });
+
+      it.each(['Brand-', 'Brand--', 'A--b'])('keeps the color named "%s" in the svg link', name => {
+        const { colors, globalOptions } = createTestPalette(1);
+        const paletteUrl = serializePaletteToUrl({
+          colors: [{ ...colors[0], name }],
+          globalOptions,
+        });
+        const result = generatePaletteExport([], {
+          colorFormat: 'hex',
+          formatType: 'svg',
+          sourceUrl: paletteUrl,
+        });
+        const [link] = result.match(/\/p\/\S+/) ?? [];
+
+        expect(parsePaletteFromUrl(link!)?.state.colors[0].name).toBe(name);
+      });
     });
 
     it('returns empty string for unknown format type', () => {
