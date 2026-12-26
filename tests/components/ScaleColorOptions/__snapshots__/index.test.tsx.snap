@@ -227,7 +227,7 @@ exports[`ScaleColorOptions > Render > renders all chips as default when range op
             style="position: absolute; left: 48%; transform: translate(-50%, -50%); touch-action: none;"
           >
             <div
-              style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+              style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
             >
               <input
                 aria-describedby=""
@@ -256,7 +256,7 @@ exports[`ScaleColorOptions > Render > renders all chips as default when range op
             style="position: absolute; left: 95%; transform: translate(-50%, -50%); touch-action: none;"
           >
             <div
-              style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+              style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
             >
               <input
                 aria-describedby=""
@@ -452,7 +452,7 @@ exports[`ScaleColorOptions > Render > renders all chips as default when range op
               <div
                 class="h-full absolute bg-foreground"
                 data-slot="filler"
-                style="left: 0%; width: 16.3265306122449%;"
+                style="left: 0%; width: 16.3265%;"
               />
               <div
                 aria-label="Slider thumb 1"
@@ -461,10 +461,10 @@ exports[`ScaleColorOptions > Render > renders all chips as default when range op
                 data-slot="thumb"
                 index="0"
                 orientation="horizontal"
-                style="position: absolute; left: 16.3265306122449%; transform: translate(-50%, -50%); touch-action: none;"
+                style="position: absolute; left: 16.3265%; transform: translate(-50%, -50%); touch-action: none;"
               >
                 <div
-                  style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                  style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
                 >
                   <input
                     aria-describedby=""
@@ -543,7 +543,7 @@ exports[`ScaleColorOptions > Render > renders all chips as default when range op
               <div
                 class="h-full absolute bg-foreground"
                 data-slot="filler"
-                style="left: 0%; width: 22.44897959183673%;"
+                style="left: 0%; width: 22.449%;"
               />
               <div
                 aria-label="Slider thumb 1"
@@ -552,10 +552,10 @@ exports[`ScaleColorOptions > Render > renders all chips as default when range op
                 data-slot="thumb"
                 index="0"
                 orientation="horizontal"
-                style="position: absolute; left: 22.44897959183673%; transform: translate(-50%, -50%); touch-action: none;"
+                style="position: absolute; left: 22.449%; transform: translate(-50%, -50%); touch-action: none;"
               >
                 <div
-                  style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                  style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
                 >
                   <input
                     aria-describedby=""
@@ -765,7 +765,7 @@ exports[`ScaleColorOptions > Render > renders all chips as default when range op
                 style="position: absolute; left: 50%; transform: translate(-50%, -50%); touch-action: none;"
               >
                 <div
-                  style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                  style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
                 >
                   <input
                     aria-describedby=""
@@ -856,7 +856,7 @@ exports[`ScaleColorOptions > Render > renders all chips as default when range op
                 style="position: absolute; left: 80%; transform: translate(-50%, -50%); touch-action: none;"
               >
                 <div
-                  style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                  style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
                 >
                   <input
                     aria-describedby=""
@@ -1054,7 +1054,7 @@ exports[`ScaleColorOptions > Render > renders all chips as default when range op
               <div
                 class="h-full absolute bg-foreground"
                 data-slot="filler"
-                style="left: 50%; width: 0.5555555555555536%;"
+                style="left: 50%; width: 0.555556%;"
               />
               <div
                 aria-label="Slider thumb 1"
@@ -1063,10 +1063,10 @@ exports[`ScaleColorOptions > Render > renders all chips as default when range op
                 data-slot="thumb"
                 index="0"
                 orientation="horizontal"
-                style="position: absolute; left: 50.55555555555556%; transform: translate(-50%, -50%); touch-action: none;"
+                style="position: absolute; left: 50.5556%; transform: translate(-50%, -50%); touch-action: none;"
               >
                 <div
-                  style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                  style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
                 >
                   <input
                     aria-describedby=""
@@ -1145,7 +1145,7 @@ exports[`ScaleColorOptions > Render > renders all chips as default when range op
               <div
                 class="h-full absolute bg-foreground"
                 data-slot="filler"
-                style="left: 47.22222222222222%; width: 2.777777777777779%;"
+                style="left: 47.2222%; width: 2.77778%;"
               />
               <div
                 aria-label="Slider thumb 1"
@@ -1154,10 +1154,10 @@ exports[`ScaleColorOptions > Render > renders all chips as default when range op
                 data-slot="thumb"
                 index="0"
                 orientation="horizontal"
-                style="position: absolute; left: 47.22222222222222%; transform: translate(-50%, -50%); touch-action: none;"
+                style="position: absolute; left: 47.2222%; transform: translate(-50%, -50%); touch-action: none;"
               >
                 <div
-                  style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                  style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
                 >
                   <input
                     aria-describedby=""
@@ -1353,7 +1353,7 @@ exports[`ScaleColorOptions > Render > renders default state 1`] = `
             style="position: absolute; left: 26%; transform: translate(-50%, -50%); touch-action: none;"
           >
             <div
-              style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+              style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
             >
               <input
                 aria-describedby=""
@@ -1382,7 +1382,7 @@ exports[`ScaleColorOptions > Render > renders default state 1`] = `
             style="position: absolute; left: 97%; transform: translate(-50%, -50%); touch-action: none;"
           >
             <div
-              style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+              style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
             >
               <input
                 aria-describedby=""
@@ -1596,7 +1596,7 @@ exports[`ScaleColorOptions > Render > renders default state 1`] = `
             <div
               class="h-full absolute bg-foreground"
               data-slot="filler"
-              style="left: 0%; width: 24.489795918367342%;"
+              style="left: 0%; width: 24.4898%;"
             />
             <div
               aria-label="Slider thumb 1"
@@ -1605,10 +1605,10 @@ exports[`ScaleColorOptions > Render > renders default state 1`] = `
               data-slot="thumb"
               index="0"
               orientation="horizontal"
-              style="position: absolute; left: 24.489795918367342%; transform: translate(-50%, -50%); touch-action: none;"
+              style="position: absolute; left: 24.4898%; transform: translate(-50%, -50%); touch-action: none;"
             >
               <div
-                style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
               >
                 <input
                   aria-describedby=""
@@ -1838,7 +1838,7 @@ exports[`ScaleColorOptions > Render > renders default state 1`] = `
                 style="position: absolute; left: 0%; transform: translate(-50%, -50%); touch-action: none;"
               >
                 <div
-                  style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                  style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
                 >
                   <input
                     aria-describedby=""
@@ -1929,7 +1929,7 @@ exports[`ScaleColorOptions > Render > renders default state 1`] = `
                 style="position: absolute; left: 50%; transform: translate(-50%, -50%); touch-action: none;"
               >
                 <div
-                  style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                  style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
                 >
                   <input
                     aria-describedby=""
@@ -2138,7 +2138,7 @@ exports[`ScaleColorOptions > Render > renders default state 1`] = `
               style="position: absolute; left: 50%; transform: translate(-50%, -50%); touch-action: none;"
             >
               <div
-                style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
               >
                 <input
                   aria-describedby=""
@@ -2332,7 +2332,7 @@ exports[`ScaleColorOptions > Render > renders with non-default options and lock 
             style="position: absolute; left: 10%; transform: translate(-50%, -50%); touch-action: none;"
           >
             <div
-              style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+              style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
             >
               <input
                 aria-describedby=""
@@ -2361,7 +2361,7 @@ exports[`ScaleColorOptions > Render > renders with non-default options and lock 
             style="position: absolute; left: 95%; transform: translate(-50%, -50%); touch-action: none;"
           >
             <div
-              style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+              style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
             >
               <input
                 aria-describedby=""
@@ -2574,7 +2574,7 @@ exports[`ScaleColorOptions > Render > renders with non-default options and lock 
             <div
               class="h-full absolute bg-foreground"
               data-slot="filler"
-              style="left: 0%; width: 38.77551020408163%;"
+              style="left: 0%; width: 38.7755%;"
             />
             <div
               aria-label="Slider thumb 1"
@@ -2583,10 +2583,10 @@ exports[`ScaleColorOptions > Render > renders with non-default options and lock 
               data-slot="thumb"
               index="0"
               orientation="horizontal"
-              style="position: absolute; left: 38.77551020408163%; transform: translate(-50%, -50%); touch-action: none;"
+              style="position: absolute; left: 38.7755%; transform: translate(-50%, -50%); touch-action: none;"
             >
               <div
-                style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
               >
                 <input
                   aria-describedby=""
@@ -2815,7 +2815,7 @@ exports[`ScaleColorOptions > Render > renders with non-default options and lock 
                 style="position: absolute; left: 50%; transform: translate(-50%, -50%); touch-action: none;"
               >
                 <div
-                  style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                  style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
                 >
                   <input
                     aria-describedby=""
@@ -2906,7 +2906,7 @@ exports[`ScaleColorOptions > Render > renders with non-default options and lock 
                 style="position: absolute; left: 50%; transform: translate(-50%, -50%); touch-action: none;"
               >
                 <div
-                  style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                  style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
                 >
                   <input
                     aria-describedby=""
@@ -3114,7 +3114,7 @@ exports[`ScaleColorOptions > Render > renders with non-default options and lock 
               style="position: absolute; left: 50%; transform: translate(-50%, -50%); touch-action: none;"
             >
               <div
-                style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
               >
                 <input
                   aria-describedby=""
@@ -3157,7 +3157,7 @@ exports[`ScaleColorOptions > Render > renders with non-default options and lock 
             aria-hidden="true"
             data-a11y-ignore="aria-hidden-focus"
             data-testid="hidden-select-container"
-            style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+            style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
           >
             <label>
               <select

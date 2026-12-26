@@ -303,7 +303,7 @@ exports[`Panel > Render > renders correctly with panel closed 1`] = `
                         style="position: absolute; left: 26%; transform: translate(-50%, -50%); touch-action: none;"
                       >
                         <div
-                          style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                          style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
                         >
                           <input
                             aria-describedby=""
@@ -332,7 +332,7 @@ exports[`Panel > Render > renders correctly with panel closed 1`] = `
                         style="position: absolute; left: 97%; transform: translate(-50%, -50%); touch-action: none;"
                       >
                         <div
-                          style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                          style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
                         >
                           <input
                             aria-describedby=""
@@ -546,7 +546,7 @@ exports[`Panel > Render > renders correctly with panel closed 1`] = `
                         <div
                           class="h-full absolute bg-foreground"
                           data-slot="filler"
-                          style="left: 0%; width: 24.489795918367342%;"
+                          style="left: 0%; width: 24.4898%;"
                         />
                         <div
                           aria-label="Slider thumb 1"
@@ -555,10 +555,10 @@ exports[`Panel > Render > renders correctly with panel closed 1`] = `
                           data-slot="thumb"
                           index="0"
                           orientation="horizontal"
-                          style="position: absolute; left: 24.489795918367342%; transform: translate(-50%, -50%); touch-action: none;"
+                          style="position: absolute; left: 24.4898%; transform: translate(-50%, -50%); touch-action: none;"
                         >
                           <div
-                            style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                            style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
                           >
                             <input
                               aria-describedby=""
@@ -788,7 +788,7 @@ exports[`Panel > Render > renders correctly with panel closed 1`] = `
                             style="position: absolute; left: 0%; transform: translate(-50%, -50%); touch-action: none;"
                           >
                             <div
-                              style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                              style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
                             >
                               <input
                                 aria-describedby=""
@@ -879,7 +879,7 @@ exports[`Panel > Render > renders correctly with panel closed 1`] = `
                             style="position: absolute; left: 50%; transform: translate(-50%, -50%); touch-action: none;"
                           >
                             <div
-                              style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                              style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
                             >
                               <input
                                 aria-describedby=""
@@ -1088,7 +1088,7 @@ exports[`Panel > Render > renders correctly with panel closed 1`] = `
                           style="position: absolute; left: 50%; transform: translate(-50%, -50%); touch-action: none;"
                         >
                           <div
-                            style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                            style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
                           >
                             <input
                               aria-describedby=""
@@ -2191,7 +2191,7 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                         style="position: absolute; left: 26%; transform: translate(-50%, -50%); touch-action: none;"
                       >
                         <div
-                          style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                          style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
                         >
                           <input
                             aria-describedby=""
@@ -2220,7 +2220,7 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                         style="position: absolute; left: 97%; transform: translate(-50%, -50%); touch-action: none;"
                       >
                         <div
-                          style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                          style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
                         >
                           <input
                             aria-describedby=""
@@ -2434,7 +2434,7 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                         <div
                           class="h-full absolute bg-foreground"
                           data-slot="filler"
-                          style="left: 0%; width: 24.489795918367342%;"
+                          style="left: 0%; width: 24.4898%;"
                         />
                         <div
                           aria-label="Slider thumb 1"
@@ -2443,10 +2443,10 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                           data-slot="thumb"
                           index="0"
                           orientation="horizontal"
-                          style="position: absolute; left: 24.489795918367342%; transform: translate(-50%, -50%); touch-action: none;"
+                          style="position: absolute; left: 24.4898%; transform: translate(-50%, -50%); touch-action: none;"
                         >
                           <div
-                            style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                            style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
                           >
                             <input
                               aria-describedby=""
@@ -2676,7 +2676,7 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                             style="position: absolute; left: 0%; transform: translate(-50%, -50%); touch-action: none;"
                           >
                             <div
-                              style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                              style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
                             >
                               <input
                                 aria-describedby=""
@@ -2767,7 +2767,7 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                             style="position: absolute; left: 50%; transform: translate(-50%, -50%); touch-action: none;"
                           >
                             <div
-                              style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                              style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
                             >
                               <input
                                 aria-describedby=""
@@ -2976,7 +2976,7 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                           style="position: absolute; left: 50%; transform: translate(-50%, -50%); touch-action: none;"
                         >
                           <div
-                            style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                            style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
                           >
                             <input
                               aria-describedby=""

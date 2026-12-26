@@ -1,6 +1,6 @@
 FROM node:24-alpine AS base
 RUN apk add --no-cache libc6-compat
-RUN corepack enable && corepack prepare pnpm@11.5.0 --activate
+RUN corepack enable && corepack prepare pnpm@12.31.0 --activate
 
 FROM base AS deps
 WORKDIR /app

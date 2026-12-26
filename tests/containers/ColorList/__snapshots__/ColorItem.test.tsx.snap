@@ -447,7 +447,7 @@ exports[`ColorItem > Render > renders correctly in HSL mode 1`] = `
                   </svg>
                   <span
                     class="heroui-ripple"
-                    style="position: absolute; background-color: currentcolor; border-radius: 100%; transform-origin: center; pointer-events: none; overflow: hidden; inset: 0px; z-index: 0; width: 0px; height: 0px; transform: translate(0px, 0px) scale(0); opacity: 0.35;"
+                    style="position: absolute; background-color: currentcolor; border-radius: 100%; transform-origin: center; pointer-events: none; overflow: hidden; inset: 0px; z-index: 0; width: 0px; height: 0px; transform: translate(0px) scale(0); opacity: 0.35;"
                   />
                 </button>
               </div>
@@ -1140,7 +1140,7 @@ exports[`ColorItem > Render > renders correctly in RGB mode 1`] = `
                     aria-hidden="true"
                     class="absolute top-1/2 size-5 -translate-y-1/2 rounded-full border-2 border-black dark:border-white bg-white dark:bg-black shadow-md transition-transform cursor-grab peer-disabled:cursor-not-allowed peer-focus-visible:ring-1 peer-focus-visible:ring-black dark:peer-focus-visible:ring-white before:content-[''] before:absolute before:-inset-2 before:rounded-full"
                     data-testid="GradientSliderThumb"
-                    style="left: calc(0% - 0px);"
+                    style="left: calc(0% + 0px);"
                   />
                 </div>
               </div>
@@ -1358,7 +1358,7 @@ exports[`ColorItem > Render > renders correctly in RGB mode 1`] = `
                   </svg>
                   <span
                     class="heroui-ripple"
-                    style="position: absolute; background-color: currentcolor; border-radius: 100%; transform-origin: center; pointer-events: none; overflow: hidden; inset: 0px; z-index: 0; width: 0px; height: 0px; transform: translate(0px, 0px) scale(0); opacity: 0.35;"
+                    style="position: absolute; background-color: currentcolor; border-radius: 100%; transform-origin: center; pointer-events: none; overflow: hidden; inset: 0px; z-index: 0; width: 0px; height: 0px; transform: translate(0px) scale(0); opacity: 0.35;"
                   />
                 </button>
               </div>

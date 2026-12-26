@@ -466,14 +466,14 @@ exports[`pages/CustomColorScales > renders correctly 1`] = `
                   aria-expanded="false"
                   aria-label="Step 50: lightness 97%"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-secondary ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 0%; top: 7.700000000000003%;"
+                  style="left: 0%; top: 7.7%;"
                   type="button"
                 />
                 <button
                   aria-expanded="false"
                   aria-label="Step 100: lightness 91%"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-secondary ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 10%; top: 12.893899999999995%;"
+                  style="left: 10%; top: 12.8939%;"
                   type="button"
                 />
                 <button
@@ -487,7 +487,7 @@ exports[`pages/CustomColorScales > renders correctly 1`] = `
                   aria-expanded="false"
                   aria-label="Step 300: lightness 72%"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-secondary ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 30%; top: 30.118099999999995%;"
+                  style="left: 30%; top: 30.1181%;"
                   type="button"
                 />
                 <button
@@ -501,7 +501,7 @@ exports[`pages/CustomColorScales > renders correctly 1`] = `
                   aria-expanded="false"
                   aria-label="Step 500: lightness 52%"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-secondary ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 50%; top: 48.42229999999999%;"
+                  style="left: 50%; top: 48.4223%;"
                   type="button"
                 />
                 <button
@@ -522,14 +522,14 @@ exports[`pages/CustomColorScales > renders correctly 1`] = `
                   aria-expanded="false"
                   aria-label="Step 800: lightness 31%"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-secondary ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 80%; top: 67.19630000000001%;"
+                  style="left: 80%; top: 67.1963%;"
                   type="button"
                 />
                 <button
                   aria-expanded="false"
                   aria-label="Step 900: lightness 28%"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-secondary ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 90%; top: 70.20139999999999%;"
+                  style="left: 90%; top: 70.2014%;"
                   type="button"
                 />
                 <button
@@ -614,13 +614,13 @@ exports[`pages/CustomColorScales > renders correctly 1`] = `
                 </span>
                 <span
                   class="absolute right-1 -translate-y-1/2 text-tiny leading-none text-foreground-400"
-                  style="top: 61.22255582660912%;"
+                  style="top: 61.2226%;"
                 >
                   0.10
                 </span>
                 <span
                   class="absolute right-1 -translate-y-1/2 text-tiny leading-none text-foreground-400"
-                  style="top: 27.44511165321824%;"
+                  style="top: 27.4451%;"
                 >
                   0.20
                 </span>
@@ -700,77 +700,77 @@ exports[`pages/CustomColorScales > renders correctly 1`] = `
                   aria-expanded="false"
                   aria-label="Step 50: chroma 0.016"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-warning-500 ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 0%; top: 89.72734096453368%;"
+                  style="left: 0%; top: 89.7273%;"
                   type="button"
                 />
                 <button
                   aria-expanded="false"
                   aria-label="Step 100: chroma 0.035"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-warning-500 ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 10%; top: 83.33664852692813%;"
+                  style="left: 10%; top: 83.3366%;"
                   type="button"
                 />
                 <button
                   aria-expanded="false"
                   aria-label="Step 200: chroma 0.063"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-warning-500 ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 20%; top: 73.72021017076375%;"
+                  style="left: 20%; top: 73.7202%;"
                   type="button"
                 />
                 <button
                   aria-expanded="false"
                   aria-label="Step 300: chroma 0.097"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-warning-500 ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 30%; top: 62.07036967536124%;"
+                  style="left: 30%; top: 62.0704%;"
                   type="button"
                 />
                 <button
                   aria-expanded="false"
                   aria-label="Step 400: chroma 0.132"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-warning-500 ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 40%; top: 50.45092887971477%;"
+                  style="left: 40%; top: 50.4509%;"
                   type="button"
                 />
                 <button
                   aria-expanded="false"
                   aria-label="Step 500: chroma 0.152"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-warning-500 ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 50%; top: 43.65152936761119%;"
+                  style="left: 50%; top: 43.6515%;"
                   type="button"
                 />
                 <button
                   aria-expanded="false"
                   aria-label="Step 600: chroma 0.170"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-warning-500 ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 60%; top: 37.473634828297996%;"
+                  style="left: 60%; top: 37.4736%;"
                   type="button"
                 />
                 <button
                   aria-expanded="false"
                   aria-label="Step 700: chroma 0.186"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-warning-500 ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 70%; top: 32.136798648902236%;"
+                  style="left: 70%; top: 32.1368%;"
                   type="button"
                 />
                 <button
                   aria-expanded="false"
                   aria-label="Step 800: chroma 0.199"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-warning-500 ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 80%; top: 27.833552261212244%;"
+                  style="left: 80%; top: 27.8336%;"
                   type="button"
                 />
                 <button
                   aria-expanded="false"
                   aria-label="Step 900: chroma 0.179"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-warning-500 ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 90%; top: 34.6836179395759%;"
+                  style="left: 90%; top: 34.6836%;"
                   type="button"
                 />
                 <button
                   aria-expanded="false"
                   aria-label="Step 950: chroma 0.132"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-warning-500 ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 100%; top: 50.30230812535186%;"
+                  style="left: 100%; top: 50.3023%;"
                   type="button"
                 />
               </div>
@@ -905,77 +905,77 @@ exports[`pages/CustomColorScales > renders correctly 1`] = `
                   aria-expanded="false"
                   aria-label="Step 50: hue 248°"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-danger ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 0%; top: 87.50000000000003%;"
+                  style="left: 0%; top: 87.5%;"
                   type="button"
                 />
                 <button
                   aria-expanded="false"
                   aria-label="Step 100: hue 250°"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-danger ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 10%; top: 80.83333333333334%;"
+                  style="left: 10%; top: 80.8333%;"
                   type="button"
                 />
                 <button
                   aria-expanded="false"
                   aria-label="Step 200: hue 253°"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-danger ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 20%; top: 74.16666666666666%;"
+                  style="left: 20%; top: 74.1667%;"
                   type="button"
                 />
                 <button
                   aria-expanded="false"
                   aria-label="Step 300: hue 255°"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-danger ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 30%; top: 67.49999999999996%;"
+                  style="left: 30%; top: 67.5%;"
                   type="button"
                 />
                 <button
                   aria-expanded="false"
                   aria-label="Step 400: hue 257°"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-danger ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 40%; top: 60.86111111111103%;"
+                  style="left: 40%; top: 60.8611%;"
                   type="button"
                 />
                 <button
                   aria-expanded="false"
                   aria-label="Step 500: hue 260°"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-danger ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 50%; top: 54.166666666666664%;"
+                  style="left: 50%; top: 54.1667%;"
                   type="button"
                 />
                 <button
                   aria-expanded="false"
                   aria-label="Step 600: hue 263°"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-danger ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 60%; top: 45.833333333333336%;"
+                  style="left: 60%; top: 45.8333%;"
                   type="button"
                 />
                 <button
                   aria-expanded="false"
                   aria-label="Step 700: hue 266°"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-danger ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 70%; top: 37.49999999999999%;"
+                  style="left: 70%; top: 37.5%;"
                   type="button"
                 />
                 <button
                   aria-expanded="false"
                   aria-label="Step 800: hue 269°"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-danger ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 80%; top: 29.166666666666654%;"
+                  style="left: 80%; top: 29.1667%;"
                   type="button"
                 />
                 <button
                   aria-expanded="false"
                   aria-label="Step 900: hue 272°"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-danger ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 90%; top: 20.833333333333314%;"
+                  style="left: 90%; top: 20.8333%;"
                   type="button"
                 />
                 <button
                   aria-expanded="false"
                   aria-label="Step 950: hue 275°"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-danger ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 100%; top: 12.499999999999973%;"
+                  style="left: 100%; top: 12.5%;"
                   type="button"
                 />
               </div>

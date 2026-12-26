@@ -74,7 +74,7 @@ exports[`ExportPalette > Render > renders modal correctly when open 1`] = `
         </span>
         <span
           class="heroui-ripple"
-          style="position: absolute; background-color: currentcolor; border-radius: 100%; transform-origin: center; pointer-events: none; overflow: hidden; inset: 0px; z-index: 0; width: 0px; height: 0px; transform: translate(0px, 0px) scale(0); opacity: 0.35;"
+          style="position: absolute; background-color: currentcolor; border-radius: 100%; transform-origin: center; pointer-events: none; overflow: hidden; inset: 0px; z-index: 0; width: 0px; height: 0px; transform: translate(0px) scale(0); opacity: 0.35;"
         />
       </button>
     </div>
@@ -90,7 +90,7 @@ exports[`ExportPalette > Render > renders modal correctly when open 1`] = `
     <div
       aria-hidden="true"
       class="z-50 backdrop-blur-md backdrop-saturate-150 bg-overlay/30 w-screen h-screen fixed inset-0"
-      style="opacity: 0;"
+      style="opacity: 0.001;"
     />
     <div
       class="flex w-screen fixed inset-0 z-50 overflow-x-auto justify-center h-(--visual-viewport-height) items-end sm:items-center [--scale-enter:100%] [--scale-exit:100%] [--slide-enter:0px] [--slide-exit:80px] sm:[--scale-enter:100%] sm:[--scale-exit:103%] sm:[--slide-enter:0px] sm:[--slide-exit:0px]"
@@ -110,7 +110,7 @@ exports[`ExportPalette > Render > renders modal correctly when open 1`] = `
         tabindex="-1"
       >
         <div
-          style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+          style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
         >
           <button
             aria-label="Dismiss"
@@ -446,7 +446,7 @@ exports[`ExportPalette > Render > renders modal correctly when open 1`] = `
                   data-selected="true"
                 >
                   <div
-                    style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                    style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
                   >
                     <input
                       aria-label="Color 1"
@@ -512,7 +512,7 @@ exports[`ExportPalette > Render > renders modal correctly when open 1`] = `
                   data-selected="true"
                 >
                   <div
-                    style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                    style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
                   >
                     <input
                       aria-label="Color 2"
@@ -578,7 +578,7 @@ exports[`ExportPalette > Render > renders modal correctly when open 1`] = `
                   data-selected="true"
                 >
                   <div
-                    style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+                    style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
                   >
                     <input
                       aria-label="Color 3"
@@ -712,7 +712,7 @@ exports[`ExportPalette > Render > renders modal correctly when open 1`] = `
           </button>
         </footer>
         <div
-          style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+          style="border: 0px; clip: rect(0px 0px 0px 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
         >
           <button
             aria-label="Dismiss"

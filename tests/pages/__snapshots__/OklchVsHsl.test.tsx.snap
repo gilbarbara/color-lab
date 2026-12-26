@@ -360,7 +360,7 @@ exports[`pages/OklchVsHsl > renders correctly 1`] = `
             <div
               aria-label="hsl(240 90% 94%)"
               class="w-full rounded-md aspect-square lg:aspect-video"
-              style="background-color: rgb(226, 226, 254);"
+              style="background-color: rgb(226, 226, 253);"
             />
           </div>
           <div
@@ -396,7 +396,7 @@ exports[`pages/OklchVsHsl > renders correctly 1`] = `
             <div
               aria-label="hsl(240 90% 42%)"
               class="w-full rounded-md aspect-square lg:aspect-video"
-              style="background-color: rgb(11, 11, 204);"
+              style="background-color: rgb(11, 11, 203);"
             />
           </div>
           <div
