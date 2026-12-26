@@ -468,9 +468,9 @@ exports[`pages/OklchVsHsl > renders correctly 1`] = `
             class="flex flex-col gap-1"
           >
             <div
-              aria-label="oklch(21% 0.14449 264)"
+              aria-label="oklch(21% 0.14444 264)"
               class="w-full rounded-md aspect-square lg:aspect-video"
-              style="background-color: oklch(0.21 0.14449 264);"
+              style="background-color: oklch(0.21 0.14444 264);"
             />
           </div>
         </div>

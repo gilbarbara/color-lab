@@ -1,5 +1,5 @@
 import { clamp, round } from '@gilbarbara/helpers';
-import { getP3MaxChroma, parseCSS, random } from 'colorizr';
+import { getP3MaxChroma, isValidColor, parseCSS, random } from 'colorizr';
 
 import type { OklchString } from '~/types';
 
@@ -20,8 +20,7 @@ function toOklchValues(value: string | OklchValues): OklchValues {
 /**
  * Clamp an OKLCH value's chroma to the P3 display gamut for its lightness/hue.
  * Chroma beyond getP3MaxChroma is not displayable on a P3 monitor, so we never
- * store it. parseCSS already rejects chroma > 0.4 (colorizr's hard cap), so this
- * only ever tightens values in the (getP3MaxChroma, 0.4] gap.
+ * store it.
  */
 export function clampOklchToP3(oklch: OklchValues): OklchValues {
   const maxChroma = getP3MaxChroma({ l: oklch.l, c: 0, h: oklch.h });
@@ -100,18 +99,6 @@ export function isInRangeOklch({ c, l }: OklchValues): boolean {
   return Number.isFinite(l) && l >= 0 && l <= 1 && Number.isFinite(c) && c >= 0;
 }
 
-// parseCSS validates syntax AND throws on negative L, big H, negative C.
-// Only L > 1 slips through silently, which isInRangeOklch catches here.
-// Do NOT use colorizr's isValidColor — it returns true for inputs parseCSS then
-// throws on (e.g. 'oklch(-10% 0.1 100)', 'oklch(50% 0.1 9999)') — contract leak.
-export function isValidColorValue(value: string): boolean {
-  try {
-    return isInRangeOklch(parseCSS(value, 'oklch'));
-  } catch {
-    return false;
-  }
-}
-
 /**
  * Rotate an OKLCH color's hue by `deltaDeg`, staying in OKLCH space.
  */
@@ -123,18 +110,15 @@ export function rotateOklchHue(value: OklchString, deltaDeg: number): OklchStrin
 }
 
 /**
- * The only mint site for `OklchString`. Validates via parseCSS (throws on
- * syntax / negative L / big H / negative C) and via isInRangeOklch (catches
- * the L > 1 case that parseCSS silently accepts), then clamps chroma into the
- * P3 display gamut so no branded value is out of gamut. Normalises via formatCSS
- * so every branded value is in canonical oklch CSS form.
+ * The only mint site for `OklchString`. Rejects invalid syntax and out-of-range
+ * values with isValidColor (parseCSS would silently clamp them), then clamps
+ * chroma into the P3 display gamut so no branded value is out of gamut.
+ * Normalises via formatOklch so every branded value is in canonical oklch form.
  */
 export function toOklch(value: string): OklchString {
-  const parsed = parseCSS(value, 'oklch');
-
-  if (!isInRangeOklch(parsed)) {
-    throw new Error(`toOklch: value out of OKLCH range: ${value}`);
+  if (!isValidColor(value)) {
+    throw new Error(`toOklch: invalid or out-of-range color: ${value}`);
   }
 
-  return formatOklch(clampOklchToP3(parsed)) as OklchString;
+  return formatOklch(clampOklchToP3(parseCSS(value, 'oklch'))) as OklchString;
 }

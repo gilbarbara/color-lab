@@ -9,7 +9,6 @@ import {
   getChromaAsPercentage,
   getRandomColor,
   isInRangeOklch,
-  isValidColorValue,
   rotateOklchHue,
   toOklch,
 } from '~/utils/color';
@@ -148,39 +147,6 @@ describe('utils/color', () => {
     });
   });
 
-  describe('isValidColorValue', () => {
-    it('accepts valid hex', () => {
-      expect(isValidColorValue('#FF0044')).toBe(true);
-      expect(isValidColorValue('#abc')).toBe(true);
-    });
-
-    it('accepts valid OKLCH string', () => {
-      expect(isValidColorValue('oklch(0.7 0.2 120)')).toBe(true);
-      expect(isValidColorValue('oklch(70% 0.2 120)')).toBe(true);
-    });
-
-    it('accepts valid rgb/hsl strings', () => {
-      expect(isValidColorValue('rgb(255, 0, 68)')).toBe(true);
-      expect(isValidColorValue('hsl(344, 100%, 50%)')).toBe(true);
-    });
-
-    it('rejects OKLCH with lightness > 100%', () => {
-      expect(isValidColorValue('oklch(164.9% 0.24196 300.54)')).toBe(false);
-    });
-
-    it('rejects bad syntax', () => {
-      expect(isValidColorValue('invalid')).toBe(false);
-      expect(isValidColorValue('')).toBe(false);
-      expect(isValidColorValue('#GGGGGG')).toBe(false);
-    });
-
-    it('rejects OKLCH the underlying parser throws on (negative L, big H, negative C)', () => {
-      expect(isValidColorValue('oklch(-10% 0.1 100)')).toBe(false);
-      expect(isValidColorValue('oklch(50% 0.1 9999)')).toBe(false);
-      expect(isValidColorValue('oklch(50% -0.1 100)')).toBe(false);
-    });
-  });
-
   describe('rotateOklchHue', () => {
     it('rotates hue by positive delta', () => {
       const result = rotateOklchHue('oklch(50% 0.1 30)' as OklchString, 30);
@@ -229,8 +195,8 @@ describe('utils/color', () => {
       expect(toOklch('oklch(70% 0.2 120)')).toBe('oklch(70% 0.194 120)');
     });
 
-    it('throws on L > 100% (parser silent-pass case)', () => {
-      expect(() => toOklch('oklch(150% 0.1 100)')).toThrow(/out of OKLCH range/);
+    it('throws on L > 100%', () => {
+      expect(() => toOklch('oklch(150% 0.1 100)')).toThrow(/out-of-range/);
     });
 
     it('throws on negative L', () => {

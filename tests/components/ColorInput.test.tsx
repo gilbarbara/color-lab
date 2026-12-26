@@ -114,6 +114,14 @@ describe('ColorInput', () => {
       expect(onChange).not.toHaveBeenCalled();
     });
 
+    it.each(['transparent', 'Transparent'])('does not emit for "%s"', value => {
+      setup();
+
+      fireEvent.change(getInput(), { target: { value } });
+
+      expect(onChange).not.toHaveBeenCalled();
+    });
+
     it('does not emit for out-of-range OKLCH (L > 100%)', () => {
       setup();
 

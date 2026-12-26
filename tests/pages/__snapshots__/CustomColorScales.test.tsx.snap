@@ -614,13 +614,13 @@ exports[`pages/CustomColorScales > renders correctly 1`] = `
                 </span>
                 <span
                   class="absolute right-1 -translate-y-1/2 text-tiny leading-none text-foreground-400"
-                  style="top: 61.2226%;"
+                  style="top: 61.2213%;"
                 >
                   0.10
                 </span>
                 <span
                   class="absolute right-1 -translate-y-1/2 text-tiny leading-none text-foreground-400"
-                  style="top: 27.4451%;"
+                  style="top: 27.4426%;"
                 >
                   0.20
                 </span>
@@ -651,8 +651,8 @@ exports[`pages/CustomColorScales > renders correctly 1`] = `
                     vector-effect="non-scaling-stroke"
                     x1="0"
                     x2="100"
-                    y1="61.22255582660912"
-                    y2="61.22255582660912"
+                    y1="61.22128809488064"
+                    y2="61.22128809488064"
                   />
                   <line
                     class="text-foreground/10"
@@ -661,13 +661,13 @@ exports[`pages/CustomColorScales > renders correctly 1`] = `
                     vector-effect="non-scaling-stroke"
                     x1="0"
                     x2="100"
-                    y1="27.44511165321824"
-                    y2="27.44511165321824"
+                    y1="27.442576189761294"
+                    y2="27.442576189761294"
                   />
                   <polyline
                     class="text-foreground-400"
                     fill="none"
-                    points="0,89.72734096453368 10,83.33664852692813 20,73.72021017076375 30,62.07036967536124 40,48.65059110527304 50,33.55545130418466 60,16.835616438356166 70,5 80,19.554700694314135 90,34.66672921748922 100,50.29217489209984"
+                    points="0,89.72714307161087 10,83.33621077916229 20,73.71941149977481 30,62.06913376369915 40,48.64885152379522 50,33.55314517339739 60,16.832682780363314 70,5 80,19.555246959915934 90,34.66784266626634 100,50.29387479357454"
                     stroke="currentColor"
                     stroke-dasharray="3 3"
                     stroke-linecap="round"
@@ -678,7 +678,7 @@ exports[`pages/CustomColorScales > renders correctly 1`] = `
                   <polyline
                     class="text-warning-500"
                     fill="none"
-                    points="0,89.72734096453368 10,83.33664852692813 20,73.72021017076375 30,62.07036967536124 40,50.45092887971477 50,43.65152936761119 60,37.473634828297996 70,32.136798648902236 80,27.833552261212244 90,34.6836179395759 100,50.30230812535186"
+                    points="0,89.72714307161087 10,83.33621077916229 20,73.71941149977481 30,62.06913376369915 40,50.44925686833808 50,43.649602161837564 60,37.471475754391236 70,32.134439273382384 80,27.831031376670172 90,34.68135415102837 100,50.30400840714607"
                     stroke="currentColor"
                     stroke-linecap="round"
                     stroke-linejoin="round"
@@ -688,7 +688,7 @@ exports[`pages/CustomColorScales > renders correctly 1`] = `
                   <polyline
                     class="text-success-400"
                     fill="none"
-                    points="0,76.28754925877276 10,71.45111138611372 20,64.78923749457684 30,57.62472716257271 40,50.47359674787015 50,43.677351638909734 60,37.50231503346782 70,32.16799654707263 80,27.8679208603115 90,24.77317299185589 100,23.041546256333273"
+                    points="0,76.28684694490317 10,71.45022755153131 20,64.78810362719561 30,57.62332439749099 40,50.47192558726167 50,43.67542540229507 60,37.50015703598371 70,32.16563834246923 80,27.86540126568833 90,24.77053724545865 100,23.038845518690888"
                     stroke="currentColor"
                     stroke-linecap="round"
                     stroke-linejoin="round"
@@ -700,77 +700,77 @@ exports[`pages/CustomColorScales > renders correctly 1`] = `
                   aria-expanded="false"
                   aria-label="Step 50: chroma 0.016"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-warning-500 ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 0%; top: 89.7273%;"
+                  style="left: 0%; top: 89.7271%;"
                   type="button"
                 />
                 <button
                   aria-expanded="false"
                   aria-label="Step 100: chroma 0.035"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-warning-500 ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 10%; top: 83.3366%;"
+                  style="left: 10%; top: 83.3362%;"
                   type="button"
                 />
                 <button
                   aria-expanded="false"
                   aria-label="Step 200: chroma 0.063"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-warning-500 ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 20%; top: 73.7202%;"
+                  style="left: 20%; top: 73.7194%;"
                   type="button"
                 />
                 <button
                   aria-expanded="false"
                   aria-label="Step 300: chroma 0.097"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-warning-500 ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 30%; top: 62.0704%;"
+                  style="left: 30%; top: 62.0691%;"
                   type="button"
                 />
                 <button
                   aria-expanded="false"
                   aria-label="Step 400: chroma 0.132"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-warning-500 ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 40%; top: 50.4509%;"
+                  style="left: 40%; top: 50.4493%;"
                   type="button"
                 />
                 <button
                   aria-expanded="false"
                   aria-label="Step 500: chroma 0.152"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-warning-500 ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 50%; top: 43.6515%;"
+                  style="left: 50%; top: 43.6496%;"
                   type="button"
                 />
                 <button
                   aria-expanded="false"
                   aria-label="Step 600: chroma 0.170"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-warning-500 ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 60%; top: 37.4736%;"
+                  style="left: 60%; top: 37.4715%;"
                   type="button"
                 />
                 <button
                   aria-expanded="false"
                   aria-label="Step 700: chroma 0.186"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-warning-500 ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 70%; top: 32.1368%;"
+                  style="left: 70%; top: 32.1344%;"
                   type="button"
                 />
                 <button
                   aria-expanded="false"
                   aria-label="Step 800: chroma 0.199"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-warning-500 ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 80%; top: 27.8336%;"
+                  style="left: 80%; top: 27.831%;"
                   type="button"
                 />
                 <button
                   aria-expanded="false"
                   aria-label="Step 900: chroma 0.179"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-warning-500 ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 90%; top: 34.6836%;"
+                  style="left: 90%; top: 34.6814%;"
                   type="button"
                 />
                 <button
                   aria-expanded="false"
                   aria-label="Step 950: chroma 0.132"
                   class="inline-flex shrink-0 text-base absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-warning-500 ring-1 ring-content1 transition-transform hover:scale-150"
-                  style="left: 100%; top: 50.3023%;"
+                  style="left: 100%; top: 50.304%;"
                   type="button"
                 />
               </div>

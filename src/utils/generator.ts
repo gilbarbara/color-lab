@@ -1,4 +1,5 @@
 import { objectKeys, uuid } from '@gilbarbara/helpers';
+import { getScaleStepKeys } from 'colorizr';
 
 import {
   COLOR_GROUPS,
@@ -135,11 +136,21 @@ export function getEffectiveOptions(
 ): EffectiveScaleOptions {
   const { saturation, saturationOverride, ...rest } = globalOptions;
 
-  return {
+  const options: EffectiveScaleOptions = {
     ...rest,
     ...(saturationOverride ? { saturation } : {}),
     ...color.overrides,
   };
+
+  // Changing `steps` can leave a stored lock without a matching step, and scale() throws on it.
+  // Fall back to the global lock, as the URL parser does, so a reload renders the same scale.
+  const stepKeys = getScaleStepKeys(options.steps);
+
+  options.lock = [color.overrides?.lock, globalOptions.lock].find(
+    lock => lock !== undefined && stepKeys.includes(lock),
+  );
+
+  return options;
 }
 
 /**
