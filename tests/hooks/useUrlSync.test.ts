@@ -7,6 +7,7 @@ import { CRIMSON } from '~/test-fixtures';
 import { getGeneratorStore, mockAddToast, setMockRoute } from '~/test-mocks';
 import { toOklch } from '~/utils/color';
 import { createPalette, getDefaultGlobalOptions } from '~/utils/generator';
+import { serializePaletteToUrl } from '~/utils/url';
 
 async function flushObserver() {
   await act(async () => {
@@ -377,6 +378,49 @@ describe('hooks/useUrlSync', () => {
 
       expect(historyPush).toHaveBeenCalledTimes(1);
       expect(historyPush).toHaveBeenCalledWith(null, '', expect.stringContaining('i=15'));
+    });
+
+    it('adds no history entry when Back lands on the dragged palette', async () => {
+      setMockRoute('/p/Primary-FF0044');
+
+      const { rerender } = renderHook(() => useUrlSync());
+
+      historyPush.mockClear();
+
+      interactingEl.setAttribute('data-interacting', 'true');
+      await flushObserver();
+      act(() => getGeneratorStore().getState().updateGlobalOptions({ steps: 12 }));
+
+      setMockRoute(serializePaletteToUrl(getGeneratorStore().getState()));
+      rerender();
+
+      interactingEl.removeAttribute('data-interacting');
+      await flushObserver();
+
+      expect(historyPush).not.toHaveBeenCalled();
+    });
+
+    it('adds no history entry when the palette ends up unchanged', async () => {
+      setMockRoute('/p/Primary-FF0044');
+
+      renderHook(() => useUrlSync());
+      historyPush.mockClear();
+
+      interactingEl.setAttribute('data-interacting', 'true');
+      await flushObserver();
+
+      // Out and back: new references, same palette.
+      act(() => {
+        const { globalOptions, updateGlobalOptions } = getGeneratorStore().getState();
+
+        updateGlobalOptions({ steps: 15 });
+        updateGlobalOptions({ steps: globalOptions.steps });
+      });
+
+      interactingEl.removeAttribute('data-interacting');
+      await flushObserver();
+
+      expect(historyPush).not.toHaveBeenCalled();
     });
 
     it('resumes normal sync after release', async () => {
