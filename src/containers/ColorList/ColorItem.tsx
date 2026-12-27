@@ -18,6 +18,7 @@ import Collapse from '~/components/Collapse';
 import ColorBox from '~/components/ColorBox';
 import ColorInput from '~/components/ColorInput';
 import ConfirmTooltip from '~/components/ConfirmTooltip';
+import DraftTag from '~/components/DraftTag';
 import EditableInput from '~/components/EditableInput';
 import TooltipClickable from '~/components/TooltipClickable';
 
@@ -38,6 +39,8 @@ interface ColorItemProps {
   colorEntry: ColorEntry;
   index: number;
   isOnlyColor: boolean;
+  /** Set when this card edits a draft: the color it was copied from. */
+  original?: ColorEntry;
   saturationOverride: boolean;
 }
 
@@ -46,7 +49,7 @@ interface ColorItemState {
 }
 
 function ColorItem(props: ColorItemProps) {
-  const { colorEntry, index, isOnlyColor, saturationOverride } = props;
+  const { colorEntry, index, isOnlyColor, original, saturationOverride } = props;
   const { activeColorId, removeColor, setActiveColor, updateColor } = useGenerator(
     'activeColorId',
     'removeColor',
@@ -216,46 +219,57 @@ function ColorItem(props: ColorItemProps) {
           </PopoverContent>
         </Popover>
         <div className="w-full space-y-2">
-          <div className="flex items-center gap-1">
-            <EditableInput
-              aria-label="Color name"
-              classNames={{
-                innerWrapper: 'pb-0',
-                inputWrapper: ' h-6 min-h-6',
-                input: 'text-base font-semibold text-foreground-800',
-              }}
-              disableAnimation
-              name={`color-name-${index}`}
-              onCommit={handleCommitName}
-              size="sm"
-              value={colorEntry.name}
-              variant="underlined"
-            />
-            <ConfirmTooltip
-              confirmMessage="Click again to remove"
-              isDisabled={isOnlyColor || !isActive}
-              onConfirm={() => {
-                trackEvent('color:remove');
+          <div className={cn('flex items-center gap-1', { 'min-h-6': original })}>
+            {original ? (
+              <>
+                <span className="truncate px-1 text-base font-semibold text-foreground-800">
+                  {original.name}
+                </span>
+                <DraftTag />
+              </>
+            ) : (
+              <>
+                <EditableInput
+                  aria-label="Color name"
+                  classNames={{
+                    innerWrapper: 'pb-0',
+                    inputWrapper: ' h-6 min-h-6',
+                    input: 'text-base font-semibold text-foreground-800',
+                  }}
+                  disableAnimation
+                  name={`color-name-${index}`}
+                  onCommit={handleCommitName}
+                  size="sm"
+                  value={colorEntry.name}
+                  variant="underlined"
+                />
+                <ConfirmTooltip
+                  confirmMessage="Click again to remove"
+                  isDisabled={isOnlyColor || !isActive}
+                  onConfirm={() => {
+                    trackEvent('color:remove');
 
-                let nextActiveId: string | null = null;
+                    let nextActiveId: string | null = null;
 
-                flushSync(() => {
-                  nextActiveId = removeColor(colorEntry.id);
-                });
+                    flushSync(() => {
+                      nextActiveId = removeColor(colorEntry.id);
+                    });
 
-                if (nextActiveId) requestColorScroll(nextActiveId);
-              }}
-            >
-              <Button
-                aria-label={`Remove ${colorEntry.name} color`}
-                isDisabled={isOnlyColor || !isActive}
-                isIconOnly
-                size="xs"
-                variant="light"
-              >
-                <TrashIcon className="text-base" />
-              </Button>
-            </ConfirmTooltip>
+                    if (nextActiveId) requestColorScroll(nextActiveId);
+                  }}
+                >
+                  <Button
+                    aria-label={`Remove ${colorEntry.name} color`}
+                    isDisabled={isOnlyColor || !isActive}
+                    isIconOnly
+                    size="xs"
+                    variant="light"
+                  >
+                    <TrashIcon className="text-base" />
+                  </Button>
+                </ConfirmTooltip>
+              </>
+            )}
           </div>
 
           <ColorInput
@@ -324,6 +338,7 @@ function ColorItem(props: ColorItemProps) {
             mode={mode}
             onClickMode={handleClickMode}
             onClickRandom={handleClickRandom}
+            original={original}
           />
         </div>
       </Collapse>

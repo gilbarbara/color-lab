@@ -117,6 +117,9 @@ Per-color actions from the sidebar card, including per-color overrides of the `o
 | **color:chroma_curve** | Chroma curve override | `{ mode, amount, peak }` (scalar) or `{ mode, low, high }` (range) | `ScaleColorOptions/ChromaCurve.tsx` |
 | **color:chroma_curve_mode** | Chroma curve mode override | `{ mode }` | `ScaleColorOptions/ChromaCurve.tsx` |
 | **color:chroma_curve_reset** | Reset chroma curve field | — | `ScaleColorOptions/ChromaCurve.tsx` |
+| **color:draft_add** | Add the draft to the palette (sidebar card) | — | `ColorDraft/Actions.tsx` (`source="color"`) |
+| **color:draft_discard** | Discard the draft (sidebar card) | — | `ColorDraft/Actions.tsx` (`source="color"`) |
+| **color:draft_replace** | Replace the original with the draft (sidebar card) | — | `ColorDraft/Actions.tsx` (`source="color"`) |
 | **color:edit** | Change color value | `{ source, mode }` | `ColorList/ColorItem.tsx` |
 | **color:group** | Set a group from the sidebar card (`value: 'none'` unassigns) | `{ value }` | `ColorGroupMenu.tsx` (`source="color"`) |
 | **color:hue_shift** | Hue shift override | `{ mode, value }` (scalar) or `{ mode, low, high }` (range) | `ScaleColorOptions/HueShift.tsx` |
@@ -251,14 +254,18 @@ Tools invoked on a single generated ramp row in the palette view.
 | --- | --- | --- | --- |
 | **scale:charts** | Toggle distribution charts (shift = all) | `{ scope, enabled }` | `ColorCharts/Button.tsx` |
 | **scale:contrast** | Open the contrast grid | — | `ContrastGrid/index.tsx` |
-| **scale:copy** | Copy the color value | — | `Palette/Scale.tsx` |
+| **scale:copy** | Copy the color (or draft) value | — | `Palette/Scale.tsx`, `Palette/DraftBar.tsx` |
 | **scale:copy_swatch** | Copy a tone swatch value | — | `Palette/Swatch.tsx` |
+| **scale:draft** | Create a draft of the color, or go to the existing one (`created: false`) | `{ created }` | `ColorDraft/Button.tsx` |
+| **scale:draft_add** | Add the draft to the palette (scale row) | — | `ColorDraft/Actions.tsx` (`source="scale"`) |
+| **scale:draft_discard** | Discard the draft (scale row) | — | `ColorDraft/Actions.tsx` (`source="scale"`) |
+| **scale:draft_replace** | Replace the original with the draft (scale row) | — | `ColorDraft/Actions.tsx` (`source="scale"`) |
 | **scale:export** | Open the scale export drawer | — | `ExportScale.tsx` |
 | **scale:export_copy** | Copy the whole scale export | `{ format, color_format }` | `ExportScale.tsx` |
 | **scale:group** | Set a group from the scale row (`value: 'none'` unassigns) | `{ value }` | `ColorGroupMenu.tsx` (`source="scale"`) |
 | **scale:info** | Open the Color Info modal | — | `ColorInfo/index.tsx` |
 | **scale:preview** | View live preview of the scale | — | `Preview/Button.tsx` (`source="scale"`) |
-| **scale:select** | Activate a color from its scale-row swatch | — | `Palette/Scale.tsx` |
+| **scale:select** | Activate a color (or draft) from its scale-row swatch | — | `Palette/Scale.tsx`, `Palette/DraftBar.tsx` |
 
 ---
 

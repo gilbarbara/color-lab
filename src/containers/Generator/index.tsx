@@ -2,6 +2,7 @@
 
 import { Divider } from '@heroui/react';
 
+import useDraftStorage from '~/hooks/useDraftStorage';
 import useGroupFilterSync from '~/hooks/useGroupFilterSync';
 import usePaletteIdSync from '~/hooks/usePaletteIdSync';
 import useSessionSnapshot from '~/hooks/useSessionSnapshot';
@@ -20,6 +21,8 @@ export default function Generator() {
   // is synchronous, so useUrlSync (next) reads the already-cleared appStore.
   usePaletteIdSync();
   useUrlSync();
+  // After useUrlSync: saved drafts only apply to the palette they were made on.
+  useDraftStorage();
   // Retires group filters whose group no longer exists — runs here, not in GroupToolbar,
   // because that unmounts in preview view and the filter would survive unpruned.
   useGroupFilterSync();

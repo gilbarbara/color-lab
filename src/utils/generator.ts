@@ -18,10 +18,12 @@ import {
   MODE_DEFAULT,
   STEPS_DEFAULT,
 } from '~/config/scale';
-import { getChromaAsPercentage, getRandomColor } from '~/utils/color';
+import { formatOklchUrl, getChromaAsPercentage, getRandomColor } from '~/utils/color';
+import { normalizeColorName } from '~/utils/export';
 import { isSameOptionValue, isStructurallyEqualOption } from '~/utils/scale-options';
 
 import type {
+  ColorDraft,
   ColorEntry,
   ColorGroup,
   ColorOverrides,
@@ -47,6 +49,27 @@ export function addColor(state: GeneratorState, value: OklchString, name?: strin
   return {
     ...state,
     colors: [...state.colors, newColor],
+  };
+}
+
+/**
+ * Insert a new color right after an existing one.
+ * Returns unchanged state if at MAX_COLORS or if the reference color is missing.
+ */
+export function addColorAfter(
+  state: GeneratorState,
+  id: string,
+  color: ColorEntry,
+): GeneratorState {
+  const index = state.colors.findIndex(entry => entry.id === id);
+
+  if (index === -1 || state.colors.length >= MAX_COLORS) {
+    return state;
+  }
+
+  return {
+    ...state,
+    colors: [...state.colors.slice(0, index + 1), color, ...state.colors.slice(index + 1)],
   };
 }
 
@@ -101,6 +124,24 @@ export function getActivePreset(globalOptions: GlobalScaleOptions): PresetKey | 
 }
 
 /**
+ * First free "<name> Copy" name. Exports derive variable names from the color name, so a
+ * repeated one would make a scale override another. Compared as exported, for the same reason.
+ */
+export function getCopyName(name: string, colors: ColorEntry[]): string {
+  const names = new Set(colors.map(color => normalizeColorName(color.name)));
+  const base = `${name} Copy`;
+  let candidate = base;
+  let count = 1;
+
+  while (names.has(normalizeColorName(candidate))) {
+    count += 1;
+    candidate = `${base} ${count}`;
+  }
+
+  return candidate;
+}
+
+/**
  * Get default color name for a given index
  */
 export function getDefaultColorName(index: number): string {
@@ -127,11 +168,23 @@ export function getDefaultGlobalOptions(color: OklchString): DefaultScaleOptions
 }
 
 /**
+ * A draft as a full color entry, for the components that take one. The name is suffixed so
+ * accessible names and modal titles don't collide with the original's.
+ */
+export function getDraftEntry(original: ColorEntry, draft: ColorDraft): ColorEntry {
+  return {
+    ...draft,
+    name: `${original.name} draft`,
+    ...(original.group && { group: original.group }),
+  };
+}
+
+/**
  * Merge global options with per-color overrides.
  * If saturationOverride is false, omit saturation to use color's natural saturation.
  */
 export function getEffectiveOptions(
-  color: ColorEntry,
+  color: Pick<ColorEntry, 'overrides'>,
   globalOptions: GlobalScaleOptions,
 ): EffectiveScaleOptions {
   const { saturation, saturationOverride, ...rest } = globalOptions;
@@ -141,6 +194,13 @@ export function getEffectiveOptions(
     ...(saturationOverride ? { saturation } : {}),
     ...color.overrides,
   };
+
+  // A preset, or Back, can move the shared range past a color's own bound, and scale() throws when
+  // they cross. Fall back to the shared range, as the URL parser does.
+  if (options.minLightness >= options.maxLightness) {
+    options.minLightness = globalOptions.minLightness;
+    options.maxLightness = globalOptions.maxLightness;
+  }
 
   // Changing `steps` can leave a stored lock without a matching step, and scale() throws on it.
   // Fall back to the global lock, as the URL parser does, so a reload renders the same scale.
@@ -162,6 +222,66 @@ export function getUsedGroups(colors: ColorEntry[]): ColorGroup[] {
   const present = new Set(colors.map(color => color.group));
 
   return objectKeys(COLOR_GROUPS).filter(group => present.has(group));
+}
+
+/**
+ * Whether Replace would change anything the palette shows. Options are compared by value, not
+ * shape: switching a curve to Split without moving it leaves the scale and the URL as they were.
+ */
+export function hasDraftChanges(
+  original: ColorEntry,
+  draft: ColorDraft,
+  globalOptions: GlobalScaleOptions,
+): boolean {
+  if (formatOklchUrl(original.value) !== formatOklchUrl(draft.value)) {
+    return true;
+  }
+
+  const before = getEffectiveOptions(original, globalOptions);
+  const after = getEffectiveOptions(draft, globalOptions);
+
+  return [original.overrides, draft.overrides].some(overrides =>
+    objectKeys(overrides ?? {}).some(key => !isSameOptionValue(key, before[key], after[key])),
+  );
+}
+
+/**
+ * Re-attach drafts after the palette was replaced from the URL. Hydration hands ids out by
+ * position, so an id can't say which color a draft belongs to: match the original by name and
+ * value instead, same position first. A draft whose original is gone or changed is dropped.
+ */
+export function rekeyDrafts(
+  drafts: Record<string, ColorDraft>,
+  previousColors: ColorEntry[],
+  nextColors: ColorEntry[],
+): Record<string, ColorDraft> {
+  if (!objectKeys(drafts).length) {
+    return drafts;
+  }
+
+  const signature = (color: ColorEntry) => `${color.name}/${formatOklchUrl(color.value)}`;
+  const next: Record<string, ColorDraft> = {};
+
+  for (const [index, original] of previousColors.entries()) {
+    const draft = drafts[original.id];
+
+    if (!draft) {
+      continue;
+    }
+
+    const target = signature(original);
+    const samePosition = nextColors[index];
+    const match =
+      samePosition && !next[samePosition.id] && signature(samePosition) === target
+        ? samePosition
+        : nextColors.find(color => !next[color.id] && signature(color) === target);
+
+    if (match) {
+      next[match.id] = draft;
+    }
+  }
+
+  return next;
 }
 
 /**

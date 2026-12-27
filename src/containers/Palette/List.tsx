@@ -5,7 +5,7 @@ import { getEffectiveOptions } from '~/utils/generator';
 import Scale from './Scale';
 
 export default function PaletteList() {
-  const { globalOptions } = useGenerator('globalOptions');
+  const { drafts, globalOptions } = useGenerator('drafts', 'globalOptions');
   const colors = useGroupFilteredColors();
 
   return (
@@ -13,7 +13,17 @@ export default function PaletteList() {
       {colors.map(colorEntry => {
         const options = getEffectiveOptions(colorEntry, globalOptions);
 
-        return <Scale key={colorEntry.id} colorEntry={colorEntry} options={options} />;
+        const draft = drafts[colorEntry.id];
+
+        return (
+          <Scale
+            key={colorEntry.id}
+            colorEntry={colorEntry}
+            draft={draft}
+            draftOptions={draft && getEffectiveOptions(draft, globalOptions)}
+            options={options}
+          />
+        );
       })}
     </div>
   );

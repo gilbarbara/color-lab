@@ -13,12 +13,14 @@ import { type ColorMode } from '@transience/color-picker';
 import useApp from '~/hooks/useApp';
 import useGenerator from '~/hooks/useGenerator';
 import { trackEvent } from '~/utils/analytics';
+import { getEffectiveOptions } from '~/utils/generator';
 
 import Badge from '~/components/Badge';
 import Button from '~/components/Button';
 import Collapse from '~/components/Collapse';
 import ScaleColorOptions from '~/components/ScaleColorOptions';
 import Tooltip from '~/components/Tooltip';
+import DraftActions from '~/containers/ColorDraft/Actions';
 import ColorGroupMenu from '~/containers/ColorGroupMenu';
 import PreviewButton from '~/containers/Preview/Button';
 
@@ -29,10 +31,11 @@ interface ColorActionsProps {
   mode: ColorMode;
   onClickMode: (value: ColorMode) => void;
   onClickRandom: () => void;
+  original?: ColorEntry;
 }
 
 export default function ColorActions(props: ColorActionsProps) {
-  const { colorEntry, mode, onClickMode, onClickRandom } = props;
+  const { colorEntry, mode, onClickMode, onClickRandom, original } = props;
   const { clearColorOverrides, globalOptions, setColorOverride } = useGenerator(
     'clearColorOverrides',
     'globalOptions',
@@ -77,13 +80,15 @@ export default function ColorActions(props: ColorActionsProps) {
               </Badge>
             </Button>
           </Tooltip>
-          <PreviewButton
-            colorEntry={colorEntry}
-            onPreview={() => toggleBottomBar(false)}
-            placement="bottom-start"
-            source="color"
-            variant="light"
-          />
+          {!original && (
+            <PreviewButton
+              colorEntry={colorEntry}
+              onPreview={() => toggleBottomBar(false)}
+              placement="bottom-start"
+              source="color"
+              variant="light"
+            />
+          )}
           <Tooltip content="Random color" placement="bottom">
             <Button
               aria-label={`Random color for ${colorEntry.name}`}
@@ -95,7 +100,7 @@ export default function ColorActions(props: ColorActionsProps) {
               <ArrowsClockwiseIcon className="text-base" />
             </Button>
           </Tooltip>
-          <ColorGroupMenu colorEntry={colorEntry} source="color" />
+          {!original && <ColorGroupMenu colorEntry={colorEntry} source="color" />}
         </div>
         <Dropdown>
           <Tooltip content="Color mode" placement="bottom">
@@ -135,12 +140,18 @@ export default function ColorActions(props: ColorActionsProps) {
           headingSize="md"
           onReset={handleResetOptions}
           onUpdate={handleUpdateOptions}
-          options={{ ...globalOptions, ...colorEntry.overrides }}
+          options={{ ...globalOptions, ...getEffectiveOptions(colorEntry, globalOptions) }}
           seedColor={colorEntry.value}
           showLock
           source="color"
         />
       </Collapse>
+      {original && (
+        <>
+          <Divider className="my-4" />
+          <DraftActions className="flex-1" original={original} source="color" />
+        </>
+      )}
     </div>
   );
 }

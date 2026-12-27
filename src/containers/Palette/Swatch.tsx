@@ -7,7 +7,7 @@ import useApp from '~/hooks/useApp';
 import { trackEvent } from '~/utils/analytics';
 import { formatOklch } from '~/utils/color';
 
-import Tooltip from '~/components/Tooltip';
+import Tooltip, { type TooltipProps } from '~/components/Tooltip';
 
 interface SwatchProps {
   className?: string;
@@ -18,10 +18,20 @@ interface SwatchProps {
   name?: string;
   step: string;
   stepClassName?: string;
+  tooltipPlacement?: NonNullable<TooltipProps['placement']>;
 }
 
 function Swatch(props: SwatchProps) {
-  const { className, color, interactive = true, lock, name, step, stepClassName } = props;
+  const {
+    className,
+    color,
+    interactive = true,
+    lock,
+    name,
+    step,
+    stepClassName,
+    tooltipPlacement = 'bottom',
+  } = props;
   // Store gamut drives clipboard text and tooltip content (post-mount user
   // preference). The painted background uses CSS vars instead — see below.
   const { gamut } = useApp('gamut');
@@ -87,7 +97,7 @@ function Swatch(props: SwatchProps) {
   );
 
   return (
-    <Tooltip content={displayColor} placement="bottom" size="lg">
+    <Tooltip content={displayColor} placement={tooltipPlacement} size="lg">
       {interactive ? (
         <button
           aria-label={`Copy ${name ? `${name} ${step}` : step}${isLocked ? ', locked' : ''}`}

@@ -27,6 +27,7 @@ That one rule is why so much else looks the way it does. The URL carries two sha
 
 - **Build it** — add a color (its hue is the last color's, rotated by the current spacing angle), remove, rename, reorder, randomize, pick.
 - **Shape it** — the two option surfaces above, at either level, plus one-click Tailwind / Material / Bootstrap / Open Color presets.
+- **Compare a tweak** — copy a color into a draft next to the original, then replace, add or discard it.
 - **Organize it** — give each color a group (brand, neutral, semantic, decorative), and filter the view by group.
 - **Inspect it** — distribution charts, per-step Color Info (OKLCH, APCA contrast, gamut drift), and a contrast grid of every step against every other.
 - **Preview it** — real components and typography rendered in your colors.
@@ -38,7 +39,7 @@ Only the last is gated on auth. Naming, sharing and exporting are deliberately f
 
 ## The URL is the state
 
-The palette lives in the URL. The store follows it; there is no competing persisted copy, no autosave, no draft.
+The palette lives in the URL. The store follows it; there is no competing persisted copy and no autosave.
 
 Nearly every design decision downstream falls out of this. Back/forward is undo/redo for free. Sharing is copying the address bar. A reload of an unsaved palette loses nothing. Saving is *not* how you keep a palette — it's how you give it a name and a home.
 
@@ -64,12 +65,15 @@ There are four Zustand stores, but the number that matters is four **scopes**. S
 |---|---|---|
 | the palette | `colors`, `globalOptions`, `name` | **the URL** |
 | *this* palette, this session | `activeColorId`, `previewColorId`, `chartColorIds`, `groupFilter` | memory only |
+| *this* palette, this tab | `drafts` | memory, plus `sessionStorage` tied to the exact palette URL |
 | the user | `view`, `gamut`, `colorSpacing`, export formats, panel visibility | `localStorage` |
 | the account | the saved palettes | Firestore |
 
 The second row is the one that gets mishandled. That state is *palette-relative*: an active color, a previewed color, an open chart, a group filter — each means something only against the palette in front of you. Persist any of it and you carry a stale selection into the next palette. `appStore`'s own comment on `groupFilter` makes the argument, and it generalizes to the whole row.
 
-The third row is the opposite: preferences about how you like to work, true across any palette, so they persist. `appStore` writes them through `partialize`, and a pre-paint script in `app/layout.tsx` re-applies them to `<html>` (`data-gamut`, `data-sidebar`, `data-preview`, and the two panel flags) before React mounts — so the first paint is already correct rather than flashing a default.
+`drafts` are the exception, because losing one loses work. They are stored with the palette URL they were made on and ignored for any other, which is what keeps them from leaking (see [Color Drafts](./palette.md#color-drafts)).
+
+The user row is the opposite: preferences about how you like to work, true across any palette, so they persist. `appStore` writes them through `partialize`, and a pre-paint script in `app/layout.tsx` re-applies them to `<html>` (`data-gamut`, `data-sidebar`, `data-preview`, and the two panel flags) before React mounts — so the first paint is already correct rather than flashing a default.
 
 Mechanically: `appStore`, `authStore` and `palettesStore` are ordinary module singletons. **`generatorStore` is not.** It is a **per-request factory** (`createGeneratorStore`), handed down through Context and read via `useGenerator()` / `useGeneratorStoreApi()`. It has to be: the generator routes are `force-dynamic`, and a module-level store would be shared across requests on the server, leaking one visitor's palette into another's SSR output.
 

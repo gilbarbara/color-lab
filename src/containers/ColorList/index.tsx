@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { Fragment, memo } from 'react';
 
 import useGenerator from '~/hooks/useGenerator';
 
@@ -6,9 +6,10 @@ import ColorPresets from '~/components/ColorPresets';
 import ReorderColors from '~/containers/ReorderColors';
 
 import ColorItem from './ColorItem';
+import DraftItem from './DraftItem';
 
 function ColorList() {
-  const { colors, globalOptions } = useGenerator('colors', 'globalOptions');
+  const { colors, drafts, globalOptions } = useGenerator('colors', 'drafts', 'globalOptions');
 
   return (
     <div className="p-4" data-testid="ColorList">
@@ -19,13 +20,22 @@ function ColorList() {
       </div>
       <div className="space-y-4 mt-4">
         {colors.map((colorEntry, index) => (
-          <ColorItem
-            key={colorEntry.id}
-            colorEntry={colorEntry}
-            index={index}
-            isOnlyColor={colors.length === 1}
-            saturationOverride={globalOptions.saturationOverride}
-          />
+          <Fragment key={colorEntry.id}>
+            <ColorItem
+              colorEntry={colorEntry}
+              index={index}
+              isOnlyColor={colors.length === 1}
+              saturationOverride={globalOptions.saturationOverride}
+            />
+            {drafts[colorEntry.id] && (
+              <DraftItem
+                draft={drafts[colorEntry.id]}
+                index={index}
+                original={colorEntry}
+                saturationOverride={globalOptions.saturationOverride}
+              />
+            )}
+          </Fragment>
         ))}
       </div>
       <ReorderColors />

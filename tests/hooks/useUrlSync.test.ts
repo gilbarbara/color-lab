@@ -7,7 +7,7 @@ import { CRIMSON } from '~/test-fixtures';
 import { getGeneratorStore, mockAddToast, setMockRoute } from '~/test-mocks';
 import { toOklch } from '~/utils/color';
 import { createPalette, getDefaultGlobalOptions } from '~/utils/generator';
-import { serializePaletteToUrl } from '~/utils/url';
+import { parsePaletteFromUrl, serializePaletteToUrl } from '~/utils/url';
 
 async function flushObserver() {
   await act(async () => {
@@ -295,6 +295,85 @@ describe('hooks/useUrlSync', () => {
     });
   });
 
+  describe('drafts', () => {
+    it('keeps ids unique, and the draft on its own color, when Back restores a removed one', () => {
+      const url = '/p/A-60_0.1_150/B-60_0.1_227/C-60_0.1_20';
+      const { state } = parsePaletteFromUrl(url)!;
+
+      // Ids from the parser, as on any opened or reloaded palette.
+      getGeneratorStore().setState({ ...state, activeColorId: state.colors[0].id });
+      setMockRoute(url);
+
+      const { rerender } = renderHook(() => useUrlSync());
+      const { createDraft, removeColor } = getGeneratorStore().getState();
+
+      act(() => {
+        createDraft(state.colors[2].id);
+        removeColor(state.colors[0].id);
+      });
+      setMockRoute(historyPush.mock.calls.at(-1)![2]);
+      rerender();
+      setMockRoute(url);
+      rerender();
+
+      const { colors, drafts } = getGeneratorStore().getState();
+
+      expect(colors.map(color => color.name)).toEqual(['A', 'B', 'C']);
+      expect(new Set(colors.map(color => color.id)).size).toBe(3);
+      expect(Object.keys(drafts)).toEqual([colors[2].id]);
+    });
+
+    it('drops the draft when the URL loads another palette', () => {
+      setMockRoute('/p/Primary-FF0044');
+
+      const { rerender } = renderHook(() => useUrlSync());
+      const { colors, createDraft } = getGeneratorStore().getState();
+
+      act(() => {
+        createDraft(colors[0].id);
+      });
+
+      // Same name and position, as New Palette produces.
+      setMockRoute('/p/Primary-60_0.139_227');
+      rerender();
+
+      const state = getGeneratorStore().getState();
+
+      expect(state.drafts).toEqual({});
+      expect(state.activeColorId).toBe(state.colors[0].id);
+    });
+
+    it('keeps the other draft, still active, when Back undoes an added one', () => {
+      const url = '/p/One-60_0.21_150/Two-60_0.139_227';
+
+      setMockRoute(url);
+
+      const { rerender } = renderHook(() => useUrlSync());
+      const { addDraft, colors, createDraft } = getGeneratorStore().getState();
+
+      act(() => {
+        createDraft(colors[0].id);
+        createDraft(colors[1].id);
+        addDraft(colors[0].id);
+      });
+
+      const draft = getGeneratorStore().getState().drafts[colors[1].id];
+
+      act(() => getGeneratorStore().getState().setActiveColor(draft.id));
+
+      setMockRoute(historyPush.mock.calls.at(-1)![2]);
+      rerender();
+      setMockRoute(url);
+      rerender();
+
+      const state = getGeneratorStore().getState();
+
+      expect(state.colors.map(color => color.name)).toEqual(['One', 'Two']);
+      expect(state.drafts).toEqual({ [state.colors[1].id]: draft });
+      expect(state.activeColorId).toBe(draft.id);
+    });
+  });
+
   describe('session palette path (Header logo)', () => {
     it('seeds sessionPalettePath from the current palette on mount', () => {
       setMockRoute('/p/Primary-63.27_0.254_19.9');
@@ -417,6 +496,28 @@ describe('hooks/useUrlSync', () => {
         updateGlobalOptions({ steps: globalOptions.steps });
       });
 
+      interactingEl.removeAttribute('data-interacting');
+      await flushObserver();
+
+      expect(historyPush).not.toHaveBeenCalled();
+    });
+
+    it('adds no history entry for a draft edit', async () => {
+      setMockRoute('/p/Primary-FF0044');
+
+      renderHook(() => useUrlSync());
+      historyPush.mockClear();
+
+      const { colors, createDraft, updateColor } = getGeneratorStore().getState();
+      let draftId: string | null = null;
+
+      act(() => {
+        draftId = createDraft(colors[0].id);
+      });
+
+      interactingEl.setAttribute('data-interacting', 'true');
+      await flushObserver();
+      act(() => updateColor(draftId!, { value: toOklch('oklch(0.7 0.15 180)') }));
       interactingEl.removeAttribute('data-interacting');
       await flushObserver();
 

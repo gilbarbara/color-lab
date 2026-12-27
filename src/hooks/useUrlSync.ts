@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef } from 'react';
+import { uuid } from '@gilbarbara/helpers';
 import { addToast } from '@heroui/react';
 import { usePathname, useSearchParams } from 'next/navigation';
 
@@ -8,6 +9,7 @@ import { PALETTE_PATH_PREFIX } from '~/config/globals';
 import { DATA_INTERACTING_ATTR } from '~/config/ui';
 import { useGeneratorStoreApi } from '~/hooks/useGeneratorStore';
 import { useAppStore } from '~/stores/appStore';
+import { rekeyDrafts } from '~/utils/generator';
 import {
   decoratePaletteUrl,
   getPaletteIdFromUrl,
@@ -102,14 +104,24 @@ export default function useUrlSync() {
         if (storeUrlWithoutId !== urlWithoutId) {
           applyingFromUrl.current = true;
           generatorStoreApi.setState(state => {
-            const colors = urlState.colors.map((c, index) =>
-              state.colors[index] ? { ...c, id: state.colors[index].id } : c,
-            );
-            const activeColorId = colors.some(c => c.id === state.activeColorId)
+            const usedIds = new Set(state.colors.map(color => color.id));
+            const colors = urlState.colors.map((c, index) => {
+              if (state.colors[index]) {
+                return { ...c, id: state.colors[index].id };
+              }
+
+              // Parsed ids come from text and position. Once a removal has shifted the others,
+              // the id of a color brought back here can already belong to one of them.
+              return usedIds.has(c.id) ? { ...c, id: uuid() } : c;
+            });
+            const drafts = rekeyDrafts(state.drafts, state.colors, colors);
+            const activeColorId = colors.some(
+              c => c.id === state.activeColorId || drafts[c.id]?.id === state.activeColorId,
+            )
               ? state.activeColorId
               : (colors[0]?.id ?? null);
 
-            return { ...urlState, colors, activeColorId };
+            return { ...urlState, colors, activeColorId, drafts };
           });
           applyingFromUrl.current = false;
           syncedUrl.current = serializePaletteToUrl(generatorStoreApi.getState());

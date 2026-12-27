@@ -1,5 +1,5 @@
-import { createColorEntry, CRIMSON } from '~/test-fixtures';
-import { getGeneratorStore } from '~/test-mocks';
+import { BLUE, createColorEntry, CRIMSON } from '~/test-fixtures';
+import { getGeneratorStore, mockClipboard } from '~/test-mocks';
 import { fireEvent, render, screen } from '~/test-utils';
 import { getDefaultGlobalOptions } from '~/utils/generator';
 
@@ -20,6 +20,12 @@ function countSwatches(): number {
 describe('Scale', () => {
   const colorEntry = createColorEntry('Primary', CRIMSON);
   const options = getDefaultGlobalOptions(CRIMSON);
+  const draftProps = {
+    colorEntry,
+    draft: { id: 'draft', value: BLUE },
+    draftOptions: getDefaultGlobalOptions(BLUE),
+    options,
+  };
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -37,6 +43,24 @@ describe('Scale', () => {
       render(<Scale colorEntry={{ ...colorEntry, group: 'brand' }} options={options} />);
 
       expect(screen.getByTestId('Scale')).toMatchSnapshot();
+    });
+
+    it('renders the draft under the original', () => {
+      render(<Scale {...draftProps} />);
+
+      expect(screen.getByTestId('DraftBar')).toBeInTheDocument();
+      expect(countSwatches()).toBe(options.steps * 2);
+      expect(screen.getByRole('button', { name: 'Copy Primary 500' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Copy Primary draft 500' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Go to Primary draft' })).toBeInTheDocument();
+    });
+
+    it('renders both charts for a color with a draft', () => {
+      getGeneratorStore().setState({ chartColorIds: new Set([colorEntry.id]) });
+
+      render(<Scale {...draftProps} />);
+
+      expect(screen.getAllByTestId('ColorCharts')).toHaveLength(2);
     });
 
     it('renders the charts when the color is toggled on', () => {
@@ -61,6 +85,40 @@ describe('Scale', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Select Primary' }));
 
       expect(mockScrollToColor).toHaveBeenCalledWith(colorEntry.id);
+    });
+
+    it('switches the tab of both charts together', () => {
+      getGeneratorStore().setState({ chartColorIds: new Set([colorEntry.id]) });
+
+      render(<Scale {...draftProps} />);
+
+      fireEvent.click(screen.getAllByRole('tab', { name: 'Hue' })[0]);
+
+      for (const tab of screen.getAllByRole('tab', { name: 'Hue' })) {
+        expect(tab).toHaveAttribute('aria-selected', 'true');
+      }
+    });
+
+    it('creates a draft and goes to it', () => {
+      getGeneratorStore().setState({ colors: [colorEntry] });
+      render(<Scale colorEntry={colorEntry} options={options} />);
+
+      fireEvent.click(screen.getByRole('button', { name: 'Create draft of Primary' }));
+
+      const draft = getGeneratorStore().getState().drafts[colorEntry.id];
+
+      expect(draft.value).toBe(colorEntry.value);
+      expect(mockScrollToColor).toHaveBeenCalledWith(draft.id);
+    });
+
+    it('selects and copies the draft from its bar', () => {
+      render(<Scale {...draftProps} />);
+
+      fireEvent.click(screen.getByRole('button', { name: 'Select Primary draft' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Copy OKLCH code for Primary draft' }));
+
+      expect(mockScrollToColor).toHaveBeenCalledWith('draft');
+      expect(mockClipboard.writeText).toHaveBeenCalledWith(BLUE);
     });
 
     it('re-renders when the color entry changes', () => {

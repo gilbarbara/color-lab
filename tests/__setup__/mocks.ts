@@ -180,6 +180,7 @@ beforeEach(async () => {
   generatorStoreHolder.store.setState({
     ...base,
     activeColorId: base.colors[0].id,
+    drafts: {},
     previewColorId: base.colors[0].id,
   });
 
