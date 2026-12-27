@@ -79,6 +79,22 @@ Reordering re-bases the palette: `colors[0]` is the seed that defines the palett
 
 Reorder also supports **keyboard**: focus a row's grip and use ArrowUp/ArrowDown/Home/End. Nothing about the drag path is special to assert — but if drag is flaky in your session, keyboard is the reliable route.
 
+## Drafts
+
+A draft is a temporary copy of a color, shown directly under it. It is not part of the palette, so the URL must not move until it is replaced or added.
+
+| Step | Drive | Expect |
+|---|---|---|
+| create | button `Create draft of <Name>` (scale header) | testid `DraftBar` · a `<Name> draft settings` card after the original, with `aria-current="true"` · the button is now `Go to <Name> draft` |
+| tweak | `setRange` a slider in the draft card | only the lower scale changes · URL and `history.length` unchanged |
+| charts | `View Charts for <Name>` | two testid `ColorCharts` below the pair; changing a tab in one changes both |
+| reload | reload | the draft is still there |
+| replace | `Replace <Name> with its draft` (disabled until the draft differs) | the original's URL segment takes the draft's value · no `DraftBar` · Back restores the old value |
+| add | `Add <Name> draft to the palette` | `<Name>+Copy` segment right after the original · disabled at 10 colors |
+| discard | `Discard <Name> draft` | no `DraftBar` · URL unchanged |
+
+Drafts must not appear in Export All, the live preview, the grid view, the mobile color strip or the reorder list. `New Palette` drops them.
+
 ## History = undo/redo
 
 The whole point of the URL-as-state design. After a chain of edits:

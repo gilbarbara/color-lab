@@ -12,20 +12,28 @@ import type { ColorChartsProps } from './types';
  * the chart title. Inactive panels unmount, so only the visible chart computes.
  */
 export default function ColorCharts(props: ColorChartsProps) {
-  const { colorEntry, options, steps } = props;
+  const { colorEntry, label, onTabChange, options, steps, tab } = props;
 
   return (
     <div className="bg-surface p-2 pl-1 rounded-xl" data-testid="ColorCharts">
+      {label && <p className="px-2 pb-1 text-small font-medium">{label}</p>}
       <Tabs
-        aria-label="Scale chart"
+        aria-label={label ? `${label} scale chart` : 'Scale chart'}
         classNames={{
           base: 'flex justify-end',
           cursor: 'bg-default',
           panel: 'p-0 pt-1',
           tabList: 'p-0 overflow-visible',
         }}
-        onSelectionChange={key => trackEvent('charts:change_tab', { chart: key as string })}
+        onSelectionChange={key => {
+          // A controlled Tabs also reports the change its paired chart just made.
+          if (key === tab) return;
+
+          trackEvent('charts:change_tab', { chart: key as string });
+          onTabChange?.(key as string);
+        }}
         radius="full"
+        selectedKey={tab}
         size="sm"
       >
         <Tab key="chroma" title="Chroma">

@@ -8,10 +8,12 @@ import {
   createPalette,
   filterColorsByGroups,
   getActivePreset,
+  getCopyName,
   getDefaultColorName,
   getDefaultGlobalOptions,
   getEffectiveOptions,
   getUsedGroups,
+  rekeyDrafts,
   removeColor,
   reorderColors,
   resetGlobalOptions,
@@ -461,6 +463,22 @@ describe('utils/generator', () => {
       expect(result.maxLightness).toBe(0.8);
     });
 
+    it.each([
+      ['the shared minimum is above its maximum', { maxLightness: 0.3 }, { minLightness: 0.48 }],
+      ['the shared maximum is below its minimum', { minLightness: 0.7 }, { maxLightness: 0.6 }],
+      ['they are equal', { maxLightness: 0.48 }, { minLightness: 0.48 }],
+    ])('falls back to the shared lightness range when %s', (_, overrides, updates) => {
+      const color = createColorEntry('Primary', CRIMSON, overrides);
+      const globalOptions = { ...getDefaultGlobalOptions(CRIMSON), ...updates };
+      const { maxLightness, minLightness } = getEffectiveOptions(color, globalOptions);
+
+      expect({ maxLightness, minLightness }).toEqual({
+        maxLightness: globalOptions.maxLightness,
+        minLightness: globalOptions.minLightness,
+      });
+      expect(color.overrides).toEqual(overrides);
+    });
+
     it('keeps a lock that is a valid step', () => {
       const color = createColorEntry('Primary', CRIMSON);
       const globalOptions = { ...getDefaultGlobalOptions(CRIMSON), lock: 400, steps: 9 };
@@ -549,6 +567,36 @@ describe('utils/generator', () => {
       const result = filterColorsByGroups(colors, ['semantic', 'brand']);
 
       expect(result.map(color => color.name)).toEqual(['Brand', 'Semantic']);
+    });
+  });
+
+  describe('getCopyName', () => {
+    it.each([
+      { expected: 'Primary Copy', taken: ['Primary'] },
+      { expected: 'Primary Copy 2', taken: ['Primary', 'Primary Copy'] },
+      // Exported as the same `primary-copy` variable.
+      { expected: 'Primary Copy 2', taken: ['Primary', 'primary copy'] },
+      { expected: 'Primary Copy 3', taken: ['Primary', 'Primary-Copy', 'Primary copy 2'] },
+    ])('returns "$expected" when $taken are taken', ({ expected, taken }) => {
+      const colors = taken.map(name => createColorEntry(name, CRIMSON));
+
+      expect(getCopyName('Primary', colors)).toBe(expected);
+    });
+  });
+
+  describe('rekeyDrafts', () => {
+    it('keeps both drafts when identical colors shift position', () => {
+      const [a, b, first, second] = Array.from({ length: 4 }, () => createColorEntry('X', CRIMSON));
+      const draftA = { id: 'draft-a', value: GREEN };
+      const draftB = { id: 'draft-b', value: SLATE };
+
+      expect(
+        rekeyDrafts(
+          { [a.id]: draftA, [b.id]: draftB },
+          [a, b],
+          [createColorEntry('Z', GREEN), first, second],
+        ),
+      ).toEqual({ [first.id]: draftA, [second.id]: draftB });
     });
   });
 

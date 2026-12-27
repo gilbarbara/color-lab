@@ -4,7 +4,7 @@ Technical reference for the multi-color palette system.
 
 ## Design Principles
 
-- **URL = Source of Truth**: No localStorage, everything encoded in URL
+- **URL = Source of Truth**: The palette is never stored anywhere else in the browser. [Drafts](#color-drafts) aren't part of it, and are kept for the session only
 - **Stable IDs**: each `ColorEntry` has a UUID, used for active-color tracking and store reconciliation (not surfaced in URLs)
 - **Human-readable URLs**: No base64, path-based format
 - **Max 10 colors** per palette
@@ -240,7 +240,7 @@ Components never read `generatorStore` directly — always via `useGenerator`.
 
 `activeColorId: string | null` lives on the store (`../src/stores/generatorStore.ts`). It marks which `ColorEntry` is currently focused in the sidebar — drives highlight, scroll-into-view, and the active-slider panel.
 
-- Initial value: first color's `id` (`generatorStore.ts:25`)
+- Initial value: first color's `id`
 - Set explicitly by `setActiveColor(id)` action
 - Auto-updated by `addColor` (new color becomes active) and `removeColor` (falls back to a neighbor)
 - Surfaced through `useGenerator()` for component consumption
@@ -264,9 +264,9 @@ How the URL and store stay in sync at runtime. Written from `../src/hooks/useUrl
 
 Called once in Generator. The store follows the URL; there is no competing persisted copy.
 
-1. **URL → store (hydrate).** Runs on nav / back-forward / address-bar change. Guard: returns early if `decoratePaletteUrl(storeUrl, { id }) === currentUrl`. Otherwise applies URL state, **preserving existing color `id`s by index** to avoid needless re-renders. Dropped colors → toast + `history.replaceState` to the cleaned URL; legacy hex / 0–1-OKLCH forms → `history.replaceState` to canonical; unparseable `/p/…` → `replaceState` reflecting the already-seeded store. An `applyingFromUrl` ref marks this write so effect 3 skips it — without it, applying the URL on `popstate` re-commits the same URL and the extra `pushState` clobbers the forward-history entry, breaking the Forward button.
+1. **URL → store (hydrate).** Runs on nav / back-forward / address-bar change. Guard: returns early if `decoratePaletteUrl(storeUrl, { id }) === currentUrl`. Otherwise applies URL state, **preserving existing color `id`s by index** to avoid needless re-renders (a restored color gets a new id when its parsed one is already in use). Dropped colors → toast + `history.replaceState` to the cleaned URL; legacy hex / 0–1-OKLCH forms → `history.replaceState` to canonical; unparseable `/p/…` → `replaceState` reflecting the already-seeded store. An `applyingFromUrl` ref marks this write so effect 3 skips it — without it, applying the URL on `popstate` re-commits the same URL and the extra `pushState` clobbers the forward-history entry, breaking the Forward button.
 2. **Interaction pause.** A `MutationObserver` watches `data-interacting="true"` (set by ColorPicker / ChannelSliders). While set, URL writes pause; on release it flushes once. Keeps a drag from churning history.
-3. **store → URL (commit).** A store subscription fires on `colors`/`globalOptions` change → commit with `push`; on `name`-only change → commit with `replace` (metadata isn't worth a history entry). Skips when paused or `applyingFromUrl`, and when the serialized palette is the one the URL already shows — so a slider dragged out and back adds no dead history entry. Also seeds `appStore.sessionPalettePath` for the palette the provider created (no store change fires for it).
+3. **store → URL (commit).** A store subscription fires on `colors`/`globalOptions` change → commit with `push`; on `name`-only change → commit with `replace` (metadata isn't worth a history entry). Skips when paused or `applyingFromUrl`, and when the serialized palette is the one the URL already shows — so a slider dragged out and back, or a draft edit, adds no dead history entry. Also seeds `appStore.sessionPalettePath` for the palette the provider created (no store change fires for it).
 
 ### History API, not router
 
@@ -296,11 +296,14 @@ Called once alongside `useUrlSync`; owns the `?id=` query only (colors are `useU
 | --- | --- |
 | `createPalette(color?)` | Create fresh palette (random color if none) |
 | `filterColorsByGroups(colors, groups)` | Narrow colors to the selected groups (empty selection = all; ungrouped excluded otherwise) |
+| `getDraftEntry(original, draft)` | A draft as a full `ColorEntry`, named `<name> draft` |
+| `rekeyDrafts(drafts, previous, next)` | Re-attach drafts to their originals after a URL-driven palette change |
 | `getUsedGroups(colors)` | Distinct groups present in the palette, in `COLOR_GROUPS` key order |
 | `getDefaultGlobalOptions(color)` | Compute defaults from color's saturation |
 | `getDefaultColorName(index)` | Default name for new color slots (`Primary`, `Secondary`, …, `Color N`) |
-| `getEffectiveOptions(color, global)` | Merge global + per-color overrides |
+| `getEffectiveOptions(color, global)` | Merge global + per-color overrides; an invalid lock or crossed lightness range falls back to the global one |
 | `addColor(state, value, name?)` | Add color (max 10) |
+| `addColorAfter(state, id, color)` | Insert a color after another (max 10) |
 | `removeColor(state, id)` | Remove color (min 1) |
 | `reorderColors(state, orderedIds)` | Reorder by id — unknown ids skipped, ids missing from the list appended; returns the same ref on a no-op |
 | `updateColor(state, id, updates)` | Update color entry |
@@ -362,6 +365,26 @@ The filter also self-heals in two layers, because a group can vanish from the pa
 
 - `useGroupFilteredColors` intersects the filter with the used groups, so an all-vanished filter collapses back to "show all" instead of rendering an empty view the user can't recover from (the chip is already gone).
 - `useGroupFilterSync` (called in `Generator`, alongside the other sync hooks) then _retires_ the dead group from `appStore` via `pruneGroupFilter`. Without it, re-assigning that group to any color would silently re-apply a filter the user believes they cleared. It lives in `Generator` rather than `GroupToolbar` because the toolbar unmounts in the preview view, which would leave the filter unpruned.
+
+---
+
+## Color Drafts
+
+A draft is a temporary copy of one color, for comparing a tweak with its original. One per color, in `generatorStore.drafts`, keyed by the original's id. It holds only a value and overrides: name and group are read from the original through `getDraftEntry`.
+
+Drafts live outside `colors`, and that is what keeps them out of the URL, saves, shares, exports, the preview, the grid and the `MAX_COLORS` count. The id-based edit actions (`updateColor`, `setColorOverride`, `clearColorOverrides`) accept a draft id, and must then leave the `colors` reference untouched — a new one makes `useUrlSync` write the URL.
+
+A draft ends in one of three ways:
+
+- **Replace** — the original takes the draft's value and overrides, and keeps its id, name, group and position. One history entry. Unavailable while it would change nothing.
+- **Add** — it becomes a palette color right after its original, in the same group. Unavailable at `MAX_COLORS`.
+- **Discard** — or its original is removed.
+
+**When the URL replaces the palette** (Back, New Palette), `rekeyDrafts` matches each original by name and value, because hydration hands ids out by position. A draft whose original is gone or changed is dropped.
+
+**Across a reload**, `useDraftStorage` saves drafts to `sessionStorage` on the way out, or when the tab is hidden, and restores them only when the palette URL is identical. Restored drafts get new ids: the parser derives ids from text and position, so an untouched draft could otherwise share its original's.
+
+Tweaks to a draft are not undoable with Back, since they never reach the URL.
 
 ---
 

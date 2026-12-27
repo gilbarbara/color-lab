@@ -1,10 +1,14 @@
+import { uuid } from '@gilbarbara/helpers';
 import { createStore } from 'zustand/vanilla';
 
 import { DEFAULT_PALETTE_NAME } from '~/config/globals';
 import {
+  addColorAfter,
   addColor as addColorFn,
   clearColorOverrides as clearColorOverridesFn,
   createPalette,
+  getCopyName,
+  getDraftEntry,
   removeColor as removeColorFn,
   reorderColors as reorderColorsFn,
   resetAdvancedOptions as resetAdvancedOptionsFn,
@@ -15,7 +19,7 @@ import {
   updateGlobalOptions as updateGlobalOptionsFn,
 } from '~/utils/generator';
 
-import type { GeneratorActions, GeneratorState } from '~/types';
+import type { ColorDraft, GeneratorActions, GeneratorState } from '~/types';
 
 interface GeneratorInitialState {
   activeColorId?: string | null;
@@ -32,6 +36,9 @@ export interface GeneratorStore extends GeneratorActions, GeneratorState {
   // Transient per-session view state: ids of colors whose scale charts are open.
   // Not part of GeneratorState — not serialized to the URL, resets on reload.
   chartColorIds: Set<string>;
+  // Drafts keyed by their original's id. Kept out of `colors` on purpose: that is what keeps
+  // them out of the URL, saves, exports, the preview and the MAX_COLORS count.
+  drafts: Record<string, ColorDraft>;
   name: string;
   previewColorId: string | null;
 }
@@ -40,7 +47,13 @@ function buildInitialState(
   input?: GeneratorInitialState,
 ): Pick<
   GeneratorStore,
-  'activeColorId' | 'chartColorIds' | 'colors' | 'globalOptions' | 'name' | 'previewColorId'
+  | 'activeColorId'
+  | 'chartColorIds'
+  | 'colors'
+  | 'drafts'
+  | 'globalOptions'
+  | 'name'
+  | 'previewColorId'
 > {
   if (input && input.colors.length > 0) {
     const firstId = input.colors[0].id;
@@ -50,6 +63,7 @@ function buildInitialState(
       globalOptions: input.globalOptions,
       activeColorId: input.activeColorId ?? firstId,
       chartColorIds: new Set(),
+      drafts: {},
       name: input.name ?? DEFAULT_PALETTE_NAME,
       previewColorId: input.previewColorId ?? firstId,
     };
@@ -63,9 +77,50 @@ function buildInitialState(
     globalOptions: fallback.globalOptions,
     activeColorId: fallbackId,
     chartColorIds: new Set(),
+    drafts: {},
     name: fallback.name ?? DEFAULT_PALETTE_NAME,
     previewColorId: fallbackId,
   };
+}
+
+/**
+ * Run an id-based color edit on whichever list holds the id. A draft edit must leave `colors`
+ * untouched — same reference — because a new one is what makes useUrlSync write the URL.
+ */
+function editColor(
+  state: GeneratorStore,
+  id: string,
+  edit: (state: GeneratorState) => GeneratorState,
+): GeneratorState | Pick<GeneratorStore, 'drafts'> {
+  const { colors, drafts, globalOptions } = state;
+  const original = colors.find(color => drafts[color.id]?.id === id);
+
+  if (!original) {
+    return edit({ colors, globalOptions });
+  }
+
+  const entry = getDraftEntry(original, drafts[original.id]);
+  const [edited] = edit({ colors: [entry], globalOptions }).colors;
+
+  return {
+    drafts: {
+      ...drafts,
+      [original.id]: { id, overrides: edited.overrides, value: edited.value },
+    },
+  };
+}
+
+function omitDraft(
+  drafts: Record<string, ColorDraft>,
+  originalId: string,
+): Record<string, ColorDraft> {
+  if (!drafts[originalId]) {
+    return drafts;
+  }
+
+  const { [originalId]: _, ...rest } = drafts;
+
+  return rest;
 }
 
 export function createGeneratorStore(initialState?: GeneratorInitialState) {
@@ -96,10 +151,76 @@ export function createGeneratorStore(initialState?: GeneratorInitialState) {
       return newId;
     },
 
+    addDraft: originalId => {
+      let newId: string | null = null;
+
+      set(state => {
+        const { colors, drafts, globalOptions } = state;
+        const original = colors.find(color => color.id === originalId);
+        const draft = drafts[originalId];
+
+        if (!original || !draft) {
+          return state;
+        }
+
+        // The draft keeps its id, so its open sidebar card carries over.
+        const next = addColorAfter({ colors, globalOptions }, originalId, {
+          ...getDraftEntry(original, draft),
+          name: getCopyName(original.name, colors),
+        });
+
+        if (next.colors === colors) {
+          return state;
+        }
+
+        newId = draft.id;
+
+        return { ...next, activeColorId: draft.id, drafts: omitDraft(drafts, originalId) };
+      });
+
+      return newId;
+    },
+
     clearColorOverrides: id =>
-      set(state =>
-        clearColorOverridesFn({ colors: state.colors, globalOptions: state.globalOptions }, id),
-      ),
+      set(state => editColor(state, id, current => clearColorOverridesFn(current, id))),
+
+    createDraft: originalId => {
+      let draftId: string | null = null;
+
+      set(state => {
+        const original = state.colors.find(color => color.id === originalId);
+
+        if (!original) {
+          return state;
+        }
+
+        const draft = state.drafts[originalId] ?? {
+          id: uuid(),
+          overrides: original.overrides,
+          value: original.value,
+        };
+
+        draftId = draft.id;
+
+        return { activeColorId: draft.id, drafts: { ...state.drafts, [originalId]: draft } };
+      });
+
+      return draftId;
+    },
+
+    discardDraft: originalId =>
+      set(state => {
+        const draft = state.drafts[originalId];
+
+        if (!draft) {
+          return state;
+        }
+
+        return {
+          activeColorId: state.activeColorId === draft.id ? originalId : state.activeColorId,
+          drafts: omitDraft(state.drafts, originalId),
+        };
+      }),
 
     removeColor: id => {
       let nextActiveId: string | null = null;
@@ -120,7 +241,9 @@ export function createGeneratorStore(initialState?: GeneratorInitialState) {
 
         let { activeColorId, previewColorId } = state;
 
-        if (removed && removed.id === activeColorId) {
+        const isActive = activeColorId === removed?.id || activeColorId === state.drafts[id]?.id;
+
+        if (removed && isActive) {
           const neighbor = state.colors[index + 1] ?? state.colors[index - 1];
 
           activeColorId = neighbor?.id ?? null;
@@ -141,7 +264,13 @@ export function createGeneratorStore(initialState?: GeneratorInitialState) {
           chartColorIds.delete(removed.id);
         }
 
-        return { ...next, activeColorId, chartColorIds, previewColorId };
+        return {
+          ...next,
+          activeColorId,
+          chartColorIds,
+          drafts: omitDraft(state.drafts, id),
+          previewColorId,
+        };
       });
 
       return nextActiveId;
@@ -159,6 +288,25 @@ export function createGeneratorStore(initialState?: GeneratorInitialState) {
         // original state to keep the top-level reference stable and spare
         // whole-state subscribers a re-render.
         return next.colors === state.colors ? state : next;
+      }),
+
+    replaceWithDraft: originalId =>
+      set(state => {
+        const draft = state.drafts[originalId];
+
+        if (!draft) {
+          return state;
+        }
+
+        return {
+          ...updateColorFn(
+            { colors: state.colors, globalOptions: state.globalOptions },
+            originalId,
+            { overrides: draft.overrides, value: draft.value },
+          ),
+          activeColorId: originalId,
+          drafts: omitDraft(state.drafts, originalId),
+        };
       }),
 
     resetAdvancedOptions: () =>
@@ -180,13 +328,17 @@ export function createGeneratorStore(initialState?: GeneratorInitialState) {
         return {
           ...fresh,
           activeColorId: nextId,
+          drafts: {},
           previewColorId: nextId,
         };
       }),
 
     setActiveColor: id =>
       set(state => {
-        if (id === state.activeColorId || !state.colors.some(c => c.id === id)) {
+        if (
+          id === state.activeColorId ||
+          !state.colors.some(c => c.id === id || state.drafts[c.id]?.id === id)
+        ) {
           return state;
         }
 
@@ -228,18 +380,10 @@ export function createGeneratorStore(initialState?: GeneratorInitialState) {
       }),
 
     updateColor: (id, updates) =>
-      set(state =>
-        updateColorFn({ colors: state.colors, globalOptions: state.globalOptions }, id, updates),
-      ),
+      set(state => editColor(state, id, current => updateColorFn(current, id, updates))),
 
     setColorOverride: (id, updates) =>
-      set(state =>
-        setColorOverrideFn(
-          { colors: state.colors, globalOptions: state.globalOptions },
-          id,
-          updates,
-        ),
-      ),
+      set(state => editColor(state, id, current => setColorOverrideFn(current, id, updates))),
 
     updateGlobalOptions: updates =>
       set(state =>

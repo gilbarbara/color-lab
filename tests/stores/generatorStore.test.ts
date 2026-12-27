@@ -1,3 +1,4 @@
+import { MAX_COLORS } from '~/config/globals';
 import { createGeneratorStore } from '~/stores/generatorStore';
 
 function setup() {
@@ -5,6 +6,13 @@ function setup() {
   const ids = store.getState().colors.map(color => color.id);
 
   return { ids, store };
+}
+
+function setupDraft() {
+  const { ids, store } = setupThree();
+  const draftId = store.getState().createDraft(ids[1])!;
+
+  return { draftId, ids, original: store.getState().colors[1], store };
 }
 
 function setupThree() {
@@ -17,6 +25,147 @@ function setupThree() {
 }
 
 describe('stores/generatorStore', () => {
+  describe('drafts', () => {
+    it('copies the original and activates the draft', () => {
+      const { draftId, ids, original, store } = setupDraft();
+
+      expect(store.getState().drafts).toEqual({
+        [ids[1]]: { id: draftId, overrides: undefined, value: original.value },
+      });
+      expect(store.getState().activeColorId).toBe(draftId);
+    });
+
+    it('returns the existing draft instead of creating a second one', () => {
+      const { draftId, ids, store } = setupDraft();
+
+      store.getState().setActiveColor(ids[0]);
+
+      expect(store.getState().createDraft(ids[1])).toBe(draftId);
+      expect(Object.keys(store.getState().drafts)).toHaveLength(1);
+      expect(store.getState().activeColorId).toBe(draftId);
+    });
+
+    it('ignores ids that have no color or draft', () => {
+      const { ids, store } = setupThree();
+      const before = store.getState();
+
+      expect(before.createDraft('nope')).toBeNull();
+      expect(before.addDraft(ids[0])).toBeNull();
+      before.replaceWithDraft(ids[0]);
+      before.discardDraft(ids[0]);
+
+      expect(store.getState()).toBe(before);
+    });
+
+    it('edits the draft without touching the palette', () => {
+      const { draftId, ids, store } = setupDraft();
+      const { colors } = store.getState();
+
+      store.getState().updateColor(draftId, { value: 'oklch(50% 0.1 20)' as never });
+      store.getState().setColorOverride(draftId, { minLightness: 0.1 });
+
+      expect(store.getState().drafts[ids[1]]).toEqual({
+        id: draftId,
+        overrides: { minLightness: 0.1 },
+        value: 'oklch(50% 0.1 20)',
+      });
+
+      store.getState().clearColorOverrides(draftId);
+
+      expect(store.getState().drafts[ids[1]].overrides).toBeUndefined();
+      // The reference is what useUrlSync compares: a new one would write the URL.
+      expect(store.getState().colors).toBe(colors);
+    });
+
+    it('replaces only the value and overrides of the original', () => {
+      const { draftId, ids, store } = setupDraft();
+
+      store.getState().updateColor(ids[1], { group: 'brand' });
+      store.getState().updateColor(draftId, { value: 'oklch(50% 0.1 20)' as never });
+      store.getState().setColorOverride(draftId, { minLightness: 0.1 });
+      store.getState().replaceWithDraft(ids[1]);
+
+      expect(store.getState().colors[1]).toEqual({
+        group: 'brand',
+        id: ids[1],
+        name: 'Secondary',
+        overrides: { minLightness: 0.1 },
+        value: 'oklch(50% 0.1 20)',
+      });
+      expect(store.getState().drafts).toEqual({});
+      expect(store.getState().activeColorId).toBe(ids[1]);
+    });
+
+    it('adds the draft right after its original, in the same group', () => {
+      const { draftId, ids, store } = setupDraft();
+
+      store.getState().updateColor(ids[1], { group: 'brand' });
+
+      expect(store.getState().addDraft(ids[1])).toBe(draftId);
+      expect(store.getState().colors.map(color => color.id)).toEqual([
+        ids[0],
+        ids[1],
+        draftId,
+        ids[2],
+      ]);
+      expect(store.getState().colors[2]).toMatchObject({ group: 'brand', name: 'Secondary Copy' });
+      expect(store.getState().drafts).toEqual({});
+      expect(store.getState().activeColorId).toBe(draftId);
+    });
+
+    it('gives each added draft of a color its own name', () => {
+      const { ids, store } = setupDraft();
+
+      for (let count = 0; count < 3; count++) {
+        store.getState().createDraft(ids[1]);
+        store.getState().addDraft(ids[1]);
+      }
+
+      expect(
+        store
+          .getState()
+          .colors.map(color => color.name)
+          .filter(name => name.startsWith('Secondary')),
+      ).toEqual(['Secondary', 'Secondary Copy 3', 'Secondary Copy 2', 'Secondary Copy']);
+    });
+
+    it('keeps the draft when the palette is full', () => {
+      const { ids, store } = setupDraft();
+
+      while (store.getState().colors.length < MAX_COLORS) {
+        store.getState().addColor('oklch(60% 0.2 30)' as never);
+      }
+
+      expect(store.getState().addDraft(ids[1])).toBeNull();
+      expect(store.getState().colors).toHaveLength(MAX_COLORS);
+      expect(store.getState().drafts[ids[1]]).toBeDefined();
+    });
+
+    it('returns to the original on discard, unless another color is active', () => {
+      const { ids, store } = setupDraft();
+
+      store.getState().discardDraft(ids[1]);
+
+      expect(store.getState().drafts).toEqual({});
+      expect(store.getState().activeColorId).toBe(ids[1]);
+
+      store.getState().createDraft(ids[1]);
+      store.getState().setActiveColor(ids[2]);
+      store.getState().discardDraft(ids[1]);
+
+      expect(store.getState().activeColorId).toBe(ids[2]);
+    });
+
+    it('removes the draft with its original', () => {
+      const { ids, store } = setupDraft();
+
+      store.getState().removeColor(ids[1]);
+
+      expect(store.getState().drafts).toEqual({});
+      expect(store.getState().activeColorId).toBe(ids[2]);
+    });
+  });
+
   describe('chart visibility', () => {
     it('starts with no open charts', () => {
       const { store } = setup();

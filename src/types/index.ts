@@ -2,8 +2,14 @@ import type { ScaleChromaPeak, ScaleOptions as ScaleOptionsBase, ScaleRange } fr
 
 import type { SetOptional, Simplify } from './utilities';
 
+/**
+ * A temporary copy of a palette color, tweaked next to its original. Name and group are read from
+ * the original (see `getDraftEntry`), so they can't go stale.
+ */
+export type ColorDraft = Omit<ColorEntry, 'group' | 'name'>;
 export type ColorGroup = 'brand' | 'neutral' | 'semantic' | 'decorative';
 export type ColorGroupOption = { code: string; description: string; label: string };
+
 export type ColorGroupOptions = Record<ColorGroup, ColorGroupOption>;
 
 /**
@@ -12,9 +18,9 @@ export type ColorGroupOptions = Record<ColorGroup, ColorGroupOption>;
  * to be de-duplicated against a global that is dead state while the override is off.
  */
 export type ColorOverrides = Simplify<Omit<Partial<ScaleOptions>, 'saturation'>>;
-
 export type ColorSpacing = 'tight' | 'even' | 'wide' | 'golden';
 export type ColorSpacingOption = { angle: number; description: string; label: string };
+
 export type ColorSpacingOptions = Record<ColorSpacing, ColorSpacingOption>;
 
 /**
@@ -104,9 +110,16 @@ export interface ExportOptions {
 
 export interface GeneratorActions {
   addColor: (value: OklchString, name?: string) => string | null;
+  /** Turn the draft into a palette color, right after its original. Returns the new color's id. */
+  addDraft: (originalId: string) => string | null;
   clearColorOverrides: (id: string) => void;
+  /** Copy a color into a draft and activate it. Returns the draft's id (the existing one, if any). */
+  createDraft: (originalId: string) => string | null;
+  discardDraft: (originalId: string) => void;
   removeColor: (id: string) => string | null;
   reorderColors: (orderedIds: string[]) => void;
+  /** Give the original the draft's value and overrides. Its id, name, group and position stay. */
+  replaceWithDraft: (originalId: string) => void;
   resetAdvancedOptions: () => void;
   resetGlobalOptions: () => void;
   resetPalette: () => void;

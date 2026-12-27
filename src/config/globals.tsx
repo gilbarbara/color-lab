@@ -52,6 +52,8 @@ export const DEFAULT_COLOR_NAMES = [
 ];
 export const DEFAULT_PALETTE_NAME = 'Color Palette';
 
+export const DRAFTS_STORAGE_KEY = 'colorLabDrafts';
+
 // How long the app must sit untouched before the idle backstop fires. Covers sessions
 // that never emit a leave signal (tab kill, long-lived tab). Re-arms on every edit, so it
 // fires once a burst of edits has settled rather than on each one.

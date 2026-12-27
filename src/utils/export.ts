@@ -107,24 +107,6 @@ function generatePaletteTailwind4(
 }
 
 /**
- * Normalize a color name for use in CSS variables/SCSS.
- * Lowercases, collapses whitespace to hyphens, preserves Unicode letters and
- * digits, strips characters that would break CSS parsing, and collapses runs of
- * hyphens (left by stripped chars) into one. Falls back to 'color' when no
- * usable characters remain.
- */
-function normalizeColorName(name: string): string {
-  const cleaned = name
-    .toLowerCase()
-    .replace(/\s+/g, '-')
-    .replace(/[^\p{L}\p{N}_-]+/gu, '')
-    .replace(/-+/g, '-')
-    .replace(/^-+|-+$/g, '');
-
-  return cleaned || 'color';
-}
-
-/**
  * Sanitize a name for use inside a CSS/SCSS/JS comment header. CSS block
  * comments cannot nest or be escaped, so split the close-comment token (star
  * then slash) with a space, and collapse newlines to keep the header on one
@@ -355,6 +337,24 @@ export function getAvailableColorFormats(formatType: ExportFormatType): ExportCo
   }
 
   return formats;
+}
+
+/**
+ * Normalize a color name for use in CSS variables/SCSS.
+ * Lowercases, collapses whitespace to hyphens, preserves Unicode letters and
+ * digits, strips characters that would break CSS parsing, and collapses runs of
+ * hyphens (left by stripped chars) into one. Falls back to 'color' when no
+ * usable characters remain.
+ */
+export function normalizeColorName(name: string): string {
+  const cleaned = name
+    .toLowerCase()
+    .replace(/\s+/g, '-')
+    .replace(/[^\p{L}\p{N}_-]+/gu, '')
+    .replace(/-+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
+  return cleaned || 'color';
 }
 
 /**
