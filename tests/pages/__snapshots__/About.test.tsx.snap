@@ -85,7 +85,7 @@ exports[`pages/About > renders correctly 1`] = `
           Lightness range and curve, chroma curve, hue shift, and 3–20 steps, in light, dark or reversed mode. Lock any step to anchor the ramp.
         </p>
         <p>
-          Any color can carry its own curves, range, steps or mode, without touching the rest.
+          Any color can carry its own curves, range, hue shift or locked step, without touching the rest.
         </p>
       </div>
       <div>
