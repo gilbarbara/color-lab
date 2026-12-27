@@ -38,12 +38,25 @@ export default function useUrlSync() {
   // forward-history entry — breaking the Forward button.
   const applyingFromUrl = useRef(false);
 
+  // The palette the URL currently shows, without the saved-palette id. Edits create new
+  // references even when nothing changed (a slider dragged out and back), so
+  // this is what tells a real change from one that would add a dead Back step.
+  const syncedUrl = useRef<string | null>(null);
+
   // Commit the current palette to the URL and mirror it into appStore so the
   // Header logo can return to it this session. `method` selects history behavior:
   // 'pushState' for structural edits (each palette is a distinct entry),
   // 'replaceState' for name-only changes (metadata — not worth a back-button entry).
   const commitPaletteUrl = useCallback(
     (state: GeneratorState, method: 'push' | 'replace' = 'push') => {
+      const paletteUrl = serializePaletteToUrl(state);
+
+      if (paletteUrl === syncedUrl.current) {
+        return;
+      }
+
+      syncedUrl.current = paletteUrl;
+
       const fullUrl = buildPaletteUrl(state, useAppStore.getState().paletteId);
 
       // History API, not router.push: a palette edit is a client-only URL update, but on
@@ -71,6 +84,10 @@ export default function useUrlSync() {
 
     // Skip if URL already matches store state
     if (decoratePaletteUrl(storeUrl, { id: urlId }) === currentUrl) {
+      // Back can land on the palette an unfinished drag has made. Without this, releasing the
+      // slider would commit it again and drop the Forward entries.
+      syncedUrl.current = storeUrl;
+
       return;
     }
 
@@ -95,6 +112,7 @@ export default function useUrlSync() {
             return { ...urlState, colors, activeColorId };
           });
           applyingFromUrl.current = false;
+          syncedUrl.current = serializePaletteToUrl(generatorStoreApi.getState());
         }
 
         if (dropped.length > 0 && lastDroppedUrl.current !== currentUrl) {
@@ -174,6 +192,7 @@ export default function useUrlSync() {
   useEffect(() => {
     const { paletteId, setSessionPalettePath } = useAppStore.getState();
 
+    syncedUrl.current = serializePaletteToUrl(generatorStoreApi.getState());
     // Seed for the palette the provider already created (no store change fires for it).
     setSessionPalettePath(buildPaletteUrl(generatorStoreApi.getState(), paletteId));
 
