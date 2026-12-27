@@ -69,7 +69,8 @@ export default function About() {
             reversed mode. Lock any step to anchor the ramp.
           </p>
           <p>
-            Any color can carry its own curves, range, steps or mode, without touching the rest.
+            Any color can carry its own curves, range, hue shift or locked step, without touching
+            the rest.
           </p>
         </div>
 

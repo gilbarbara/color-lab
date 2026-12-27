@@ -19,7 +19,7 @@ Built for designers and developers who need precise control over lightness, chro
 - Lightness range, lightness curve, chroma curve (with a movable peak), and hue shift
 - Each curve can be a single value or split, with independent control over the light and dark ends
 - Steps, mode (light / dark / reversed), variants, saturation, and a step lock to pin the base color
-- Per-color overrides for any of it, on top of the palette-wide settings
+- Per-color overrides for the range, curves, hue shift, and step lock, on top of the palette-wide settings
 - One-click presets matching Tailwind, Material, Bootstrap, and Open Color
 
 **Inspect what you made**
