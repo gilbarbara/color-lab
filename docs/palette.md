@@ -42,7 +42,7 @@ OKLCH is the only format **emitted** by the encoder. Hex is **accepted on parse*
 | OKLCH        | `64_0.142_329` | `oklch(64% 0.142 329)`   | emit + parse |
 | Hex (legacy) | `FF0044`       | `oklch(...)` (converted) | parse only   |
 
-OKLCH lightness in URLs is a percentage (`64` = `64%`). The legacy `0_1` form (`0.64_0.142_329`) is still accepted by the parser.
+OKLCH lightness in URLs is a percentage (`64` = `64%`), except at 1% and below, which is written in the legacy `0_1` form (`0.008` = `0.8%`): the parser reads anything up to 1 that way. The legacy `0_1` form (`0.64_0.142_329`) is still accepted by the parser.
 
 ### Option Keys
 
@@ -63,13 +63,13 @@ OKLCH lightness in URLs is a percentage (`64` = `64%`). The legacy `0_1` form (`
 
 All keys except `s` and `o` are valid in both places they can appear: the query string (global) and a color segment (per-color override). `s`/`o` are query-only — saturation is palette-wide, so `ColorOverrides` has no such key and a `s:` chunk in a color segment is ignored.
 
-**`m` (mode)** — `l` = light, `d` = dark, `r` = reversed. `MODE_SHORT` in `../src/utils/url.ts` is the single source of truth; `MODE_LONG` and `VALID_MODES` derive from it.
+**`m` (mode)** — `l` = light, `d` = dark, `r` = reversed. `MODE_SHORT` in `../src/utils/url.ts` is the single source of truth for the codes; `SCALE_MODES` in `../src/config/scale.ts` lists the modes.
 
 **`s` (saturation)** — only emitted when `o=1`, and only then does it survive a parse (`reconcileSaturation`). With the override off it has no effect on the scale, so writing it would let the store hold a value the URL cannot express. Legacy URLs carrying an inert `s=` are silently dropped on load.
 
 **`k` (lock)** — a step key, not a free string. Reconciled against `getScaleStepKeys(steps)` on parse (`reconcileLock`) and dropped if it isn't one of them, so a lock that doesn't exist at the current step count can never reach `scale()`.
 
-**`v` (variant)** — one of `deep`, `neutral`, `pastel`, `subtle`, `vibrant` (`VALID_VARIANTS`). Anything else drops.
+**`v` (variant)** — one of `deep`, `neutral`, `pastel`, `subtle`, `vibrant` (`SCALE_VARIANTS` in `../src/config/scale.ts`). Anything else drops.
 
 **Curve values (`f`, `c`, `h`)** — all three accept the same three shapes; the shape carries the UI mode (Simple vs Split / movable peak):
 
@@ -266,7 +266,7 @@ Called once in Generator. The store follows the URL; there is no competing persi
 
 1. **URL → store (hydrate).** Runs on nav / back-forward / address-bar change. Guard: returns early if `decoratePaletteUrl(storeUrl, { id }) === currentUrl`. Otherwise applies URL state, **preserving existing color `id`s by index** to avoid needless re-renders (a restored color gets a new id when its parsed one is already in use). Dropped colors → toast + `history.replaceState` to the cleaned URL; legacy hex / 0–1-OKLCH forms → `history.replaceState` to canonical; unparseable `/p/…` → `replaceState` reflecting the already-seeded store. An `applyingFromUrl` ref marks this write so effect 3 skips it — without it, applying the URL on `popstate` re-commits the same URL and the extra `pushState` clobbers the forward-history entry, breaking the Forward button.
 2. **Interaction pause.** A `MutationObserver` watches `data-interacting="true"` (set by ColorPicker / ChannelSliders). While set, URL writes pause; on release it flushes once. Keeps a drag from churning history.
-3. **store → URL (commit).** A store subscription fires on `colors`/`globalOptions` change → commit with `push`; on `name`-only change → commit with `replace` (metadata isn't worth a history entry). Skips when paused or `applyingFromUrl`, and when the serialized palette is the one the URL already shows — so a slider dragged out and back, or a draft edit, adds no dead history entry. Also seeds `appStore.sessionPalettePath` for the palette the provider created (no store change fires for it).
+3. **store → URL (commit).** A store subscription fires on `colors`/`globalOptions` change → commit with `push`; on `name`-only change → commit with `replace` (metadata isn't worth a history entry), unless the address bar already shows another palette: right after Back, `usePaletteIdSync` restores a saved name before effect 1 has loaded that palette, and writing then would overwrite it. Skips when paused or `applyingFromUrl`, and when the serialized palette is the one the URL already shows — so a slider dragged out and back, or a draft edit, adds no dead history entry. Also seeds `appStore.sessionPalettePath` for the palette the provider created (no store change fires for it).
 
 ### History API, not router
 
@@ -280,6 +280,7 @@ Called once alongside `useUrlSync`; owns the `?id=` query only (colors are `useU
 
 - Validates the id against the `palettesStore` cache first, then the API.
 - On a match owned by the user: canonicalizes the stored URL and fire-and-forget-migrates it in Firestore when the structural form changed (migration write omits `updatedAt`), then `setPalette` writes `appStore` `paletteId`/`paletteName` and seeds the working store's name.
+- Ignores the API result if the URL no longer has that id by the time it arrives. While it loads, `useUrlSync` keeps the URL's `id` on every edit, so the edited palette stays attached.
 - Strips the id with `router.replace` when unauthenticated, or not-found / forbidden / not-owned, and clears `appStore`.
 
 ### Logo restore
@@ -385,6 +386,22 @@ A draft ends in one of three ways:
 **Across a reload**, `useDraftStorage` saves drafts to `sessionStorage` on the way out, or when the tab is hidden, and restores them only when the palette URL is identical. Restored drafts get new ids: the parser derives ids from text and position, so an untouched draft could otherwise share its original's.
 
 Tweaks to a draft are not undoable with Back, since they never reach the URL.
+
+---
+
+## Agent Tools
+
+`useWebMcp` offers the palette to AI agents (see [Agent tools](./architecture.md#agent-tools)). The rules below are about palette state.
+
+**Edits are validated through the URL codec.** `utils/palette-tools.ts` serializes the edited palette, parses it back, and compares: the parser drops what it rejects without reporting it, and an agent needs to be told. The parsed state is the one applied. Lightness bounds are checked first, because the parser would resolve a conflict with a color's override by dropping the override.
+
+**`applyPalette` commits a whole palette at once**, so any edit is one history entry. Chrome's Back button can still skip the previous one: it ignores entries a page added before the user clicked or typed on it, and a tool call counts as neither. That is why edits return `previousUrl`. It keeps the active, preview and chart selections and the drafts of the colors that are still there.
+
+**An id alone can't be trusted.** Hydration hands ids out by position, so after Back or Forward an id can name a different color. The hook remembers each color as the agent last saw it and refuses to edit one that no longer matches. Replacing the full list checks every color, since a color left out is removed.
+
+**`create_palette` detaches from the saved palette** (`clearPalette`), as the New Palette button does, so saving makes a new record. `update_palette` stays attached.
+
+**Saved palettes can't be renamed by an agent**: `usePaletteIdSync` restores the record's name on the next color edit.
 
 ---
 

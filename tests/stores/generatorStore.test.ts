@@ -25,6 +25,63 @@ function setupThree() {
 }
 
 describe('stores/generatorStore', () => {
+  describe('applyPalette', () => {
+    it('keeps selections, charts and drafts of the colors that are still there', () => {
+      const { draftId, ids, store } = setupDraft();
+
+      store.getState().toggleChart(ids[0]);
+      store.getState().toggleChart(ids[1]);
+      store.getState().setPreviewColor(ids[1]);
+
+      const { colors, globalOptions } = store.getState();
+
+      store.getState().applyPalette({ colors: colors.slice(1), globalOptions, name: 'Next' });
+
+      expect(store.getState()).toMatchObject({
+        activeColorId: draftId,
+        chartColorIds: new Set([ids[1]]),
+        name: 'Next',
+        previewColorId: ids[1],
+      });
+      expect(Object.keys(store.getState().drafts)).toEqual([ids[1]]);
+    });
+
+    it('falls back to the first color for the ones that are gone', () => {
+      const { ids, store } = setupDraft();
+
+      store.getState().setPreviewColor(ids[1]);
+
+      const { colors, globalOptions, name } = store.getState();
+
+      store.getState().applyPalette({ colors: [colors[2]], globalOptions });
+
+      expect(store.getState()).toMatchObject({
+        activeColorId: ids[2],
+        drafts: {},
+        name,
+        previewColorId: ids[2],
+      });
+    });
+
+    it('activates the given color', () => {
+      const { ids, store } = setupThree();
+
+      store.getState().applyPalette(store.getState(), ids[1]);
+
+      expect(store.getState().activeColorId).toBe(ids[1]);
+    });
+
+    it('commits once', () => {
+      const { store } = setupThree();
+      const listener = vi.fn<() => void>();
+
+      store.subscribe(listener);
+      store.getState().applyPalette(store.getState());
+
+      expect(listener).toHaveBeenCalledTimes(1);
+    });
+  });
+
   describe('drafts', () => {
     it('copies the original and activates the draft', () => {
       const { draftId, ids, original, store } = setupDraft();

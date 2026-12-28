@@ -11,10 +11,12 @@ import { useGeneratorStoreApi } from '~/hooks/useGeneratorStore';
 import { useAppStore } from '~/stores/appStore';
 import { rekeyDrafts } from '~/utils/generator';
 import {
+  canonicalizeUrl,
   decoratePaletteUrl,
   getPaletteIdFromUrl,
   parsePaletteFromUrl,
   serializePaletteToUrl,
+  stripPaletteIdentity,
 } from '~/utils/url';
 
 import type { GeneratorState } from '~/types';
@@ -24,6 +26,24 @@ import type { GeneratorState } from '~/types';
  */
 function buildPaletteUrl(state: GeneratorState, id: string | null): string {
   return decoratePaletteUrl(serializePaletteToUrl(state), { id });
+}
+
+/**
+ * Whether the address bar has moved to a palette the store doesn't hold yet, as it does right after
+ * Back or Forward. Compared in canonical form: the store can hold options the parser drops.
+ */
+function isHydrationPending(state: GeneratorState): boolean {
+  const { pathname, search } = window.location;
+
+  if (!pathname.startsWith(`${PALETTE_PATH_PREFIX}/`)) {
+    return false;
+  }
+
+  const [shown, held] = [`${pathname}${search}`, serializePaletteToUrl(state)].map(url =>
+    stripPaletteIdentity(canonicalizeUrl(url)),
+  );
+
+  return shown !== held;
 }
 
 /**
@@ -59,7 +79,10 @@ export default function useUrlSync() {
 
       syncedUrl.current = paletteUrl;
 
-      const fullUrl = buildPaletteUrl(state, useAppStore.getState().paletteId);
+      // The store has no id until usePaletteIdSync has looked it up. Keep the one in the URL
+      // meanwhile, or an edit made in that window would detach the saved palette.
+      const id = useAppStore.getState().paletteId ?? getPaletteIdFromUrl(window.location.search);
+      const fullUrl = buildPaletteUrl(state, id);
 
       // History API, not router.push: a palette edit is a client-only URL update, but on
       // these force-dynamic routes router navigation does a server round-trip that
@@ -219,7 +242,9 @@ export default function useUrlSync() {
 
       if (structuralChanged) {
         commitPaletteUrl(state, 'push');
-      } else if (state.name !== previousState.name) {
+      } else if (state.name !== previousState.name && !isHydrationPending(state)) {
+        // usePaletteIdSync restores a saved name before the hydrate effect runs. Writing it then
+        // would replace the palette being navigated to with the one still in the store.
         commitPaletteUrl(state, 'replace');
       }
     });

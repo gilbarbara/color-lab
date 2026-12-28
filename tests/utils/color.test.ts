@@ -38,6 +38,13 @@ describe('utils/color', () => {
   });
 
   describe('formatOklchUrl', () => {
+    it('writes 1% and below in the 0-1 form, which is how the parser reads it', () => {
+      expect(formatOklchUrl('oklch(0.8% 0 0)')).toBe('0.008_0_0');
+      expect(formatOklchUrl('oklch(1% 0 0)')).toBe('0.01_0_0');
+      expect(formatOklchUrl('oklch(1.01% 0 0)')).toBe('1.01_0_0');
+      expect(formatOklchUrl('oklch(0% 0 0)')).toBe('0_0_0');
+    });
+
     it('formats with L_C_H using shared precision', () => {
       expect(formatOklchUrl('oklch(63.6% 0.291 29.23)')).toBe('63.6_0.291_29.23');
     });

@@ -45,8 +45,11 @@ export function formatOklch(value: string | OklchValues): string {
  */
 export function formatOklchUrl(value: string | OklchValues): string {
   const { c, h, l } = toOklchValues(value);
+  const percentage = round(l * 100, L_PRECISION);
+  // The parser reads anything up to 1 as the legacy 0-1 form, so 0.8% has to be written as 0.008.
+  const lightness = percentage <= 1 ? round(percentage / 100, L_PRECISION + 2) : percentage;
 
-  return `${round(l * 100, L_PRECISION)}_${round(c, C_PRECISION)}_${round(h, H_PRECISION)}`;
+  return `${lightness}_${round(c, C_PRECISION)}_${round(h, H_PRECISION)}`;
 }
 
 /**

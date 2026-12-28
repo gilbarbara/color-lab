@@ -37,6 +37,8 @@ export default function usePaletteIdSync() {
   const lastPath = useRef<string | null>(null);
   const lastSearch = useRef<string>('');
   const lastAuthState = useRef<boolean | null>(null);
+  // Edits keep the id in the URL and look it up again, so without this each one repeats the toast.
+  const failedId = useRef<string | null>(null);
 
   useEffect(() => {
     // Canonicalise the palette URL (legacy hex / 3-decimal OKLCH → current OKLCH),
@@ -91,6 +93,8 @@ export default function usePaletteIdSync() {
     const urlPaletteId = getPaletteIdFromUrl(search);
 
     if (!urlPaletteId) {
+      failedId.current = null;
+
       // Only clear on genuine URL change. A re-run triggered by appStore.paletteId
       // changing (e.g. savePalette flow) sees the stale location and would
       // otherwise misread it as "user navigated away" and clear.
@@ -134,6 +138,16 @@ export default function usePaletteIdSync() {
       const { getPalette } = await loadPalettesService();
       const result = await getPalette(urlPaletteId);
 
+      // The user, or an agent, may have moved to another palette while this was loading. Applying
+      // it now would attach that palette to this record, and Update would overwrite the record.
+      if (getPaletteIdFromUrl(window.location.search) !== urlPaletteId) {
+        return;
+      }
+
+      if (result.kind !== 'error') {
+        failedId.current = null;
+      }
+
       if (result.kind === 'success' && result.palette.userId === user.uid) {
         const canonical = canonicalizeAndMigrate(result.palette.id, result.palette.url);
 
@@ -144,6 +158,12 @@ export default function usePaletteIdSync() {
       }
 
       if (result.kind === 'error') {
+        if (failedId.current === urlPaletteId) {
+          return;
+        }
+
+        failedId.current = urlPaletteId;
+
         Sentry.addBreadcrumb({
           category: 'palette-load',
           message: 'getPalette error — toast shown',
@@ -164,7 +184,13 @@ export default function usePaletteIdSync() {
       // not-found / forbidden (deleted, not-owned, denied) → this isn't a saved
       // palette we can load, so drop the whole saved identity (name + id) and keep
       // only the colors. Silent: a denied/stale link is not an error worth a toast.
-      router.replace(stripPaletteIdentity(currentUrl), ROUTER_NAVIGATION_OPTIONS);
+      // Read again: the palette can have been edited while this was loading.
+      const { pathname: livePathname, search: liveSearch } = window.location;
+
+      router.replace(
+        stripPaletteIdentity(`${livePathname}${liveSearch}`),
+        ROUTER_NAVIGATION_OPTIONS,
+      );
       clearPalette();
     })();
   }, [

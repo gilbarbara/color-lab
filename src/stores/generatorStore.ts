@@ -181,6 +181,30 @@ export function createGeneratorStore(initialState?: GeneratorInitialState) {
       return newId;
     },
 
+    applyPalette: (next, activeColorId) =>
+      set(state => {
+        const ids = new Set(next.colors.map(color => color.id));
+        const firstId = next.colors[0]?.id ?? null;
+        const drafts = Object.fromEntries(
+          Object.entries(state.drafts).filter(([originalId]) => ids.has(originalId)),
+        );
+        const isActiveKept =
+          state.activeColorId !== null &&
+          (ids.has(state.activeColorId) ||
+            Object.values(drafts).some(draft => draft.id === state.activeColorId));
+        const isPreviewKept = state.previewColorId !== null && ids.has(state.previewColorId);
+
+        return {
+          activeColorId: activeColorId ?? (isActiveKept ? state.activeColorId : firstId),
+          chartColorIds: new Set([...state.chartColorIds].filter(id => ids.has(id))),
+          colors: next.colors,
+          drafts,
+          globalOptions: next.globalOptions,
+          name: next.name ?? state.name,
+          previewColorId: isPreviewKept ? state.previewColorId : firstId,
+        };
+      }),
+
     clearColorOverrides: id =>
       set(state => editColor(state, id, current => clearColorOverridesFn(current, id))),
 

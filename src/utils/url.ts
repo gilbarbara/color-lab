@@ -20,6 +20,8 @@ import {
   LIGHTNESS_RANGE_MIN,
   SATURATION_MAX,
   SATURATION_MIN,
+  SCALE_MODES,
+  SCALE_VARIANTS,
   STEPS_MAX,
   STEPS_MIN,
 } from '~/config/scale';
@@ -78,7 +80,7 @@ const COLOR_OPTION_KEYS = Object.fromEntries(
   ),
 ) as Omit<typeof OPTION_KEYS, 'saturation' | 'saturationOverride'>;
 
-// Mode short values — single source of truth; MODE_LONG and VALID_MODES derive from this.
+// Mode short values — single source of truth; MODE_LONG derives from this.
 const MODE_SHORT = { light: 'l', dark: 'd', reversed: 'r' } as const satisfies Record<
   ScaleMode,
   string
@@ -94,18 +96,6 @@ const MODE_LONG: Record<string, ScaleMode> = Object.fromEntries(
 const GROUP_LONG: Record<string, ColorGroup> = Object.fromEntries(
   objectEntries(COLOR_GROUPS).map(([group, { code }]) => [code, group]),
 );
-
-// Whitelisted enum values for narrowing — bad values from URLs/query strings
-// silently dropped to prevent type-violating runtime state. `satisfies` makes
-// colorizr type drift a compile error.
-const VALID_MODES = Object.keys(MODE_SHORT) as ScaleMode[];
-const VALID_VARIANTS = [
-  'deep',
-  'neutral',
-  'pastel',
-  'subtle',
-  'vibrant',
-] as const satisfies readonly ScaleVariant[];
 
 // Curve options accept three shapes in both query and path forms:
 //   scalar  NUMBER          (legacy / simple)
@@ -310,7 +300,7 @@ function parseLock(value?: string): number | undefined {
 function parseMode(raw: string): ScaleMode | undefined {
   const normalized = MODE_LONG[raw] ?? raw;
 
-  return (VALID_MODES as readonly string[]).includes(normalized)
+  return (SCALE_MODES as readonly string[]).includes(normalized)
     ? (normalized as ScaleMode)
     : undefined;
 }
@@ -385,7 +375,7 @@ function parseOptions(optString: string): ColorOverrides {
 }
 
 function parseVariant(raw: string): ScaleVariant | undefined {
-  return (VALID_VARIANTS as readonly string[]).includes(raw) ? (raw as ScaleVariant) : undefined;
+  return (SCALE_VARIANTS as readonly string[]).includes(raw) ? (raw as ScaleVariant) : undefined;
 }
 
 const CURVE_OPTION_KEYS_SET = new Set<keyof typeof OPTION_KEYS>([

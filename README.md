@@ -37,6 +37,30 @@ Built for designers and developers who need precise control over lightness, chro
 - Sign in with Google, GitHub, email, or a magic link
 - Wide-gamut P3 or sRGB, and dark/light theme
 
+## Use it with an AI agent
+
+Open a palette in a browser with [WebMCP](https://webmachinelearning.github.io/webmcp/) enabled, and an agent can call these tools instead of driving the UI:
+
+| Tool | What it does |
+| --- | --- |
+| `get_palette` | Read the palette: colors, options, and every step with its OKLCH, hex, and APCA contrast |
+| `create_palette` | Start a new palette from colors, options, or a preset |
+| `update_palette` | Change several parts of the current palette in one step |
+| `add_color` | Add a color |
+| `update_color` | Edit a color's value, name, group, or overrides |
+| `remove_color` | Remove a color |
+| `update_options` | Edit the options shared by every color |
+| `export_palette` | Get the palette as Tailwind CSS 4 / 3, CSS, SCSS, or SVG |
+
+Every edit returns a `previousUrl`: open it to undo.
+
+It works in Chrome 150 or later on the live site. For local development, turn on `chrome://flags/#enable-webmcp-testing`. With [agent-browser](https://agent-browser.dev), it works by default on both:
+
+```bash
+agent-browser open https://lab.colormeup.co/p
+agent-browser webmcp invoke create_palette '{"colors":[{"value":"#ff0044"},{"value":"gray","group":"neutral"}],"preset":"tailwind"}'
+```
+
 ## Learn more
 
 - [Custom color scales](https://lab.colormeup.co/custom-color-scales) — how the scale controls work

@@ -1,3 +1,5 @@
+import type { ScaleMode, ScaleVariant } from 'colorizr';
+
 import type { GlobalScaleOptions } from '~/types';
 
 // Chroma Curve
@@ -29,6 +31,16 @@ export const LIGHTNESS_RANGE_MAX_DEFAULT = 0.97;
 export const LIGHTNESS_RANGE_STEP = 0.01;
 
 export const MODE_DEFAULT = 'light';
+
+// `satisfies` makes colorizr type drift a compile error.
+export const SCALE_MODES = ['light', 'dark', 'reversed'] as const satisfies readonly ScaleMode[];
+export const SCALE_VARIANTS = [
+  'deep',
+  'neutral',
+  'pastel',
+  'subtle',
+  'vibrant',
+] as const satisfies readonly ScaleVariant[];
 
 // Saturation
 export const SATURATION_MIN = 0;

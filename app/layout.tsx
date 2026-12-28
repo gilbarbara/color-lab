@@ -12,6 +12,7 @@ import {
   SITE_OG_IMAGE,
   SITE_TITLE,
   SITE_URL,
+  WEBMCP_ORIGIN_TRIAL_TOKEN,
 } from '~/config/metadata';
 
 import Analytics from '~/components/Analytics';
@@ -74,6 +75,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* On every page: a client-side navigation to the generator keeps this document. */}
+        <meta content={WEBMCP_ORIGIN_TRIAL_TOKEN} httpEquiv="origin-trial" />
         {/* eslint-disable-next-line @eslint-react/dom-no-dangerously-set-innerhtml */}
         <script dangerouslySetInnerHTML={{ __html: stateBootstrap }} />
       </head>

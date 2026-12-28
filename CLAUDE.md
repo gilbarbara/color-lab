@@ -95,6 +95,8 @@ agent-browser set viewport 1440 900   # default 1280x633 is cramped; 1440 matche
 
 Test account credentials are in the shell as `$COLOR_LAB_EMAIL` and `$COLOR_LAB_PASSWORD` — use these for any flow needing auth (save, persistence).
 
+**Setting up or reading a palette:** use the page's WebMCP tools instead of the UI (`agent-browser webmcp list`, then `webmcp invoke <tool> '<json>'`). Drive the UI when the UI is what you are testing.
+
 **Driving controls:**
 
 - Buttons respond to a normal `click`. Run `wait --load networkidle` first so the click doesn't race a re-render.

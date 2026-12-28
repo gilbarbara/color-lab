@@ -374,6 +374,59 @@ describe('hooks/useUrlSync', () => {
     });
   });
 
+  describe('name', () => {
+    // The stubs above keep commits out of jsdom's location; this puts a palette in it.
+    const visit = (url: string) =>
+      History.prototype.replaceState.call(window.history, null, '', url);
+
+    const saved = '/p/Primary-63.27_0.254_19.9?i=5&name=Brand&id=1';
+
+    beforeEach(() => {
+      historyReplace.mockRestore();
+      setMockRoute('/p/Primary-70.72_0.168_242.04');
+      visit('/p/Primary-70.72_0.168_242.04');
+    });
+
+    afterEach(() => {
+      visit('/');
+    });
+
+    it('commits with replace while the address bar shows the palette', () => {
+      renderHook(() => useUrlSync());
+
+      act(() => {
+        getGeneratorStore().getState().setName('Next');
+      });
+
+      expect(window.location.search).toBe('?name=Next');
+      expect(historyPush).not.toHaveBeenCalled();
+    });
+
+    it('leaves the URL of a saved palette alone when its name is restored on Back', () => {
+      const { rerender } = renderHook(() => useUrlSync());
+
+      // Back: the browser moves first, then usePaletteIdSync restores the identity, then the
+      // hydrate effect runs.
+      visit(saved);
+      act(() => {
+        useAppStore.setState({ paletteId: '1' });
+        getGeneratorStore().getState().setName('Brand');
+      });
+
+      expect(`${window.location.pathname}${window.location.search}`).toBe(saved);
+
+      setMockRoute(saved);
+      rerender();
+
+      expect(getGeneratorStore().getState()).toMatchObject({
+        colors: [{ value: CRIMSON }],
+        globalOptions: { steps: 5 },
+        name: 'Brand',
+      });
+      expect(window.location.search).toContain('id=1');
+    });
+  });
+
   describe('session palette path (Header logo)', () => {
     it('seeds sessionPalettePath from the current palette on mount', () => {
       setMockRoute('/p/Primary-63.27_0.254_19.9');
