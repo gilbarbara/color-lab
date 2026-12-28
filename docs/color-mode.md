@@ -65,16 +65,17 @@ Each axis is independent. None reads from another. Conflating them is the root c
 - **Capability** — static, derived from `window.matchMedia('(color-gamut: p3)')`. Computed once at module load via `isP3Supported()` in `src/utils/gamut.ts`. Never changes within a session. Surfaced as `data-p3-supported` on `<html>`.
 - **Active gamut** — always user-selectable, regardless of capability. Lives in `appStore.gamut` and is persisted. Surfaced as `data-gamut` on `<html>`.
 
-Capability and active gamut are independent: an unverified-P3 display can still be switched to `p3`. Capability only seeds the default and drives an advisory message — it does not gate the control.
+Capability and active gamut are independent: an unverified-P3 display can still be switched to `p3`. Capability only seeds the default and drives two advisory cues (the unverified-support message and the Display trigger badge) — it does not gate the control.
 
 **What it controls:**
 
 Painting is **CSS-only**. Every color surface emits both an OKLCH and a hex custom property, and a Tailwind variant picks one — so there is no JS branch on the render path, and therefore no hydration mismatch. Surfaces: `Palette/Swatch.tsx`, `ColorBox.tsx`, `Preview/Header.tsx`, `ContrastGrid/Row.tsx`.
 
-A small number of readers do consume `appStore.gamut` in JS, for text rather than paint:
+A small number of readers do consume `appStore.gamut` in JS, for text and UI state rather than color paint:
 
 - `Swatch` — clipboard payload on click, and the tooltip: `oklch(...)` in `p3`, `#RRGGBB` in `srgb`
 - `ExportPalette` — the per-color chip in the selection list (display only; **not** the exported code)
+- `Palette/DisplayMenu` — the trigger badge, shown when the display supports P3 but `srgb` is active
 
 **What it does NOT control:**
 

@@ -1,16 +1,22 @@
 import { Popover, PopoverContent, PopoverTrigger, useDisclosure } from '@heroui/react';
-import { MonitorIcon } from '@phosphor-icons/react';
 
+import useApp from '~/hooks/useApp';
 import { trackEvent } from '~/utils/analytics';
+import { isP3Supported } from '~/utils/gamut';
 
+import Badge from '~/components/Badge';
 import Button from '~/components/Button';
 import Tooltip from '~/components/Tooltip';
 
 import Gamut from './Gamut';
+import Icon from './Icon';
 import View from './View';
 
 export default function PaletteDisplayMenu() {
+  const { gamut } = useApp('gamut');
   const { isOpen, onClose, onOpen } = useDisclosure();
+
+  const showBadge = gamut === 'srgb' && isP3Supported();
 
   const handleOpenChange = (open: boolean) => {
     if (open) {
@@ -34,10 +40,14 @@ export default function PaletteDisplayMenu() {
         <div className="max-w-fit">
           <PopoverTrigger>
             <Button
-              aria-label="Display Options"
+              aria-label={showBadge ? 'Display Options, SRGB active' : 'Display Options'}
               className="@max-2xl:button-menu-square"
               size="menu"
-              startContent={<MonitorIcon className="text-xl" weight="bold" />}
+              startContent={
+                <Badge color="warning" isInvisible={!showBadge}>
+                  <Icon />
+                </Badge>
+              }
               variant="light"
             >
               <span className="hidden @2xl:inline">Display</span>
