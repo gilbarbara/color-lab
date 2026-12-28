@@ -52,3 +52,16 @@ Optional query params — all have defaults, and invalid values are ignored:
 - `name` — palette name
 
 The same short keys override options for a single color, comma-separated on that color's segment: `/p/Primary-60_0.21_150-x:0.95,m:d,g:b`. Color groups ride in that same chunk under `g:`, with the codes `b` (brand), `n` (neutral), `s` (semantic), and `d` (decorative).
+
+## Tools for AI agents
+
+The generator registers [WebMCP](https://webmachinelearning.github.io/webmcp/) tools. Open https://lab.colormeup.co/p in a browser with WebMCP enabled, and call them instead of driving the UI:
+
+- `create_palette`: start a new palette from colors, options, or a preset.
+- `get_palette`: read the colors, options, and every step with its OKLCH, hex, and APCA contrast.
+- `update_palette`: change several parts of the current palette at once.
+- `add_color`, `update_color`, `remove_color`: edit one color.
+- `update_options`: edit the options shared by every color.
+- `export_palette`: get the palette as Tailwind 4, Tailwind 3, CSS, SCSS, or SVG code.
+
+Every edit returns `url`, a link to share, and `previousUrl`, which undoes the edit when opened. Without WebMCP, build a palette URL as described above.

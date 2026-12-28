@@ -1,0 +1,10 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`utils/palette-tools > describePalette > describes colors, options and steps 1`] = `
+{
+  "contrastOnBlack": 40,
+  "contrastOnWhite": 62,
+  "hex": "#ff2d53",
+  "oklch": "oklch(68.16% 0.254 19.9)",
+}
+`;

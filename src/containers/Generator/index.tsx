@@ -7,6 +7,7 @@ import useGroupFilterSync from '~/hooks/useGroupFilterSync';
 import usePaletteIdSync from '~/hooks/usePaletteIdSync';
 import useSessionSnapshot from '~/hooks/useSessionSnapshot';
 import useUrlSync from '~/hooks/useUrlSync';
+import useWebMcp from '~/hooks/useWebMcp';
 
 import AppIntro from '~/components/AppIntro';
 
@@ -28,6 +29,8 @@ export default function Generator() {
   useGroupFilterSync();
   // Emits the once-per-engaged-session `app:session` config/UI snapshot on leave.
   useSessionSnapshot();
+  // After useUrlSync: its store subscription is what commits a tool's edit to the URL.
+  useWebMcp();
 
   return (
     <div

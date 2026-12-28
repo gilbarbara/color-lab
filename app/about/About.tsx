@@ -1,5 +1,5 @@
 // `/ssr` (not the root entry) because this is a server component: the root entry's IconBase
-// calls useContext, which would force `use client` on the whole page for eight static SVGs.
+// calls useContext, which would force `use client` on the whole page for a few static SVGs.
 import {
   ChartLineIcon,
   CircleHalfIcon,
@@ -7,6 +7,7 @@ import {
   EyeIcon,
   ListBulletsIcon,
   PaintBrushIcon,
+  RobotIcon,
   ShareIcon,
   SlidersHorizontalIcon,
 } from '@phosphor-icons/react/ssr';
@@ -151,6 +152,25 @@ export default function About() {
           <p>
             Colors and settings both live in the URL, so sharing is copying the address bar. Signing
             in only adds saving.
+          </p>
+        </div>
+
+        <div>
+          <h3 className="font-bold text-lg flex items-center gap-1">
+            <RobotIcon className="text-lg" weight="bold" />
+            Use it with an AI agent
+          </h3>
+          <p>
+            An agent can build, inspect and export a palette for you through WebMCP, without
+            clicking through the interface. You need a browser or agent that supports it.{' '}
+            <a
+              className="underline"
+              href="https://github.com/gilbarbara/color-lab#use-it-with-an-ai-agent"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              See the setup
+            </a>
           </p>
         </div>
 

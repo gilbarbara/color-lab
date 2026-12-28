@@ -112,6 +112,11 @@ export interface GeneratorActions {
   addColor: (value: OklchString, name?: string) => string | null;
   /** Turn the draft into a palette color, right after its original. Returns the new color's id. */
   addDraft: (originalId: string) => string | null;
+  /**
+   * Replace the whole palette in one commit, so it is one history entry. Selections and drafts
+   * are kept for the colors that are still there. Activates `activeColorId` when given.
+   */
+  applyPalette: (next: GeneratorState, activeColorId?: string) => void;
   clearColorOverrides: (id: string) => void;
   /** Copy a color into a draft and activate it. Returns the draft's id (the existing one, if any). */
   createDraft: (originalId: string) => string | null;

@@ -172,8 +172,44 @@ describe('hooks/usePaletteIdSync', () => {
   });
 
   describe('authenticated user - API fallback', () => {
+    // The result is checked against the real location, which can move while it loads.
+    const visit = (url: string) => {
+      setMockRoute(url);
+      window.history.replaceState(null, '', url);
+    };
+
+    afterEach(() => {
+      window.history.replaceState(null, '', '/');
+    });
+
+    it.each(['success', 'not-found', 'error'])(
+      'ignores a %s that arrives after leaving the palette',
+      async kind => {
+        let finish: (value: unknown) => void = () => {};
+
+        mockAuthState = { isAuthenticated: true, isLoading: false, user: { uid: 'user-1' } };
+        mockGetPalette.mockReturnValue(
+          new Promise(resolve => {
+            finish = resolve;
+          }),
+        );
+        visit('/p/Primary-FF0044?id=palette-123');
+        renderHook(() => usePaletteIdSync());
+        await waitFor(() => expect(mockGetPalette).toHaveBeenCalled());
+
+        getGeneratorStore().getState().setName('New');
+        visit('/p/Primary-00FF00');
+        await act(async () => finish({ kind, palette: mockPalette }));
+
+        expect(useAppStore.getState().paletteId).toBeNull();
+        expect(getGeneratorStore().getState().name).toBe('New');
+        expect(mockRouter.replace).not.toHaveBeenCalled();
+        expect(mockAddToast).not.toHaveBeenCalled();
+      },
+    );
+
     it('fetches from API when not in cache and sets state on success', async () => {
-      setMockRoute('/p/Primary-FF0044?id=palette-123');
+      visit('/p/Primary-FF0044?id=palette-123');
       mockAuthState = { isAuthenticated: true, isLoading: false, user: { uid: 'user-1' } };
       mockGetPalette.mockResolvedValue({ kind: 'success', palette: mockPalette });
 
@@ -189,7 +225,7 @@ describe('hooks/usePaletteIdSync', () => {
     });
 
     it('removes ID and clears state when API returns not-found', async () => {
-      setMockRoute('/p/Primary-FF0044?id=palette-123');
+      visit('/p/Primary-FF0044?id=palette-123');
       mockAuthState = { isAuthenticated: true, isLoading: false, user: { uid: 'user-1' } };
       mockGetPalette.mockResolvedValue({ kind: 'not-found' });
 
@@ -210,7 +246,7 @@ describe('hooks/usePaletteIdSync', () => {
     });
 
     it('removes ID and clears state when API returns palette with wrong userId', async () => {
-      setMockRoute('/p/Primary-FF0044?id=palette-123');
+      visit('/p/Primary-FF0044?id=palette-123');
       mockAuthState = { isAuthenticated: true, isLoading: false, user: { uid: 'user-1' } };
       mockGetPalette.mockResolvedValue({
         kind: 'success',
@@ -234,7 +270,7 @@ describe('hooks/usePaletteIdSync', () => {
     });
 
     it('keeps ID, shows toast, and skips navigation on error', async () => {
-      setMockRoute('/p/Primary-FF0044?id=palette-123');
+      visit('/p/Primary-FF0044?id=palette-123');
       mockAuthState = { isAuthenticated: true, isLoading: false, user: { uid: 'user-1' } };
       mockGetPalette.mockResolvedValue({ kind: 'error', error: new Error('Network') });
 
@@ -254,8 +290,38 @@ describe('hooks/usePaletteIdSync', () => {
       expect(useAppStore.getState().paletteId).toBe(null);
     });
 
+    it('shows the error toast once while edits keep retrying, and again after a recovery', async () => {
+      mockAuthState = { isAuthenticated: true, isLoading: false, user: { uid: 'user-1' } };
+      mockGetPalette.mockResolvedValue({ kind: 'error', error: new Error('Network') });
+      visit('/p/Primary-FF0044?id=palette-123');
+
+      const { rerender } = renderHook(() => usePaletteIdSync());
+
+      const edit = async (hex: string) => {
+        const lookups = mockGetPalette.mock.calls.length;
+
+        visit(`/p/Primary-${hex}?id=palette-123`);
+        rerender();
+        await waitFor(() => expect(mockGetPalette).toHaveBeenCalledTimes(lookups + 1));
+      };
+
+      await waitFor(() => expect(mockAddToast).toHaveBeenCalledTimes(1));
+
+      await edit('00FF00');
+      await edit('0000FF');
+
+      mockGetPalette.mockResolvedValue({ kind: 'success', palette: mockPalette });
+      await edit('FFFF00');
+      await waitFor(() => expect(useAppStore.getState().paletteId).toBe('palette-123'));
+      expect(mockAddToast).toHaveBeenCalledTimes(1);
+
+      mockGetPalette.mockResolvedValue({ kind: 'error', error: new Error('Network') });
+      await edit('00FFFF');
+      await waitFor(() => expect(mockAddToast).toHaveBeenCalledTimes(2));
+    });
+
     it('strips name + id and clears state silently when API returns forbidden', async () => {
-      setMockRoute('/p/Primary-FF0044?name=Gone&id=palette-123');
+      visit('/p/Primary-FF0044?name=Gone&id=palette-123');
       mockAuthState = { isAuthenticated: true, isLoading: false, user: { uid: 'user-1' } };
       mockGetPalette.mockResolvedValue({ kind: 'forbidden' });
 

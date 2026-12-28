@@ -15,13 +15,13 @@ Palette    = { name?, colors: ColorEntry[], globalOptions: GlobalScaleOptions }
 ColorEntry = { id, name, value: OklchString, group?, overrides? }
 ```
 
-**Options exist at two levels, and that is the product.** The globals apply to every color; a color's `overrides` shadow them. `getEffectiveOptions` merges the two — globals first, then the color's overrides on top, with `saturation` dropped unless `saturationOverride` is on, so each color otherwise keeps its own natural chroma. Saturation is the one option that exists *only* at the global level (`ColorOverrides` omits it): a per-color copy would have to be de-duplicated against a global that is dead state whenever the override is off.
+**Options exist at two levels, and that is the product.** The globals apply to every color; a color's `overrides` shadow them. `getEffectiveOptions` merges the two — globals first, then the color's overrides on top, with `saturation` dropped unless `saturationOverride` is on, so each color otherwise keeps its own natural chroma. Saturation is the one option that exists _only_ at the global level (`ColorOverrides` omits it): a per-color copy would have to be de-duplicated against a global that is dead state whenever the override is off.
 
-That one rule is why so much else looks the way it does. The URL carries two shapes of the same option (`?f=1.2` for the global, `f:1.2` on a color's own path segment). `setColorOverride` strips any override structurally equal to its global, so the URL never carries state that says nothing. `ScaleColorOptions` — the curve editor — is prop-driven and store-free, because it edits *an* options object rather than *the* options object; that is how one component serves both levels. And the Color Info table can label every row `default`, `custom`, or `override`.
+That one rule is why so much else looks the way it does. The URL carries two shapes of the same option (`?f=1.2` for the global, `f:1.2` on a color's own path segment). `setColorOverride` strips any override structurally equal to its global, so the URL never carries state that says nothing. `ScaleColorOptions` — the curve editor — is prop-driven and store-free, because it edits _an_ options object rather than _the_ options object; that is how one component serves both levels. And the Color Info table can label every row `default`, `custom`, or `override`.
 
 **The globals are one bag, split across two surfaces.** `PALETTE_OPTION_KEYS` — steps, mode, variant, lock, saturation — are the Options panel in the palette header. `CURVE_OPTION_KEYS` — lightness range, lightness curve, chroma curve, hue shift — are Advanced Options in the sidebar, and are what the design-system presets write. Each surface has its own Reset, scoped to its own family. That split is why applying a preset does not clobber your step count.
 
-**The first color is privileged.** `colors[0]` is the seed: `getDefaultGlobalOptions(seed)` derives the palette's defaults from it — notably `saturation`, which is the seed's own chroma as a percentage. Editing, removing, or reordering the first color therefore re-bases those defaults. Nothing writes them into the store, though: the defaults are *derived* on read, so the two levels stay clean in both directions. A stored `globalOptions.saturation` is only live while `saturationOverride` is on — see `docs/palette.md`.
+**The first color is privileged.** `colors[0]` is the seed: `getDefaultGlobalOptions(seed)` derives the palette's defaults from it — notably `saturation`, which is the seed's own chroma as a percentage. Editing, removing, or reordering the first color therefore re-bases those defaults. Nothing writes them into the store, though: the defaults are _derived_ on read, so the two levels stay clean in both directions. A stored `globalOptions.saturation` is only live while `saturationOverride` is on — see `docs/palette.md`.
 
 **What you can do to a palette:**
 
@@ -41,7 +41,7 @@ Only the last is gated on auth. Naming, sharing and exporting are deliberately f
 
 The palette lives in the URL. The store follows it; there is no competing persisted copy and no autosave.
 
-Nearly every design decision downstream falls out of this. Back/forward is undo/redo for free. Sharing is copying the address bar. A reload of an unsaved palette loses nothing. Saving is *not* how you keep a palette — it's how you give it a name and a home.
+Nearly every design decision downstream falls out of this. Back/forward is undo/redo for free. Sharing is copying the address bar. A reload of an unsaved palette loses nothing. Saving is _not_ how you keep a palette — it's how you give it a name and a home.
 
 The cost is that the URL is a hot path: it is written on every structural edit, so writes must be cheap, ordered, and never fight the router.
 
@@ -62,14 +62,14 @@ Two things about this tree are load-bearing:
 There are four Zustand stores, but the number that matters is four **scopes**. Scope decides lifetime, and lifetime decides where a thing lives. When you add state, the question is not "which store" — it is "what is this scoped to".
 
 | Scoped to | What | Lives in |
-|---|---|---|
+| --- | --- | --- |
 | the palette | `colors`, `globalOptions`, `name` | **the URL** |
-| *this* palette, this session | `activeColorId`, `previewColorId`, `chartColorIds`, `groupFilter` | memory only |
-| *this* palette, this tab | `drafts` | memory, plus `sessionStorage` tied to the exact palette URL |
+| _this_ palette, this session | `activeColorId`, `previewColorId`, `chartColorIds`, `groupFilter` | memory only |
+| _this_ palette, this tab | `drafts` | memory, plus `sessionStorage` tied to the exact palette URL |
 | the user | `view`, `gamut`, `colorSpacing`, export formats, panel visibility | `localStorage` |
 | the account | the saved palettes | Firestore |
 
-The second row is the one that gets mishandled. That state is *palette-relative*: an active color, a previewed color, an open chart, a group filter — each means something only against the palette in front of you. Persist any of it and you carry a stale selection into the next palette. `appStore`'s own comment on `groupFilter` makes the argument, and it generalizes to the whole row.
+The second row is the one that gets mishandled. That state is _palette-relative_: an active color, a previewed color, an open chart, a group filter — each means something only against the palette in front of you. Persist any of it and you carry a stale selection into the next palette. `appStore`'s own comment on `groupFilter` makes the argument, and it generalizes to the whole row.
 
 `drafts` are the exception, because losing one loses work. They are stored with the palette URL they were made on and ignored for any other, which is what keeps them from leaking (see [Color Drafts](./palette.md#color-drafts)).
 
@@ -81,7 +81,7 @@ The provider seeds it once — from the parsed URL on `/p/*`, otherwise from a f
 
 ## The scale pipeline
 
-The effective options for a color (see *What you build*) are handed to `scale()`. Bounds and defaults for every option live in `src/config/scale.ts`.
+The effective options for a color (see _What you build_) are handed to `scale()`. Bounds and defaults for every option live in `src/config/scale.ts`.
 
 **`scale()` has three independent consumers**, each computing from the palette rather than sharing a result: `Palette/Scale` (what you see), `ExportPalette` (what you copy — `utils/export.ts` only formats the steps it is handed), and `utils/preview-tokens.ts` (the live preview's CSS custom properties, which generates light and dark ramps at a minimum step count so the `50…900` slots always exist).
 
@@ -94,11 +94,24 @@ Everything parsed out of a URL is range-checked and cross-validated before it ca
 Two independent axes that are easy to conflate:
 
 - **Input mode** (OKLCH / HSL / RGB) is per-color and cosmetic — it drives the text field and the channel sliders in the sidebar.
-- **Gamut** (P3 / sRGB) is global and changes what swatches *paint* and what clicking one *copies*. It is implemented purely in CSS: every color surface emits both an OKLCH and a hex custom property, and a Tailwind variant picks one. No JS branch, therefore no hydration mismatch.
+- **Gamut** (P3 / sRGB) is global and changes what swatches _paint_ and what clicking one _copies_. It is implemented purely in CSS: every color surface emits both an OKLCH and a hex custom property, and a Tailwind variant picks one. No JS branch, therefore no hydration mismatch.
 
 Neither affects export output, which has its own format setting.
 
 **`docs/color-mode.md` is the authority** here.
+
+## Agent tools
+
+The generator registers WebMCP tools, so an AI agent can build, inspect and export the palette without driving the UI. They are an adapter over the generator store: they edit through it and `useUrlSync` writes the URL, as for any other edit. They exist only where `Generator` is mounted, and saving stays out of their reach.
+
+- **[`src/config/webmcp.ts`](../src/config/webmcp.ts) defines the tools**: names, descriptions and schemas. The README lists them for users.
+- **`src/utils/webmcp.ts` is the only file that knows the browser API.** WebMCP is a draft and its shape is still moving.
+- **Tools validate everything.** The browser does not enforce the input schema.
+- **Errors are returned as `{ ok: false, error }`, never thrown.** Chrome drops the message of a tool that throws.
+
+Browsers without WebMCP are unaffected. While it is an origin trial, Chrome only enables it for visitors on sites that carry a token: `app/layout.tsx` renders ours, `WEBMCP_ORIGIN_TRIAL_TOKEN` in `src/config/metadata.ts`. It expires on 2027-05-24, and Edge would need its own.
+
+`docs/palette.md` covers how edits are validated.
 
 ## Auth and persistence
 
