@@ -15,6 +15,21 @@ async function flushObserver() {
   });
 }
 
+/** The commit waits two frames after release, for the gesture's last value to reach the store. */
+async function flushRelease() {
+  await flushObserver();
+  await act(async () => {
+    await nextFrame();
+    await nextFrame();
+  });
+}
+
+function nextFrame() {
+  return new Promise(resolve => {
+    requestAnimationFrame(resolve);
+  });
+}
+
 vi.mock('~/hooks/useAuth', () => ({
   default: () => ({
     isAuthenticated: false,
@@ -506,10 +521,74 @@ describe('hooks/useUrlSync', () => {
       expect(historyPush).not.toHaveBeenCalled();
 
       interactingEl.removeAttribute('data-interacting');
-      await flushObserver();
+      await flushRelease();
 
       expect(historyPush).toHaveBeenCalledTimes(1);
       expect(historyPush).toHaveBeenCalledWith(null, '', expect.stringContaining('i=15'));
+    });
+
+    it('commits once when the last value lands after release', async () => {
+      setMockRoute('/p/Primary-FF0044');
+
+      renderHook(() => useUrlSync());
+      historyPush.mockClear();
+
+      const { updateGlobalOptions } = getGeneratorStore().getState();
+
+      interactingEl.setAttribute('data-interacting', 'true');
+      await flushObserver();
+      act(() => updateGlobalOptions({ steps: 12 }));
+
+      interactingEl.removeAttribute('data-interacting');
+      await flushObserver();
+      // Queued after the hook's own frame, as the slider's final change is.
+      requestAnimationFrame(() => updateGlobalOptions({ steps: 15 }));
+      await flushRelease();
+
+      expect(historyPush).toHaveBeenCalledTimes(1);
+      expect(historyPush).toHaveBeenCalledWith(null, '', expect.stringContaining('i=15'));
+    });
+
+    it('stays paused when another interaction starts right after release', async () => {
+      setMockRoute('/p/Primary-FF0044');
+
+      renderHook(() => useUrlSync());
+      historyPush.mockClear();
+
+      interactingEl.setAttribute('data-interacting', 'true');
+      await flushObserver();
+      act(() => getGeneratorStore().getState().updateGlobalOptions({ steps: 12 }));
+
+      interactingEl.removeAttribute('data-interacting');
+      await flushObserver();
+      interactingEl.setAttribute('data-interacting', 'true');
+      await flushRelease();
+
+      expect(historyPush).not.toHaveBeenCalled();
+
+      interactingEl.removeAttribute('data-interacting');
+      await flushRelease();
+
+      expect(historyPush).toHaveBeenCalledTimes(1);
+    });
+
+    it('keeps the edit for the Header logo when leaving right after release', async () => {
+      setMockRoute('/p/Primary-FF0044');
+
+      const { unmount } = renderHook(() => useUrlSync());
+
+      historyPush.mockClear();
+
+      interactingEl.setAttribute('data-interacting', 'true');
+      await flushObserver();
+      act(() => getGeneratorStore().getState().updateGlobalOptions({ steps: 12 }));
+      interactingEl.removeAttribute('data-interacting');
+      await flushObserver();
+      unmount();
+      await flushRelease();
+
+      expect(historyPush).not.toHaveBeenCalled();
+      expect(useAppStore.getState().sessionPalettePath).toContain('i=12');
     });
 
     it('adds no history entry when Back lands on the dragged palette', async () => {
@@ -527,7 +606,7 @@ describe('hooks/useUrlSync', () => {
       rerender();
 
       interactingEl.removeAttribute('data-interacting');
-      await flushObserver();
+      await flushRelease();
 
       expect(historyPush).not.toHaveBeenCalled();
     });
@@ -550,7 +629,7 @@ describe('hooks/useUrlSync', () => {
       });
 
       interactingEl.removeAttribute('data-interacting');
-      await flushObserver();
+      await flushRelease();
 
       expect(historyPush).not.toHaveBeenCalled();
     });
@@ -572,7 +651,7 @@ describe('hooks/useUrlSync', () => {
       await flushObserver();
       act(() => updateColor(draftId!, { value: toOklch('oklch(0.7 0.15 180)') }));
       interactingEl.removeAttribute('data-interacting');
-      await flushObserver();
+      await flushRelease();
 
       expect(historyPush).not.toHaveBeenCalled();
     });
@@ -587,7 +666,7 @@ describe('hooks/useUrlSync', () => {
       interactingEl.setAttribute('data-interacting', 'true');
       await flushObserver();
       interactingEl.removeAttribute('data-interacting');
-      await flushObserver();
+      await flushRelease();
 
       historyPush.mockClear();
 

@@ -194,6 +194,14 @@ export default function useUrlSync() {
   // once on release so mid-interaction route churn doesn't break the gesture.
   useEffect(() => {
     let wasInteracting = false;
+    let frame = 0;
+
+    const resume = () => {
+      frame = 0;
+      isPaused.current = false;
+
+      commitPaletteUrl(generatorStoreApi.getState());
+    };
 
     const observer = new MutationObserver(() => {
       const isInteracting = document.querySelector(`[${DATA_INTERACTING_ATTR}="true"]`) !== null;
@@ -201,15 +209,20 @@ export default function useUrlSync() {
       if (isInteracting === wasInteracting) return;
       wasInteracting = isInteracting;
 
+      cancelAnimationFrame(frame);
+      frame = 0;
+
       if (isInteracting) {
         isPaused.current = true;
 
         return;
       }
 
-      isPaused.current = false;
-
-      commitPaletteUrl(generatorStoreApi.getState());
+      // The last value of a gesture reaches the store a frame after release (useRafCallback), and
+      // that frame can be queued after this one. Committing sooner adds a mid-drag Back step.
+      frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(resume);
+      });
     });
 
     observer.observe(document.body, {
@@ -218,7 +231,19 @@ export default function useUrlSync() {
       subtree: true,
     });
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+
+      if (frame) {
+        cancelAnimationFrame(frame);
+
+        // The URL already belongs to the next page, but the Header logo still has to return to
+        // the finished edit.
+        const { paletteId, setSessionPalettePath } = useAppStore.getState();
+
+        setSessionPalettePath(buildPaletteUrl(generatorStoreApi.getState(), paletteId));
+      }
+    };
   }, [commitPaletteUrl, generatorStoreApi]);
 
   // Store changes → URL (skips when slider is being dragged). Also mirror the current
