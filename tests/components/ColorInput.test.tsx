@@ -1,8 +1,9 @@
 import userEvent from '@testing-library/user-event';
 
+import { INVALID_INPUT_DELAY_MS } from '~/config/ui';
 import { CRIMSON } from '~/test-fixtures';
 import { mockClipboard } from '~/test-mocks';
-import { fireEvent, render, screen } from '~/test-utils';
+import { act, fireEvent, render, screen } from '~/test-utils';
 import { trackEvent } from '~/utils/analytics';
 
 import ColorInput from '~/components/ColorInput';
@@ -18,10 +19,19 @@ function getInput() {
   return screen.getByLabelText('Color value for Primary');
 }
 
+function settle(ms = INVALID_INPUT_DELAY_MS) {
+  act(() => vi.advanceTimersByTime(ms));
+}
+
 function setup(props: Partial<Parameters<typeof ColorInput>[0]> = {}) {
   return render(
     <ColorInput color={CRIMSON} mode="oklch" name="Primary" onChange={onChange} {...props} />,
   );
+}
+
+function type(value: string) {
+  act(() => getInput().focus());
+  fireEvent.change(getInput(), { target: { value } });
 }
 
 describe('ColorInput', () => {
@@ -134,13 +144,16 @@ describe('ColorInput', () => {
       expect(onChange).not.toHaveBeenCalled();
     });
 
-    it.each(['transparent', 'Transparent'])('does not emit for "%s"', value => {
-      setup();
+    it.each(['transparent', 'Transparent', 'rgb(255 0 0 / 0)', 'oklch(60% 0.1 20 / 50%)'])(
+      'does not emit for "%s"',
+      value => {
+        setup();
 
-      fireEvent.change(getInput(), { target: { value } });
+        fireEvent.change(getInput(), { target: { value } });
 
-      expect(onChange).not.toHaveBeenCalled();
-    });
+        expect(onChange).not.toHaveBeenCalled();
+      },
+    );
 
     it('does not emit for out-of-range OKLCH (L > 100%)', () => {
       setup();
@@ -150,6 +163,73 @@ describe('ColorInput', () => {
       });
 
       expect(onChange).not.toHaveBeenCalled();
+    });
+
+    describe('invalid state', () => {
+      beforeEach(() => {
+        vi.useFakeTimers();
+      });
+
+      afterEach(() => {
+        vi.useRealTimers();
+      });
+
+      it('flags invalid text after a pause and clears on the next change', () => {
+        setup();
+
+        type('not-a-color');
+        expect(getInput()).not.toBeInvalid();
+
+        settle();
+        expect(getInput()).toBeInvalid();
+
+        fireEvent.change(getInput(), { target: { value: 'not-a-colo' } });
+        expect(getInput()).not.toBeInvalid();
+      });
+
+      it('restarts the wait on each change', () => {
+        setup();
+
+        type('rgb(255,');
+        settle(INVALID_INPUT_DELAY_MS - 1);
+        fireEvent.change(getInput(), { target: { value: 'rgb(255, 60,' } });
+        settle(INVALID_INPUT_DELAY_MS - 1);
+
+        expect(getInput()).not.toBeInvalid();
+
+        settle(1);
+
+        expect(getInput()).toBeInvalid();
+      });
+
+      it('clears on blur', () => {
+        setup();
+
+        type('not-a-color');
+        settle();
+        act(() => getInput().blur());
+
+        expect(getInput()).not.toBeInvalid();
+        expect(getInput()).toHaveValue(CRIMSON);
+      });
+
+      it.each(['', 'ff0044', '#f04', 'oklch(0.7 0.15 180)'])('does not flag "%s"', value => {
+        setup();
+
+        type(value);
+        settle();
+
+        expect(getInput()).not.toBeInvalid();
+      });
+
+      it.each(['#ff00', '#ff004400', 'transparent', 'rgb(255 0 0 / 0.5)'])('flags "%s"', value => {
+        setup();
+
+        type(value);
+        settle();
+
+        expect(getInput()).toBeInvalid();
+      });
     });
 
     it('shows raw input while editing, formatted value after blur', async () => {

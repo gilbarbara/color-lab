@@ -18,6 +18,9 @@ export const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 // need the panel to be at its final size before measuring it wait this out.
 export const PANEL_TRANSITION_MS = 500;
 
+// Pause in typing before a text input flags its value as invalid.
+export const INVALID_INPUT_DELAY_MS = 1200;
+
 // Charts — vertical padding inside the 100x100 viewBox shared by the color charts
 // and the scale-option curve previews.
 export const CHART_PAD_Y = 5;
