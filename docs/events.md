@@ -119,6 +119,7 @@ Per-color actions from the sidebar card, including per-color overrides of the `o
 | **color:chroma_curve** | Chroma curve override | `{ mode, amount, peak }` (scalar) or `{ mode, low, high }` (range) | `ScaleColorOptions/ChromaCurve.tsx` |
 | **color:chroma_curve_mode** | Chroma curve mode override | `{ mode }` | `ScaleColorOptions/ChromaCurve.tsx` |
 | **color:chroma_curve_reset** | Reset chroma curve field | — | `ScaleColorOptions/ChromaCurve.tsx` |
+| **color:copy** | Copy the color (or draft) value in the input's current format | — | `ColorInput.tsx` |
 | **color:draft_add** | Add the draft to the palette (sidebar card) | — | `ColorDraft/Actions.tsx` (`source="color"`) |
 | **color:draft_discard** | Discard the draft (sidebar card) | — | `ColorDraft/Actions.tsx` (`source="color"`) |
 | **color:draft_replace** | Replace the original with the draft (sidebar card) | — | `ColorDraft/Actions.tsx` (`source="color"`) |

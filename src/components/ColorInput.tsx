@@ -5,6 +5,8 @@ import { convertCSS, isValidColor } from 'colorizr';
 
 import { formatOklch } from '~/utils/color';
 
+import CopyCode from '~/components/CopyCode';
+
 interface ColorInputProps {
   color: string;
   mode: ColorMode;
@@ -24,11 +26,9 @@ export default function ColorInput(props: ColorInputProps) {
     isEditingInput: false,
   });
 
-  let display = mode === 'oklch' ? formatOklch(color) : convertCSS(color, 'hex');
-
-  if (isEditingInput) {
-    display = editInput;
-  }
+  const isOklch = mode === 'oklch';
+  const formatted = isOklch ? formatOklch(color) : convertCSS(color, 'hex');
+  const display = isEditingInput ? editInput : formatted;
 
   const handleFocus = () => {
     setState({ isEditingInput: true, editInput: display });
@@ -75,6 +75,15 @@ export default function ColorInput(props: ColorInputProps) {
       classNames={{
         inputWrapper: 'h-8 min-h-8 px-2',
       }}
+      endContent={
+        <CopyCode
+          className="data-[hover=true]:bg-transparent data-[hover=true]:text-foreground -mr-2"
+          event="color:copy"
+          format={isOklch ? 'OKLCH' : 'HEX'}
+          name={name}
+          value={formatted}
+        />
+      }
       onBlur={handleBlur}
       onFocus={handleFocus}
       onValueChange={handleChange}

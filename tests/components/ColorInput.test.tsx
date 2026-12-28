@@ -1,9 +1,16 @@
 import userEvent from '@testing-library/user-event';
 
 import { CRIMSON } from '~/test-fixtures';
+import { mockClipboard } from '~/test-mocks';
 import { fireEvent, render, screen } from '~/test-utils';
+import { trackEvent } from '~/utils/analytics';
 
 import ColorInput from '~/components/ColorInput';
+
+vi.mock('~/utils/analytics', () => ({
+  trackEvent: vi.fn(),
+  trackPage: vi.fn(),
+}));
 
 const onChange = vi.fn();
 
@@ -59,6 +66,19 @@ describe('ColorInput', () => {
   });
 
   describe('Behavior', () => {
+    it.each([
+      { format: 'OKLCH', mode: 'oklch', value: CRIMSON },
+      { format: 'HEX', mode: 'hsl', value: '#ff0044' },
+      { format: 'HEX', mode: 'rgb', value: '#ff0044' },
+    ] as const)('copies the $format value in $mode mode', ({ format, mode, value }) => {
+      setup({ mode });
+
+      fireEvent.click(screen.getByRole('button', { name: `Copy ${format} code for Primary` }));
+
+      expect(mockClipboard.writeText).toHaveBeenCalledWith(value);
+      expect(trackEvent).toHaveBeenCalledWith('color:copy');
+    });
+
     it('emits prefixed hex for bare hex', () => {
       setup();
 

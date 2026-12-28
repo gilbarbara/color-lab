@@ -229,6 +229,24 @@ describe('ColorItem', () => {
       expect(trackEvent).toHaveBeenCalledWith('color:options');
     });
 
+    it('copies from an inactive item without activating it', () => {
+      // userEvent.setup() in other tests replaces navigator.clipboard, so spy on the current one.
+      const writeText = vi.spyOn(navigator.clipboard, 'writeText');
+      const props = createDefaultProps();
+
+      setupStore([props.colorEntry], null);
+      render(<ColorItem {...props} />);
+
+      const button = screen.getByRole('button', { name: 'Copy OKLCH code for Primary' });
+
+      fireEvent.pointerDown(button, { button: 0, pointerId: 1, pointerType: 'mouse' });
+      fireEvent.pointerUp(button, { button: 0, pointerId: 1, pointerType: 'mouse' });
+      fireEvent.click(button, { detail: 1 });
+
+      expect(writeText).toHaveBeenCalledWith(CRIMSON);
+      expect(getGeneratorStore().getState().activeColorId).toBeNull();
+    });
+
     it('activates color in store on first click of inactive item', () => {
       const colors = [createColorEntry('Primary', CRIMSON), createColorEntry('Secondary', BLUE)];
 
