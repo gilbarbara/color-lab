@@ -153,6 +153,11 @@ function ColorItem(props: ColorItemProps) {
       return;
     }
 
+    // Copying doesn't edit the color, so it works without activating the card.
+    if (event.target instanceof Element && event.target.closest('[data-allow-inactive]')) {
+      return;
+    }
+
     event.stopPropagation();
     event.preventDefault();
     setActiveColor(colorEntry.id);

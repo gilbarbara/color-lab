@@ -1,18 +1,15 @@
 import { memo, useMemo, useState } from 'react';
-import { CopyIcon } from '@phosphor-icons/react';
 import { scale } from 'colorizr';
 
 import useGenerator from '~/hooks/useGenerator';
 import useScrollToColor from '~/hooks/useScrollToColor';
 import { trackEvent } from '~/utils/analytics';
-import { copyToClipboard } from '~/utils/clipboard';
 import { getDraftEntry } from '~/utils/generator';
 
-import Button from '~/components/Button';
 import Collapse from '~/components/Collapse';
 import ColorBox from '~/components/ColorBox';
+import CopyCode from '~/components/CopyCode';
 import DraftTag from '~/components/DraftTag';
-import Tooltip from '~/components/Tooltip';
 import ColorCharts from '~/containers/ColorCharts';
 import ColorChartsButton from '~/containers/ColorCharts/Button';
 import DraftButton from '~/containers/ColorDraft/Button';
@@ -80,11 +77,6 @@ function Scale(props: ScaleProps) {
     [colorEntry, draft, draftOptions],
   );
 
-  const handleClickCopy = () => {
-    copyToClipboard(colorEntry.value);
-    trackEvent('scale:copy');
-  };
-
   return (
     <div
       aria-label={`${colorEntry.name} scale`}
@@ -106,17 +98,7 @@ function Scale(props: ScaleProps) {
           <h3 className="font-semibold text-lg leading-none whitespace-nowrap">
             {colorEntry.name}
           </h3>
-          <Tooltip content="Copy OKLCH code">
-            <Button
-              aria-label={`Copy OKLCH code for ${colorEntry.name}`}
-              isIconOnly
-              onPress={handleClickCopy}
-              size="sm"
-              variant="light"
-            >
-              <CopyIcon className="text-lg text-foreground-500" />
-            </Button>
-          </Tooltip>
+          <CopyCode event="scale:copy" name={colorEntry.name} value={colorEntry.value} />
           <ColorGroupMenu
             className={colorEntry.group ? 'text-foreground' : 'text-foreground-500'}
             colorEntry={colorEntry}
