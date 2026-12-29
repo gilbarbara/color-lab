@@ -7,7 +7,7 @@ import { useAppStore } from '~/stores/appStore';
 /**
  * Triggers manual persist rehydration once mounted, then keeps the
  * `<html>` attributes (`data-gamut`, `data-sidebar`, `data-preview`,
- * `data-color-options`, `data-palette-options`) in sync with store changes so
+ * `data-adjustments`, `data-palette-options`) in sync with store changes so
  * CSS-driven components (Swatch, sidebar, collapse panels) re-paint when the
  * user toggles them.
  *
@@ -38,8 +38,8 @@ export default function AppStoreSync() {
         setOpen(root, 'data-preview', state.showPreview);
       }
 
-      if (state.showColorOptionsPanel !== previous.showColorOptionsPanel) {
-        setOpen(root, 'data-color-options', state.showColorOptionsPanel);
+      if (state.showAdjustmentsPanel !== previous.showAdjustmentsPanel) {
+        setOpen(root, 'data-adjustments', state.showAdjustmentsPanel);
       }
 
       if (state.showPaletteOptionsPanel !== previous.showPaletteOptionsPanel) {

@@ -14,18 +14,18 @@ import Button from '~/components/Button';
 import Tooltip from '~/components/Tooltip';
 import ColorList from '~/containers/ColorList';
 
-import AdvancedOptions from '../AdvancedOptions';
+import Adjustments from '../Adjustments';
 
 import AddColor from './AddColor';
 import BottomBar from './BottomBar';
 
 /**
- * Unified palette panel. Renders shared content (ColorOptions, ColorList,
+ * Unified palette panel. Renders shared content (Adjustments, ColorList,
  * AddColor) once; chrome adapts to viewport via CSS:
  *   - md+: sticky sidebar collapsing width 24rem ↔ 3rem (driven by html[data-sidebar])
  *   - sm:  fixed bottom drawer sliding top 100dvh ↔ 0 (driven by data-sm-open)
  * Single DOM instance avoids duplicate `id` attributes on ColorItem and
- * single source of state for ColorOptions form fields. SSR matches client
+ * single source of state for Adjustments form fields. SSR matches client
  * because no JS branch on viewport.
  */
 export default function Panel() {
@@ -204,7 +204,7 @@ export default function Panel() {
         <div className="hidden md:block">
           <AppIntro />
         </div>
-        <AdvancedOptions />
+        <Adjustments />
         <ColorList />
         <Divider />
         <AddColor />

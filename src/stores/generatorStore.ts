@@ -11,7 +11,7 @@ import {
   getDraftEntry,
   removeColor as removeColorFn,
   reorderColors as reorderColorsFn,
-  resetAdvancedOptions as resetAdvancedOptionsFn,
+  resetAdjustments as resetAdjustmentsFn,
   resetGlobalOptions as resetGlobalOptionsFn,
   resetPalette as resetPaletteFn,
   setColorOverride as setColorOverrideFn,
@@ -333,9 +333,9 @@ export function createGeneratorStore(initialState?: GeneratorInitialState) {
         };
       }),
 
-    resetAdvancedOptions: () =>
+    resetAdjustments: () =>
       set(state =>
-        resetAdvancedOptionsFn({ colors: state.colors, globalOptions: state.globalOptions }),
+        resetAdjustmentsFn({ colors: state.colors, globalOptions: state.globalOptions }),
       ),
 
     resetGlobalOptions: () =>

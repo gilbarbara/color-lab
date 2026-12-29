@@ -9,7 +9,7 @@ const DATA_ATTRIBUTES = [
   'data-gamut',
   'data-sidebar',
   'data-preview',
-  'data-color-options',
+  'data-adjustments',
   'data-palette-options',
 ];
 
@@ -65,13 +65,13 @@ describe('AppStoreSync', () => {
     expect(document.documentElement.getAttribute('data-preview')).toBe('closed');
   });
 
-  it('mirrors the color and palette option panels', () => {
+  it('mirrors the adjustments and palette options panels', () => {
     render(<AppStoreSync />);
 
     act(() => {
-      useAppStore.getState().toggleColorOptionsPanel();
+      useAppStore.getState().toggleAdjustmentsPanel();
     });
-    expect(document.documentElement.getAttribute('data-color-options')).toBe('open');
+    expect(document.documentElement.getAttribute('data-adjustments')).toBe('open');
 
     act(() => {
       useAppStore.getState().togglePaletteOptionsPanel();

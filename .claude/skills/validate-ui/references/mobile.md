@@ -21,7 +21,7 @@ The bottom bar also responds to **Enter/Space** and to **swipe** up/down (30px t
 **An open bottom bar overlays the palette.** Anything in the palette region — `Export scale`, swatches, scale-row tools — must be driven while the bar is **closed**, or the click hits the overlay instead. The e2e spec is structured around this, and so should you be:
 
 1. **Bar closed**: header, dark mode, `Menu`, `Export scale`, swatches.
-2. **Bar open**: sliders, `Add Color`, `Advanced Options`, per-color options, **remove color**.
+2. **Bar open**: sliders, `Add Color`, `Adjustments`, per-color adjustments, **remove color**.
 3. **Bar closed again**: palette options, charts, info, contrast grid, `Export All`, swatch copy — and **select a color last**.
 
 Two traps inside those phases, which the ordering above already accounts for:
@@ -49,13 +49,13 @@ Toggle with `button` `Toggle Bottom Bar` (the caret) and wait for `aria-expanded
 |---|---|---|
 | sliders | `setRange` on `Lightness` / `Chroma` / `Hue` (see SKILL.md) | URL updates. **Never `fill`**, and `find role slider` won't resolve these — both traps are in SKILL.md; use `@ref` or `input[type=range][aria-label="…"]` |
 | add a color | button `Add Color` | second `ColorItem` · URL gains `Secondary` |
-| advanced options | button `Advanced Options` → `focus input[name="lightnessCurve"]` → `press PageDown` | **keyboard, not fill** · URL `f=` changes |
-| color options | button `Change color options for <Name>` | per-color editor opens · close it again |
+| adjustments | button `Adjustments` → `focus input[name="lightnessCurve"]` → `press PageDown` | **keyboard, not fill** · URL `f=` changes |
+| color adjustments | button `Adjust <Name>` | per-color editor opens · close it again |
 | remove a color | `Remove <Name> color` **twice** | segment gone from the URL |
 
 **Bar closed again:** palette options, scale mode, lock 500, charts, color info, contrast grid, `Export All` + format tabs, swatch copy toast, assign a group and filter by it — then **select a color, last**.
 
-**The Next.js dev-tools badge sits at roughly x 20–56, y 788–824** and will cover the first strip dot and `Change color options` at 390×844. `click @ref` errors with `covered by <nextjs-portal>`; `find role … click` lands on it silently. Unavoidable in dev — scroll or use `@ref` and read the error.
+**The Next.js dev-tools badge sits at roughly x 20–56, y 788–824** and will cover the first strip dot and `Adjust <Name>` at 390×844. `click @ref` errors with `covered by <nextjs-portal>`; `find role … click` lands on it silently. Unavoidable in dev — scroll or use `@ref` and read the error.
 
 Those all behave as documented in their own area files — `scale.md`, `inspect.md`, `export.md`, `groups.md`. Mobile isn't re-testing the logic, it's testing that the controls are **reachable** in this chrome.
 

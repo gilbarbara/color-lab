@@ -18,7 +18,7 @@ import { getEffectiveOptions } from '~/utils/generator';
 import Badge from '~/components/Badge';
 import Button from '~/components/Button';
 import Collapse from '~/components/Collapse';
-import ScaleColorOptions from '~/components/ScaleColorOptions';
+import ScaleAdjustments from '~/components/ScaleAdjustments';
 import Tooltip from '~/components/Tooltip';
 import DraftActions from '~/containers/ColorDraft/Actions';
 import ColorGroupMenu from '~/containers/ColorGroupMenu';
@@ -42,7 +42,7 @@ export default function ColorActions(props: ColorActionsProps) {
     'setColorOverride',
   );
   const { toggleBottomBar } = useApp('toggleBottomBar');
-  const [showColorOptions, { toggle }] = useToggle(false);
+  const [showAdjustments, { toggle }] = useToggle(false);
 
   const handleClickOptions = () => {
     toggle();
@@ -66,14 +66,14 @@ export default function ColorActions(props: ColorActionsProps) {
     <div className="flex flex-col">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-1">
-          <Tooltip content="Color options">
+          <Tooltip content="Adjustments">
             <Button
-              aria-expanded={showColorOptions}
-              aria-label={`Change color options for ${colorEntry.name}`}
+              aria-expanded={showAdjustments}
+              aria-label={`Adjust ${colorEntry.name}`}
               isIconOnly
               onPress={handleClickOptions}
               size="sm"
-              variant={showColorOptions ? 'solid' : 'light'}
+              variant={showAdjustments ? 'solid' : 'light'}
             >
               <Badge content="" isInvisible={!colorEntry.overrides}>
                 <SlidersHorizontalIcon className="text-base" />
@@ -132,9 +132,9 @@ export default function ColorActions(props: ColorActionsProps) {
           </DropdownMenu>
         </Dropdown>
       </div>
-      <Collapse isOpen={showColorOptions}>
+      <Collapse isOpen={showAdjustments}>
         <Divider className="my-4" />
-        <ScaleColorOptions
+        <ScaleAdjustments
           defaultOptions={globalOptions}
           disableReset={!colorEntry.overrides}
           headingSize="md"

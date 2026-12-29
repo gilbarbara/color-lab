@@ -24,9 +24,9 @@ const presetLabels: Record<PresetKey, string> = {
 };
 
 export default function ColorPresets() {
-  const { globalOptions, resetAdvancedOptions, updateGlobalOptions } = useGenerator(
+  const { globalOptions, resetAdjustments, updateGlobalOptions } = useGenerator(
     'globalOptions',
-    'resetAdvancedOptions',
+    'resetAdjustments',
     'updateGlobalOptions',
   );
 
@@ -46,7 +46,7 @@ export default function ColorPresets() {
   };
 
   const handleReset = () => {
-    resetAdvancedOptions();
+    resetAdjustments();
     trackEvent('preset:reset');
   };
 

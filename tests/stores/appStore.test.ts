@@ -1,4 +1,4 @@
-import { DEFAULT_PALETTE_NAME } from '~/config/globals';
+import { DEFAULT_PALETTE_NAME, STORAGE_KEY } from '~/config/globals';
 import { initialState, useAppStore } from '~/stores/appStore';
 
 import type { ColorGroup } from '~/types';
@@ -8,7 +8,7 @@ const PERSISTED_KEYS = [
   'exportColorFormat',
   'exportFormatType',
   'gamut',
-  'showColorOptionsPanel',
+  'showAdjustmentsPanel',
   'showPaletteOptionsPanel',
   'showPreview',
   'showSidebar',
@@ -31,6 +31,37 @@ describe('stores/appStore', () => {
       const state = useAppStore.getState();
 
       expect(state).toMatchSnapshot();
+    });
+  });
+
+  describe('migrate', () => {
+    afterEach(() => {
+      localStorage.removeItem(STORAGE_KEY);
+    });
+
+    it('carries the v1 panel visibility over to showAdjustmentsPanel', async () => {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({ state: { showColorOptionsPanel: true, showSidebar: false }, version: 1 }),
+      );
+
+      await useAppStore.persist.rehydrate();
+
+      expect(useAppStore.getState().showAdjustmentsPanel).toBe(true);
+      expect(useAppStore.getState().showSidebar).toBe(false);
+      expect(useAppStore.getState()).not.toHaveProperty('showColorOptionsPanel');
+      expect(readPersistedState()?.version).toBe(2);
+    });
+
+    it('keeps the default when v1 has no panel visibility', async () => {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({ state: { showSidebar: false }, version: 1 }),
+      );
+
+      await useAppStore.persist.rehydrate();
+
+      expect(useAppStore.getState().showAdjustmentsPanel).toBe(false);
     });
   });
 
@@ -375,36 +406,36 @@ describe('stores/appStore', () => {
     });
   });
 
-  describe('toggleColorOptionsPanel', () => {
-    it('toggles showColorOptionsPanel from false to true', () => {
-      expect(useAppStore.getState().showColorOptionsPanel).toBe(false);
+  describe('toggleAdjustmentsPanel', () => {
+    it('toggles showAdjustmentsPanel from false to true', () => {
+      expect(useAppStore.getState().showAdjustmentsPanel).toBe(false);
 
-      useAppStore.getState().toggleColorOptionsPanel();
+      useAppStore.getState().toggleAdjustmentsPanel();
 
-      expect(useAppStore.getState().showColorOptionsPanel).toBe(true);
+      expect(useAppStore.getState().showAdjustmentsPanel).toBe(true);
     });
 
-    it('toggles showColorOptionsPanel from true to false', () => {
-      useAppStore.setState({ showColorOptionsPanel: true });
+    it('toggles showAdjustmentsPanel from true to false', () => {
+      useAppStore.setState({ showAdjustmentsPanel: true });
 
-      useAppStore.getState().toggleColorOptionsPanel();
+      useAppStore.getState().toggleAdjustmentsPanel();
 
-      expect(useAppStore.getState().showColorOptionsPanel).toBe(false);
+      expect(useAppStore.getState().showAdjustmentsPanel).toBe(false);
     });
 
     it('toggles multiple times correctly', () => {
-      const { toggleColorOptionsPanel } = useAppStore.getState();
+      const { toggleAdjustmentsPanel } = useAppStore.getState();
 
-      expect(useAppStore.getState().showColorOptionsPanel).toBe(false);
+      expect(useAppStore.getState().showAdjustmentsPanel).toBe(false);
 
-      toggleColorOptionsPanel();
-      expect(useAppStore.getState().showColorOptionsPanel).toBe(true);
+      toggleAdjustmentsPanel();
+      expect(useAppStore.getState().showAdjustmentsPanel).toBe(true);
 
-      toggleColorOptionsPanel();
-      expect(useAppStore.getState().showColorOptionsPanel).toBe(false);
+      toggleAdjustmentsPanel();
+      expect(useAppStore.getState().showAdjustmentsPanel).toBe(false);
 
-      toggleColorOptionsPanel();
-      expect(useAppStore.getState().showColorOptionsPanel).toBe(true);
+      toggleAdjustmentsPanel();
+      expect(useAppStore.getState().showAdjustmentsPanel).toBe(true);
     });
   });
 
@@ -628,12 +659,12 @@ describe('stores/appStore', () => {
       expect(persisted?.state).not.toHaveProperty('lastSavedUrl');
     });
 
-    it('writes envelope with version 1 and only whitelisted keys', () => {
+    it('writes envelope with version 2 and only whitelisted keys', () => {
       useAppStore.getState().setGamut('srgb');
 
       const persisted = readPersistedState();
 
-      expect(persisted?.version).toBe(1);
+      expect(persisted?.version).toBe(2);
       expect(Object.keys(persisted?.state ?? {}).sort()).toEqual(PERSISTED_KEYS);
     });
   });

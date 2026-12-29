@@ -1,6 +1,6 @@
 import type { GlobalScaleOptions } from '~/types';
 
-export type ScaleColorOptionsSource = 'options' | 'color';
+export type ScaleAdjustmentsSource = 'options' | 'color';
 
 /**
  * Interaction plumbing shared by every setting component. The orchestrator owns the
@@ -12,6 +12,6 @@ export interface ScaleColorSharedProps {
   headingSize?: 'md' | 'lg';
   onUpdate: (updates: Partial<GlobalScaleOptions>) => void;
   scheduleUpdate: (updates: Partial<GlobalScaleOptions>) => void;
-  source: ScaleColorOptionsSource;
+  source: ScaleAdjustmentsSource;
   start: () => void;
 }

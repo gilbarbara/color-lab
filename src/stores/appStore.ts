@@ -32,8 +32,8 @@ interface AppState {
   // so the Header logo can return to it during a session. Not a source of truth —
   // it defers to the path and is gone on reload (the back button restores history).
   sessionPalettePath: string | null;
+  showAdjustmentsPanel: boolean;
   showBottomBar: boolean;
-  showColorOptionsPanel: boolean;
   showLoginModal: boolean;
   showPaletteOptionsPanel: boolean;
   showPreview: boolean;
@@ -59,8 +59,8 @@ export interface AppStateWithActions extends AppState {
   setPalette: (id: string | null, name: string | null, url: string | null) => void;
   setSessionPalettePath: (url: string | null) => void;
   setView: (view: GeneratorView) => void;
+  toggleAdjustmentsPanel: () => void;
   toggleBottomBar: (toggle?: boolean) => void;
-  toggleColorOptionsPanel: () => void;
   toggleGroupFilter: (group: ColorGroup) => void;
   togglePaletteOptionsPanel: () => void;
   togglePreview: (toggle?: boolean) => void;
@@ -81,7 +81,7 @@ export const initialState: AppState = {
   previewScrollNonce: 0,
   sessionPalettePath: null,
   showBottomBar: false,
-  showColorOptionsPanel: false,
+  showAdjustmentsPanel: false,
   showLoginModal: false,
   showPaletteOptionsPanel: false,
   showPreview: true,
@@ -195,8 +195,8 @@ export const useAppStore = create<AppStateWithActions>()(
         }));
       },
 
-      toggleColorOptionsPanel: () => {
-        set(state => ({ showColorOptionsPanel: !state.showColorOptionsPanel }));
+      toggleAdjustmentsPanel: () => {
+        set(state => ({ showAdjustmentsPanel: !state.showAdjustmentsPanel }));
       },
 
       toggleGroupFilter: group => {
@@ -226,7 +226,7 @@ export const useAppStore = create<AppStateWithActions>()(
     }),
     {
       name: STORAGE_KEY,
-      version: 1,
+      version: 2,
       storage: createJSONStorage(() =>
         typeof window === 'undefined' ? (undefined as unknown as Storage) : localStorage,
       ),
@@ -234,13 +234,20 @@ export const useAppStore = create<AppStateWithActions>()(
       // post-mount via <AppStoreSync /> so initial render matches between
       // server and client (universal defaults), then localStorage applies.
       skipHydration: true,
-      migrate: state => state,
+      migrate: persisted => {
+        // v1 stored the Adjustments panel as `showColorOptionsPanel`.
+        const { showColorOptionsPanel, ...state } = persisted as Record<string, unknown>;
+
+        return showColorOptionsPanel === undefined
+          ? state
+          : { ...state, showAdjustmentsPanel: showColorOptionsPanel };
+      },
       partialize: state => ({
         exportColorFormat: state.exportColorFormat,
         exportFormatType: state.exportFormatType,
         gamut: state.gamut,
         colorSpacing: state.colorSpacing,
-        showColorOptionsPanel: state.showColorOptionsPanel,
+        showAdjustmentsPanel: state.showAdjustmentsPanel,
         showPaletteOptionsPanel: state.showPaletteOptionsPanel,
         showPreview: state.showPreview,
         showSidebar: state.showSidebar,

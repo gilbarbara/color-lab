@@ -6,16 +6,16 @@ import useSliderInteraction from '~/hooks/useSliderInteraction';
 import { getChromaFraction } from '~/utils/scale-options';
 
 import Button from '~/components/Button';
-import ChromaCurve from '~/components/ScaleColorOptions/ChromaCurve';
-import HueShift from '~/components/ScaleColorOptions/HueShift';
-import LightnessCurve from '~/components/ScaleColorOptions/LightnessCurve';
-import LightnessRange from '~/components/ScaleColorOptions/LightnessRange';
-import Lock from '~/components/ScaleColorOptions/Lock';
-import type { ScaleColorOptionsSource } from '~/components/ScaleColorOptions/types';
+import ChromaCurve from '~/components/ScaleAdjustments/ChromaCurve';
+import HueShift from '~/components/ScaleAdjustments/HueShift';
+import LightnessCurve from '~/components/ScaleAdjustments/LightnessCurve';
+import LightnessRange from '~/components/ScaleAdjustments/LightnessRange';
+import Lock from '~/components/ScaleAdjustments/Lock';
+import type { ScaleAdjustmentsSource } from '~/components/ScaleAdjustments/types';
 
 import type { GlobalScaleOptions, OklchString } from '~/types';
 
-interface ScaleColorOptionsProps {
+interface ScaleAdjustmentsProps {
   className?: string;
   defaultOptions: GlobalScaleOptions;
   /** Disables the Reset button when there is nothing to reset. */
@@ -27,7 +27,7 @@ interface ScaleColorOptionsProps {
   /** Color whose chroma fraction seeds the endpoints (Range) chroma mode. */
   seedColor: OklchString;
   showLock?: boolean;
-  source?: ScaleColorOptionsSource;
+  source?: ScaleAdjustmentsSource;
 }
 
 /**
@@ -36,7 +36,7 @@ interface ScaleColorOptionsProps {
  * Prop-driven (no store access) so it serves both the global panel and the per-color
  * override popover.
  */
-export default function ScaleColorOptions(props: ScaleColorOptionsProps) {
+export default function ScaleAdjustments(props: ScaleAdjustmentsProps) {
   const {
     className,
     defaultOptions,
@@ -71,7 +71,7 @@ export default function ScaleColorOptions(props: ScaleColorOptionsProps) {
     <div
       ref={interactionRef}
       className={cn('w-full flex flex-col gap-3', className)}
-      data-testid="ScaleColorOptions"
+      data-testid="ScaleAdjustments"
     >
       <div className="flex flex-col gap-6">
         <LightnessRange
