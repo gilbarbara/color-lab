@@ -32,8 +32,8 @@ export interface SnapshotAppState {
   gamut: Gamut;
   groupFilter: ColorGroup[];
   paletteId: string | null;
+  showAdjustmentsPanel: boolean;
   showBottomBar: boolean;
-  showColorOptionsPanel: boolean;
   showPaletteOptionsPanel: boolean;
   showPreview: boolean;
   showSidebar: boolean;
@@ -219,7 +219,7 @@ export function buildSessionSnapshotProps(
   props.sidebar_shown = app.showSidebar;
   props.bottom_bar_shown = app.showBottomBar;
   props.preview_shown = app.showPreview;
-  props.advanced_options_shown = app.showColorOptionsPanel;
+  props.advanced_options_shown = app.showAdjustmentsPanel;
   props.palette_options_shown = app.showPaletteOptionsPanel;
   props.charts_shown = chartColorIds.size > 0;
   props.group_filter_active = app.groupFilter.length > 0;

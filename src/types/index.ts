@@ -125,7 +125,7 @@ export interface GeneratorActions {
   reorderColors: (orderedIds: string[]) => void;
   /** Give the original the draft's value and overrides. Its id, name, group and position stay. */
   replaceWithDraft: (originalId: string) => void;
-  resetAdvancedOptions: () => void;
+  resetAdjustments: () => void;
   resetGlobalOptions: () => void;
   resetPalette: () => void;
   setActiveColor: (id: string) => void;

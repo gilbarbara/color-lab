@@ -6,7 +6,7 @@ import { act, fireEvent, render, screen, within } from '~/test-utils';
 import { getDefaultGlobalOptions } from '~/utils/generator';
 import { getChromaFraction } from '~/utils/scale-options';
 
-import ScaleColorOptions from '~/components/ScaleColorOptions';
+import ScaleAdjustments from '~/components/ScaleAdjustments';
 
 import type { GlobalScaleOptions } from '~/types';
 
@@ -21,7 +21,7 @@ vi.mock('~/utils/analytics', () => ({
   trackPage: vi.fn(),
 }));
 
-type Props = Parameters<typeof ScaleColorOptions>[0];
+type Props = Parameters<typeof ScaleAdjustments>[0];
 
 function createDefaultProps(overrides: Partial<Props> = {}): Props {
   const options: GlobalScaleOptions = getDefaultGlobalOptions(CRIMSON);
@@ -36,7 +36,7 @@ function createDefaultProps(overrides: Partial<Props> = {}): Props {
   };
 }
 
-describe('ScaleColorOptions', () => {
+describe('ScaleAdjustments', () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
@@ -44,7 +44,7 @@ describe('ScaleColorOptions', () => {
   it('calls onReset when the panel Reset button is clicked', () => {
     const onReset = vi.fn();
 
-    render(<ScaleColorOptions {...createDefaultProps({ onReset })} />);
+    render(<ScaleAdjustments {...createDefaultProps({ onReset })} />);
 
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }));
 
@@ -53,9 +53,9 @@ describe('ScaleColorOptions', () => {
 
   describe('Render', () => {
     it('renders default state', () => {
-      render(<ScaleColorOptions {...createDefaultProps()} />);
+      render(<ScaleAdjustments {...createDefaultProps()} />);
 
-      expect(screen.getByTestId('ScaleColorOptions')).toMatchSnapshot();
+      expect(screen.getByTestId('ScaleAdjustments')).toMatchSnapshot();
     });
 
     it('renders all chips as default when range options match defaults (per-color, no overrides)', () => {
@@ -72,19 +72,19 @@ describe('ScaleColorOptions', () => {
       };
 
       render(
-        <ScaleColorOptions
+        <ScaleAdjustments
           {...createDefaultProps({ defaultOptions: rangeOptions, options: rangeOptions })}
         />,
       );
 
-      expect(screen.getByTestId('ScaleColorOptions')).toMatchSnapshot();
+      expect(screen.getByTestId('ScaleAdjustments')).toMatchSnapshot();
     });
 
     it('renders with non-default options and lock (Reset buttons enabled)', () => {
       const defaults = getDefaultGlobalOptions(CRIMSON);
 
       render(
-        <ScaleColorOptions
+        <ScaleAdjustments
           {...createDefaultProps({
             defaultOptions: defaults,
             options: {
@@ -100,7 +100,7 @@ describe('ScaleColorOptions', () => {
         />,
       );
 
-      expect(screen.getByTestId('ScaleColorOptions')).toMatchSnapshot();
+      expect(screen.getByTestId('ScaleAdjustments')).toMatchSnapshot();
     });
   });
 
@@ -108,7 +108,7 @@ describe('ScaleColorOptions', () => {
     it('renders the tooltip', async () => {
       const user = userEvent.setup();
 
-      render(<ScaleColorOptions {...createDefaultProps()} />);
+      render(<ScaleAdjustments {...createDefaultProps()} />);
 
       await user.hover(screen.getByLabelText('Description for Lightness Range'));
 
@@ -126,7 +126,7 @@ describe('ScaleColorOptions', () => {
       const defaults = getDefaultGlobalOptions(CRIMSON);
       const expectedMax = Number((defaults.maxLightness - 0.01).toFixed(2));
 
-      render(<ScaleColorOptions {...createDefaultProps({ onUpdate })} />);
+      render(<ScaleAdjustments {...createDefaultProps({ onUpdate })} />);
 
       const sliders = screen.getAllByRole('slider', { name: 'Lightness Range' });
 
@@ -148,7 +148,7 @@ describe('ScaleColorOptions', () => {
       const defaults = getDefaultGlobalOptions(CRIMSON);
 
       render(
-        <ScaleColorOptions
+        <ScaleAdjustments
           {...createDefaultProps({
             defaultOptions: defaults,
             options: { ...defaults, minLightness: 0.1, maxLightness: 0.9 },
@@ -170,7 +170,7 @@ describe('ScaleColorOptions', () => {
     it('renders the tooltip', async () => {
       const user = userEvent.setup();
 
-      render(<ScaleColorOptions {...createDefaultProps()} />);
+      render(<ScaleAdjustments {...createDefaultProps()} />);
 
       await user.hover(screen.getByLabelText('Description for Lightness Curve'));
 
@@ -188,7 +188,7 @@ describe('ScaleColorOptions', () => {
       const defaults = getDefaultGlobalOptions(CRIMSON);
       const expected = Number(((defaults.lightnessCurve as number) + 0.01).toFixed(2));
 
-      render(<ScaleColorOptions {...createDefaultProps({ onUpdate })} />);
+      render(<ScaleAdjustments {...createDefaultProps({ onUpdate })} />);
 
       const group = screen.getByRole('group', { name: 'Lightness Curve Amount' });
       const slider = within(group).getByRole('slider');
@@ -208,7 +208,7 @@ describe('ScaleColorOptions', () => {
       const defaults = getDefaultGlobalOptions(CRIMSON);
 
       render(
-        <ScaleColorOptions
+        <ScaleAdjustments
           {...createDefaultProps({
             defaultOptions: defaults,
             options: { ...defaults, lightnessCurve: 2.0 },
@@ -223,7 +223,7 @@ describe('ScaleColorOptions', () => {
     });
 
     it('per-slider Reset button is disabled when value matches default', () => {
-      render(<ScaleColorOptions {...createDefaultProps()} />);
+      render(<ScaleAdjustments {...createDefaultProps()} />);
 
       expect(
         screen.getByRole('button', { name: 'Reset Lightness Curve to default' }),
@@ -234,7 +234,7 @@ describe('ScaleColorOptions', () => {
       const defaults = getDefaultGlobalOptions(CRIMSON);
 
       render(
-        <ScaleColorOptions
+        <ScaleAdjustments
           {...createDefaultProps({
             defaultOptions: defaults,
             options: { ...defaults, lightnessCurve: { low: 1.5, high: 1 } },
@@ -250,7 +250,7 @@ describe('ScaleColorOptions', () => {
       const onUpdate = vi.fn();
       const defaults = getDefaultGlobalOptions(CRIMSON);
 
-      render(<ScaleColorOptions {...createDefaultProps({ defaultOptions: defaults, onUpdate })} />);
+      render(<ScaleAdjustments {...createDefaultProps({ defaultOptions: defaults, onUpdate })} />);
 
       const tabs = within(screen.getByRole('tablist', { name: 'Lightness curve mode' }));
 
@@ -266,7 +266,7 @@ describe('ScaleColorOptions', () => {
       const onUpdate = vi.fn();
       const defaults = getDefaultGlobalOptions(CRIMSON);
 
-      render(<ScaleColorOptions {...createDefaultProps({ defaultOptions: defaults, onUpdate })} />);
+      render(<ScaleAdjustments {...createDefaultProps({ defaultOptions: defaults, onUpdate })} />);
 
       const tabs = within(screen.getByRole('tablist', { name: 'Lightness curve mode' }));
 
@@ -281,7 +281,7 @@ describe('ScaleColorOptions', () => {
       const defaults = getDefaultGlobalOptions(CRIMSON);
 
       render(
-        <ScaleColorOptions
+        <ScaleAdjustments
           {...createDefaultProps({
             defaultOptions: defaults,
             options: { ...defaults, lightnessCurve: { low: 1, high: 2 } },
@@ -303,7 +303,7 @@ describe('ScaleColorOptions', () => {
       const defaults = getDefaultGlobalOptions(CRIMSON);
 
       render(
-        <ScaleColorOptions
+        <ScaleAdjustments
           {...createDefaultProps({
             defaultOptions: defaults,
             options: { ...defaults, lightnessCurve: { low: 1, high: 1.5 } },
@@ -330,7 +330,7 @@ describe('ScaleColorOptions', () => {
     it('renders the tooltip', async () => {
       const user = userEvent.setup();
 
-      render(<ScaleColorOptions {...createDefaultProps()} />);
+      render(<ScaleAdjustments {...createDefaultProps()} />);
 
       await user.hover(screen.getByLabelText('Description for Chroma Curve'));
 
@@ -348,7 +348,7 @@ describe('ScaleColorOptions', () => {
       const defaults = getDefaultGlobalOptions(CRIMSON);
       const expected = Number(((defaults.chromaCurve as number) + 0.1).toFixed(1));
 
-      render(<ScaleColorOptions {...createDefaultProps({ onUpdate })} />);
+      render(<ScaleAdjustments {...createDefaultProps({ onUpdate })} />);
 
       const group = screen.getByRole('group', { name: 'Chroma Curve Amount' });
       const slider = within(group).getByRole('slider');
@@ -369,7 +369,7 @@ describe('ScaleColorOptions', () => {
       const defaults = getDefaultGlobalOptions(CRIMSON);
 
       render(
-        <ScaleColorOptions
+        <ScaleAdjustments
           {...createDefaultProps({
             defaultOptions: defaults,
             options: { ...defaults, chromaCurve: 0.5 },
@@ -388,7 +388,7 @@ describe('ScaleColorOptions', () => {
       const onUpdate = vi.fn();
       const defaults = getDefaultGlobalOptions(CRIMSON);
 
-      render(<ScaleColorOptions {...createDefaultProps({ defaultOptions: defaults, onUpdate })} />);
+      render(<ScaleAdjustments {...createDefaultProps({ defaultOptions: defaults, onUpdate })} />);
 
       const tabs = within(screen.getByRole('tablist', { name: 'Chroma curve mode' }));
 
@@ -398,7 +398,7 @@ describe('ScaleColorOptions', () => {
     });
 
     it('Peak slider is disabled when Amount is 0', () => {
-      render(<ScaleColorOptions {...createDefaultProps()} />);
+      render(<ScaleAdjustments {...createDefaultProps()} />);
 
       expect(screen.getByRole('slider', { name: 'Peak' })).toBeDisabled();
     });
@@ -409,7 +409,7 @@ describe('ScaleColorOptions', () => {
       const defaults = getDefaultGlobalOptions(CRIMSON);
 
       render(
-        <ScaleColorOptions
+        <ScaleAdjustments
           {...createDefaultProps({
             defaultOptions: defaults,
             options: { ...defaults, chromaCurve: 0.4 },
@@ -441,7 +441,7 @@ describe('ScaleColorOptions', () => {
       const defaults = getDefaultGlobalOptions(CRIMSON);
 
       render(
-        <ScaleColorOptions
+        <ScaleAdjustments
           {...createDefaultProps({
             defaultOptions: defaults,
             options: { ...defaults, chromaCurve: 0.4 },
@@ -466,7 +466,7 @@ describe('ScaleColorOptions', () => {
       const fraction = getChromaFraction(CRIMSON);
 
       render(
-        <ScaleColorOptions
+        <ScaleAdjustments
           {...createDefaultProps({ defaultOptions: defaults, onUpdate, seedColor: CRIMSON })}
         />,
       );
@@ -484,7 +484,7 @@ describe('ScaleColorOptions', () => {
       const defaults = getDefaultGlobalOptions(CRIMSON);
 
       render(
-        <ScaleColorOptions
+        <ScaleAdjustments
           {...createDefaultProps({
             defaultOptions: defaults,
             options: { ...defaults, chromaCurve: { low: 0.2, high: 0.8 } },
@@ -511,7 +511,7 @@ describe('ScaleColorOptions', () => {
       const defaults = getDefaultGlobalOptions(CRIMSON);
 
       render(
-        <ScaleColorOptions
+        <ScaleAdjustments
           {...createDefaultProps({
             defaultOptions: defaults,
             options: { ...defaults, chromaCurve: { low: 0.2, high: 0.85 } },
@@ -530,7 +530,7 @@ describe('ScaleColorOptions', () => {
     it('renders the tooltip', async () => {
       const user = userEvent.setup();
 
-      render(<ScaleColorOptions {...createDefaultProps()} />);
+      render(<ScaleAdjustments {...createDefaultProps()} />);
 
       await user.hover(screen.getByLabelText('Description for Hue Shift'));
 
@@ -547,7 +547,7 @@ describe('ScaleColorOptions', () => {
       const onUpdate = vi.fn();
       const defaults = getDefaultGlobalOptions(CRIMSON);
 
-      render(<ScaleColorOptions {...createDefaultProps({ defaultOptions: defaults, onUpdate })} />);
+      render(<ScaleAdjustments {...createDefaultProps({ defaultOptions: defaults, onUpdate })} />);
 
       const group = screen.getByRole('group', { name: 'Hue Shift Amount' });
       const slider = within(group).getByRole('slider');
@@ -568,7 +568,7 @@ describe('ScaleColorOptions', () => {
       const defaults = getDefaultGlobalOptions(CRIMSON);
 
       render(
-        <ScaleColorOptions
+        <ScaleAdjustments
           {...createDefaultProps({
             defaultOptions: defaults,
             options: { ...defaults, hueShift: 15 },
@@ -589,7 +589,7 @@ describe('ScaleColorOptions', () => {
       const onUpdate = vi.fn();
       const defaults = getDefaultGlobalOptions(CRIMSON);
 
-      render(<ScaleColorOptions {...createDefaultProps({ defaultOptions: defaults, onUpdate })} />);
+      render(<ScaleAdjustments {...createDefaultProps({ defaultOptions: defaults, onUpdate })} />);
 
       const tabs = within(screen.getByRole('tablist', { name: 'Hue shift mode' }));
 
@@ -604,7 +604,7 @@ describe('ScaleColorOptions', () => {
       const defaults = getDefaultGlobalOptions(CRIMSON);
 
       render(
-        <ScaleColorOptions
+        <ScaleAdjustments
           {...createDefaultProps({
             defaultOptions: defaults,
             options: { ...defaults, hueShift: { low: -10, high: 20 } },
@@ -625,7 +625,7 @@ describe('ScaleColorOptions', () => {
       const defaults = getDefaultGlobalOptions(CRIMSON);
 
       render(
-        <ScaleColorOptions
+        <ScaleAdjustments
           {...createDefaultProps({
             defaultOptions: defaults,
             options: { ...defaults, hueShift: 15 },
@@ -645,7 +645,7 @@ describe('ScaleColorOptions', () => {
       const defaults = getDefaultGlobalOptions(CRIMSON);
 
       render(
-        <ScaleColorOptions
+        <ScaleAdjustments
           {...createDefaultProps({
             defaultOptions: defaults,
             options: { ...defaults, hueShift: { low: 0, high: 0 } },
@@ -673,7 +673,7 @@ describe('ScaleColorOptions', () => {
       const user = userEvent.setup();
       const onUpdate = vi.fn();
 
-      render(<ScaleColorOptions {...createDefaultProps({ onUpdate })} showLock />);
+      render(<ScaleAdjustments {...createDefaultProps({ onUpdate })} showLock />);
 
       const trigger = screen.getByTestId('ColorLockOptions');
 
@@ -696,7 +696,7 @@ describe('ScaleColorOptions', () => {
       const defaults = getDefaultGlobalOptions(CRIMSON);
 
       render(
-        <ScaleColorOptions
+        <ScaleAdjustments
           {...createDefaultProps({
             onUpdate,
             defaultOptions: defaults,
@@ -726,7 +726,7 @@ describe('ScaleColorOptions', () => {
       const defaults: GlobalScaleOptions = { ...getDefaultGlobalOptions(CRIMSON), lock: 500 };
 
       render(
-        <ScaleColorOptions
+        <ScaleAdjustments
           {...createDefaultProps({
             defaultOptions: defaults,
             options: { ...defaults, lock: 500 },
@@ -747,7 +747,7 @@ describe('ScaleColorOptions', () => {
     it('offers "None" when there is no global lock (clears the per-color override)', async () => {
       const user = userEvent.setup();
 
-      render(<ScaleColorOptions {...createDefaultProps()} showLock />);
+      render(<ScaleAdjustments {...createDefaultProps()} showLock />);
 
       const trigger = screen.getByTestId('ColorLockOptions');
 
@@ -761,7 +761,7 @@ describe('ScaleColorOptions', () => {
       const defaults: GlobalScaleOptions = { ...getDefaultGlobalOptions(CRIMSON), lock: 500 };
 
       render(
-        <ScaleColorOptions
+        <ScaleAdjustments
           {...createDefaultProps({
             defaultOptions: defaults,
             options: { ...defaults, lock: 500 },
@@ -781,7 +781,7 @@ describe('ScaleColorOptions', () => {
       const defaults = getDefaultGlobalOptions(CRIMSON);
 
       render(
-        <ScaleColorOptions
+        <ScaleAdjustments
           {...createDefaultProps({
             defaultOptions: defaults,
             options: { ...defaults, lock: 300 },

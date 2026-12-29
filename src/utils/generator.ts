@@ -380,10 +380,10 @@ export function reorderColors(state: GeneratorState, orderedIds: string[]): Gene
 }
 
 /**
- * Reset only the advanced (curve) options to their seed-derived defaults,
+ * Reset only the adjustments (curve options) to their seed-derived defaults,
  * leaving palette options (saturation, steps, mode, …) untouched.
  */
-export function resetAdvancedOptions(state: GeneratorState): GeneratorState {
+export function resetAdjustments(state: GeneratorState): GeneratorState {
   const defaults = getDefaultGlobalOptions(state.colors[0].value);
 
   return updateGlobalOptions(

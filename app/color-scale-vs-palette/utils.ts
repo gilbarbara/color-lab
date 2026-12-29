@@ -115,7 +115,7 @@ export const TOOLS: Tool[] = [
     src: '/images/comparison/colormeup-lab.png',
     description: [
       'An OKLCH scale generator that turns one seed color into a coherent primary, neutral, and error system, verified against WCAG and APCA and gamut-checked step by step.',
-      'Paste a color and the full scale plus a live component preview land on the first screen, with the curves, gamut view, and contrast matrix behind Advanced Options. Export is paste-ready to Tailwind, CSS, or oklch(), and it’s free and open source.',
+      'Paste a color and the full scale plus a live component preview land on the first screen, with the curves, gamut view, and contrast matrix behind Adjustments. Export is paste-ready to Tailwind, CSS, or oklch(), and it’s free and open source.',
     ],
     diffLead: 'Capable without the cockpit.',
     diffBody:

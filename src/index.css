@@ -10,7 +10,7 @@
 @custom-variant sidebar-closed (&:is([data-sidebar='closed'] *));
 @custom-variant preview-open (&:is([data-preview='open'] *));
 @custom-variant preview-closed (&:is([data-preview='closed'] *));
-@custom-variant color-options-open (&:is([data-color-options='open'] *));
+@custom-variant adjustments-open (&:is([data-adjustments='open'] *));
 @custom-variant palette-options-open (&:is([data-palette-options='open'] *));
 
 @theme {

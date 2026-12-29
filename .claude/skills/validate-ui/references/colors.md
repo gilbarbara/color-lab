@@ -9,12 +9,12 @@ Max 10 colors. New colors are named `Primary`, `Secondary`, `Tertiary`, `Accent`
 ## Selectors
 
 - Cards: testid `ColorItem`, one per color. Active card has `aria-current="true"`.
-- `Add Color` · `Reorder colors` · `Select <Name>` · `Remove <Name> color` · `Change color options`
+- `Add Color` · `Reorder colors` · `Select <Name>` · `Remove <Name> color` · `Adjust <Name>`
 - Channel sliders: `input[type=range][aria-label="Lightness"]` / `"Chroma"` / `"Hue"`, or by `@ref`. They show up as `slider` in a `snapshot`, but they are 1px and **`find role slider --name "Hue"` does not resolve them** — see the slider trap in SKILL.md before touching one.
 - Name inputs: `input[name="color-name-0"]`, `-1`, `-2`, …
 - Reorder panel: testid `ReorderColors`
 
-**Only the active color shows its *editing* actions.** The sliders, `Change color options`, `Color group`, and `Random color` live in a Collapse gated on `isActive`. Clicking an inactive card activates it. So: `Select <Name>` → confirm `aria-current="true"` (on the `ColorItem` wrapper, **not** on the `Select` button) → *then* those controls exist.
+**Only the active color shows its *editing* actions.** The sliders, `Adjust <Name>`, `Color group`, and `Random color` live in a Collapse gated on `isActive`. Clicking an inactive card activates it. So: `Select <Name>` → confirm `aria-current="true"` (on the `ColorItem` wrapper, **not** on the `Select` button) → *then* those controls exist.
 
 The **Remove button is not gated** — it renders for every color at all times and is merely `disabled` on the inactive ones. Seeing it in a snapshot does not mean the color is active.
 
@@ -22,7 +22,7 @@ The **Remove button is not gated** — it renders for every color at all times a
 
 | Check | Expect |
 |---|---|
-| `<html>` dataset | `data-sidebar=open` · `data-preview=open` · `data-palette-options=closed` · `data-color-options=closed` · `data-gamut=srgb` |
+| `<html>` dataset | `data-sidebar=open` · `data-preview=open` · `data-palette-options=closed` · `data-adjustments=closed` · `data-gamut=srgb` |
 | logo | link matching `/colormeup/i` visible |
 | title | matches `/color palette generator/i` |
 | URL | contains `Primary-73_0.23_321` (the seed normalizes — see SKILL.md) |

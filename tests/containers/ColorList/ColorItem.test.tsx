@@ -287,10 +287,10 @@ describe('ColorItem', () => {
       expect(removeButton).toBeDisabled();
     });
 
-    it('opens options on gear click and tracks the event', () => {
+    it('opens adjustments on toggle click and tracks the event', () => {
       renderActive();
 
-      const toggle = screen.getByRole('button', { name: /change color options/i });
+      const toggle = screen.getByRole('button', { name: /adjust primary/i });
 
       expect(toggle).toHaveAttribute('aria-expanded', 'false');
 
@@ -298,6 +298,20 @@ describe('ColorItem', () => {
 
       expect(toggle).toHaveAttribute('aria-expanded', 'true');
       expect(trackEvent).toHaveBeenCalledWith('color:options');
+    });
+
+    it('shows the shared lightness range when the override crosses it', () => {
+      const colorEntry = createColorEntry('Primary', CRIMSON, { maxLightness: 0.3 });
+
+      renderActive({ colorEntry });
+      act(() => getGeneratorStore().getState().updateGlobalOptions({ minLightness: 0.48 }));
+      fireEvent.click(screen.getByRole('button', { name: /adjust primary/i }));
+
+      const values = screen
+        .getAllByRole('slider', { name: /lightness range/i })
+        .map(slider => (slider as HTMLInputElement).value);
+
+      expect(values).toEqual(['0.48', '0.97']);
     });
 
     it('copies from an inactive item without activating it', () => {

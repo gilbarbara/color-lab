@@ -142,12 +142,12 @@ describe('Panel', () => {
       expect(toggle).toHaveAttribute('aria-expanded', 'true');
     });
 
-    it('toggles Advanced Color Options', async () => {
-      const spy = vi.spyOn(getGeneratorStore().getState(), 'resetAdvancedOptions');
+    it('toggles Adjustments', async () => {
+      const spy = vi.spyOn(getGeneratorStore().getState(), 'resetAdjustments');
 
       render(<Panel />);
 
-      const toggle = screen.getByRole('button', { name: 'Advanced Options' });
+      const toggle = screen.getByRole('button', { name: 'Adjustments' });
 
       expect(toggle).toHaveAttribute('aria-expanded', 'false');
 

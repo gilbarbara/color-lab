@@ -1,6 +1,6 @@
 # Validate: scale
 
-The core of the product — a base color goes in, a tonal ramp comes out. Three UIs write to the same `GlobalScaleOptions`: **presets** (one-click), **Advanced Options** (the curves, in the sidebar), and the **Palette Options** panel (steps/variant/mode/saturation/lock, in the palette header). Per-color overrides shadow all of it.
+The core of the product — a base color goes in, a tonal ramp comes out. Three UIs write to the same `GlobalScaleOptions`: **presets** (one-click), **Adjustments** (the curves, in the sidebar), and the **Palette Options** panel (steps/variant/mode/saturation/lock, in the palette header). Per-color overrides shadow all of it.
 
 **Seed:** palette — `/p/Primary-60_0.21_150/Secondary-60_0.139_227/Tertiary-60_0.266_304`
 
@@ -15,9 +15,9 @@ agent-browser press PageDown
 
 Focus persists, so `focus` once per slider, then press as many times as you need — asserting in between.
 
-**`input[name=…]` is ambiguous when both panels are open.** The global Advanced Options panel and the per-color ColorOptions panel render *identical* input names and *identical* tablist labels — `document.querySelectorAll('input[name="lightnessCurve"]')` returns **2**. For the per-color steps, scope to the active card: `[data-testid="ColorItem"][aria-current="true"] input[name="lightnessCurve"]`.
+**`input[name=…]` is ambiguous when both panels are open.** The global Adjustments panel and the per-color Adjustments panel render *identical* input names and *identical* tablist labels — `document.querySelectorAll('input[name="lightnessCurve"]')` returns **2**. For the per-color steps, scope to the active card: `[data-testid="ColorItem"][aria-current="true"] input[name="lightnessCurve"]`.
 
-Note the asymmetry: the **global** panel keeps its inputs mounted when closed (so finding `input[name="lightnessCurve"]` does *not* prove the panel is open — use `data-color-options`), while the **per-color** panel unmounts them.
+Note the asymmetry: the **global** panel keeps its inputs mounted when closed (so finding `input[name="lightnessCurve"]` does *not* prove the panel is open — use `data-adjustments`), while the **per-color** panel unmounts them.
 
 Order matters: do presets first. They assert on the *whole* query string being exactly right, which only holds while nothing else has written to it. The Palette Options panel writes `i`/`v`/`m`/`s`/`o`/`k` to that same query, so it has to come after.
 
@@ -25,7 +25,7 @@ Order matters: do presets first. They assert on the *whole* query string being e
 
 Four design-system presets. Each writes its full curve set to the query and drops anything sitting at its default. The trigger button's label *becomes* the active preset name — so after applying Tailwind, the button you click next is named `Tailwind`, not `Apply a preset`.
 
-`Reset preset` is a **separate eraser-icon button** that renders next to the trigger *only while a preset is active* (`ColorPresets.tsx`); it calls `resetAdvancedOptions`, clearing the curve keys — which is why the reset row asserts the query empties.
+`Reset preset` is a **separate eraser-icon button** that renders next to the trigger *only while a preset is active* (`ColorPresets.tsx`); it calls `resetAdjustments`, clearing the curve keys — which is why the reset row asserts the query empties.
 
 | Step | Drive | Expect (URL query) |
 |---|---|---|
@@ -38,16 +38,16 @@ Four design-system presets. Each writes its full curve set to the query and drop
 
 Reset omits defaults from the URL, so a correct reset means the query vanishes entirely — not that it holds default values.
 
-## Advanced Options (global curves)
+## Adjustments (global curves)
 
 | Step | Drive | Expect |
 |---|---|---|
-| open | button `Advanced Options` | `data-color-options` → `open` · testid `ScaleColorOptions` visible |
+| open | button `Adjustments` | `data-adjustments` → `open` · testid `ScaleAdjustments` visible |
 | lightness curve | `focus input[name="lightnessCurve"]` → `press PageDown` | value `1.3` → `1.2` · URL `f=1.2` |
 | chroma amount | `focus input[name="chromaAmount"]` → `press PageUp` ×3, asserting each time | `0` → `0.1` → `0.2` → `0.3` · URL `c=0.3` |
 | chroma peak | `focus input[name="chromaPeak"]` → `press PageUp` | `0.5` → `0.6` · URL `c=p0.3_0.6` |
 | hue shift | `focus input[name="hueShift"]` → `press PageUp` | `0` → `10` · URL `h=10` |
-| close | button `Advanced Options` | `data-color-options` → `closed` · testid `ColorOptions` has `data-open="false"` |
+| close | button `Adjustments` | `data-adjustments` → `closed` · testid `Adjustments` has `data-open="false"` |
 
 **Assert between every keypress.** The assertion forces the controlled re-render; without it the next press gets dropped and you'll wonder why three PageUps moved one step.
 
@@ -69,17 +69,17 @@ An override shadows the global. Anything structurally equal to its global gets s
 
 A color's options **only exist while that color is active** (they're inside a Collapse gated on `isActive`), and a seeded palette activates the *first* color. So select Tertiary before expecting its controls to exist.
 
-**The per-color editor inherits the current global curve — it does not start at the 1.3 default.** So the expected values below hold only if you come here with the global lightness curve untouched. If you ran the Advanced Options steps first (global now `f=1.2`), the per-color slider already reads `1.2` and one PageDown gives you `f:1.1`, not `f:1.2`. Express the expectation as *one tick below whatever the slider currently reads*, and read it before you press.
+**The per-color editor inherits the current global curve — it does not start at the 1.3 default.** So the expected values below hold only if you come here with the global lightness curve untouched. If you ran the Adjustments steps first (global now `f=1.2`), the per-color slider already reads `1.2` and one PageDown gives you `f:1.1`, not `f:1.2`. Express the expectation as *one tick below whatever the slider currently reads*, and read it before you press.
 
 Clicking the `Simple` tab when the global is in Split mode reseeds to `1.3` **and immediately writes** `-f:1.3` onto the segment, before you touch the slider.
 
 | Step | Drive | Expect |
 |---|---|---|
 | select Tertiary | button `Select Tertiary` | its `ColorItem` has `aria-current="true"` |
-| open its options | within that ColorItem: button `Change color options` | its curve editor renders |
+| open its adjustments | within that ColorItem: button `Adjust <Name>` | its curve editor renders |
 | override lightness curve | its tablist `Lightness curve mode` → tab `Simple`, then `focus` its scoped `input[name="lightnessCurve"]` → `press PageDown` | one tick down from its current value · URL: **Tertiary's segment** carries `f:<value>` |
 | lock a step | testid `ColorLockOptions` (the trigger `button "Lock Color Lock"`) → click it, then `option` `400` | the trigger's text becomes `400` · Tertiary's segment carries `k:400` |
-| close | button `Change color options` | the curve inputs are gone (the per-color panel unmounts them) |
+| close | button `Adjust <Name>` | the curve inputs are gone (the per-color panel unmounts them) |
 
 Note the difference: a global curve writes `?f=1.2` to the query; a per-color override writes `f:1.2` onto that color's **path segment**. If you see the override land in the query, that's a bug.
 
@@ -99,7 +99,7 @@ Note the difference: a global curve writes `?f=1.2` to the query; a per-color ov
 | lock 500 | button matching `/^select lock/i` → option `500` | button matching `/^500 lock/i` visible · URL `k=500` |
 | close | button `Palette Options` | `data-palette-options` → `closed` |
 
-The two Resets are scoped differently on purpose: the Palette Options `Reset` clears steps/variant/saturation and leaves the curves alone; Advanced Options has its own `Reset` for the curves. If one wipes the other's state, that's a real bug. Both exist simultaneously when both panels are open — hence the `PaletteOptions` scoping above.
+The two Resets are scoped differently on purpose: the Palette Options `Reset` clears steps/variant/saturation and leaves the curves alone; Adjustments has its own `Reset` for the curves. If one wipes the other's state, that's a real bug. Both exist simultaneously when both panels are open — hence the `PaletteOptions` scoping above.
 
 **The mode radios are not native inputs.** There is no `input[type=radio]` in the Mode group — read `aria-checked` on `[role=radio]`. Querying `input:checked` silently reads the **live preview's demo radios** instead (values `a`/`b`) and hands you a plausible-looking wrong answer.
 

@@ -31,7 +31,7 @@ A domain is either a **subject** the action acts on, or the **tool** an interact
 
 - Invoking a tool from a scale row is a `scale:*` event (`scale:contrast`, `scale:charts`, …); invoking the sidebar preview is `color:preview`. Once inside the tool, interactions belong to the tool's own domain (`contrast:change_guideline`, `charts:change_tab`, …). This keeps each feature domain meaning "controls inside this feature," not "the feature end-to-end."
 - **Export** is the only tool that produces a committed artifact, so copying the whole subject is attributed to the subject: `scale:export_copy`, `palette:export_copy`. The drawer's shared controls (format tabs, per-row copy) stay in `export` because they're the same `ExportDrawer` in both drawers — they can't belong to one subject.
-- **ScaleColorOptions** (chroma/lightness curves, hue shift, lightness range) renders both globally (Advanced Options) and per-color; a `source` discriminator (`'options' | 'color'`) routes the same control to `options:*` or `color:*`. That's why those events appear in both domains from one component. `PreviewButton` uses the same pattern (`source: 'scale' | 'color'`) to emit `scale:preview` / `color:preview`, and `ColorGroupMenu` uses it to emit `scale:group` / `color:group`.
+- **ScaleAdjustments** (chroma/lightness curves, hue shift, lightness range) renders both globally (Adjustments) and per-color; a `source` discriminator (`'options' | 'color'`) routes the same control to `options:*` or `color:*`. That's why those events appear in both domains from one component. `PreviewButton` uses the same pattern (`source: 'scale' | 'color'`) to emit `scale:preview` / `color:preview`, and `ColorGroupMenu` uses it to emit `scale:group` / `color:group`.
 - **Color groups** span two domains because they are two actions: _assigning_ a group is an edit to one color (`color:group` / `scale:group`, by the surface it was assigned from), while _filtering_ the palette view by group acts on the palette (`palette:group`).
 
 **Other domains:** `preset`, `auth`, `feedback`.
@@ -65,7 +65,7 @@ Global UI chrome — theme, layout, and panel/menu visibility — plus display c
 
 | Event | Trigger | Props | Location |
 | --- | --- | --- | --- |
-| **app:advanced_options** | Open the Advanced Options panel | — | `Generator/AdvancedOptions.tsx` |
+| **app:advanced_options** | Open the Adjustments panel | — | `Generator/Adjustments.tsx` |
 | **app:bottombar** | Toggle the mobile bottom bar | `{ enabled }` | `Generator/Panel/index.tsx` |
 | **app:display** | Session start (display P3 capability, once per page load) | `{ p3_supported }` | `Analytics.tsx` |
 | **app:display_menu** | Open the display menu (view & gamut) | — | `Palette/DisplayMenu/index.tsx` |
@@ -116,24 +116,24 @@ Per-color actions from the sidebar card, including per-color overrides of the `o
 | Event | Trigger | Props | Location |
 | --- | --- | --- | --- |
 | **color:add** | Add color | — | `Generator/Panel/AddColor.tsx` |
-| **color:chroma_curve** | Chroma curve override | `{ mode, amount, peak }` (scalar) or `{ mode, low, high }` (range) | `ScaleColorOptions/ChromaCurve.tsx` |
-| **color:chroma_curve_mode** | Chroma curve mode override | `{ mode }` | `ScaleColorOptions/ChromaCurve.tsx` |
-| **color:chroma_curve_reset** | Reset chroma curve field | — | `ScaleColorOptions/ChromaCurve.tsx` |
+| **color:chroma_curve** | Chroma curve override | `{ mode, amount, peak }` (scalar) or `{ mode, low, high }` (range) | `ScaleAdjustments/ChromaCurve.tsx` |
+| **color:chroma_curve_mode** | Chroma curve mode override | `{ mode }` | `ScaleAdjustments/ChromaCurve.tsx` |
+| **color:chroma_curve_reset** | Reset chroma curve field | — | `ScaleAdjustments/ChromaCurve.tsx` |
 | **color:copy** | Copy the color (or draft) value in the input's current format | — | `ColorInput.tsx` |
 | **color:draft_add** | Add the draft to the palette (sidebar card) | — | `ColorDraft/Actions.tsx` (`source="color"`) |
 | **color:draft_discard** | Discard the draft (sidebar card) | — | `ColorDraft/Actions.tsx` (`source="color"`) |
 | **color:draft_replace** | Replace the original with the draft (sidebar card) | — | `ColorDraft/Actions.tsx` (`source="color"`) |
 | **color:edit** | Change color value | `{ source, mode }` | `ColorList/ColorItem.tsx` |
 | **color:group** | Set a group from the sidebar card (`value: 'none'` unassigns) | `{ value }` | `ColorGroupMenu.tsx` (`source="color"`) |
-| **color:hue_shift** | Hue shift override | `{ mode, value }` (scalar) or `{ mode, low, high }` (range) | `ScaleColorOptions/HueShift.tsx` |
-| **color:hue_shift_mode** | Hue shift mode override | `{ mode }` | `ScaleColorOptions/HueShift.tsx` |
-| **color:hue_shift_reset** | Reset hue shift field | — | `ScaleColorOptions/HueShift.tsx` |
-| **color:lightness_curve** | Lightness curve override | `{ mode, value }` (scalar) or `{ mode, low, high }` (range) | `ScaleColorOptions/LightnessCurve.tsx` |
-| **color:lightness_curve_mode** | Lightness curve mode override | `{ mode }` | `ScaleColorOptions/LightnessCurve.tsx` |
-| **color:lightness_curve_reset** | Reset lightness curve field | — | `ScaleColorOptions/LightnessCurve.tsx` |
-| **color:lightness_range** | Lightness range override | `{ min, max }` | `ScaleColorOptions/LightnessRange.tsx` |
-| **color:lightness_range_reset** | Reset lightness range field | — | `ScaleColorOptions/LightnessRange.tsx` |
-| **color:lock** | Lock a step (per-color override) | `{ value }` | `ScaleColorOptions/Lock.tsx` |
+| **color:hue_shift** | Hue shift override | `{ mode, value }` (scalar) or `{ mode, low, high }` (range) | `ScaleAdjustments/HueShift.tsx` |
+| **color:hue_shift_mode** | Hue shift mode override | `{ mode }` | `ScaleAdjustments/HueShift.tsx` |
+| **color:hue_shift_reset** | Reset hue shift field | — | `ScaleAdjustments/HueShift.tsx` |
+| **color:lightness_curve** | Lightness curve override | `{ mode, value }` (scalar) or `{ mode, low, high }` (range) | `ScaleAdjustments/LightnessCurve.tsx` |
+| **color:lightness_curve_mode** | Lightness curve mode override | `{ mode }` | `ScaleAdjustments/LightnessCurve.tsx` |
+| **color:lightness_curve_reset** | Reset lightness curve field | — | `ScaleAdjustments/LightnessCurve.tsx` |
+| **color:lightness_range** | Lightness range override | `{ min, max }` | `ScaleAdjustments/LightnessRange.tsx` |
+| **color:lightness_range_reset** | Reset lightness range field | — | `ScaleAdjustments/LightnessRange.tsx` |
+| **color:lock** | Lock a step (per-color override) | `{ value }` | `ScaleAdjustments/Lock.tsx` |
 | **color:mode** | Toggle SRGB/OKLCH view | `{ value }` | `ColorList/ColorItem.tsx` |
 | **color:options** | Open per-color overrides | — | `ColorList/ColorActions.tsx` |
 | **color:picker** | Open native picker | — | `ColorList/ColorItem.tsx` |
@@ -182,24 +182,24 @@ Color Info modal. Opened via `scale:info`.
 
 ## options
 
-Global generation config — the settings that produce every scale. Split across two panels for progressive disclosure (`Palette/Options/index.tsx` = primary, `Generator/AdvancedOptions.tsx` = "Advanced Options"); `basic`/`advanced` name the two bulk resets, not a real category boundary.
+Global generation config — the settings that produce every scale. Split across two panels for progressive disclosure (`Palette/Options/index.tsx` = primary, `Generator/Adjustments.tsx` = "Adjustments"); `basic`/`advanced` name the two bulk resets, not a real category boundary.
 
 | Event | Trigger | Props | Location |
 | --- | --- | --- | --- |
-| **options:chroma_curve** | Chroma curve | `{ mode, amount, peak }` (scalar) or `{ mode, low, high }` (range) | `ScaleColorOptions/ChromaCurve.tsx` |
-| **options:chroma_curve_mode** | Chroma curve mode | `{ mode }` | `ScaleColorOptions/ChromaCurve.tsx` |
-| **options:chroma_curve_reset** | Reset Chroma Curve field | — | `ScaleColorOptions/ChromaCurve.tsx` |
-| **options:hue_shift** | Hue shift | `{ mode, value }` (scalar) or `{ mode, low, high }` (range) | `ScaleColorOptions/HueShift.tsx` |
-| **options:hue_shift_mode** | Hue shift mode | `{ mode }` | `ScaleColorOptions/HueShift.tsx` |
-| **options:hue_shift_reset** | Reset Hue Shift field | — | `ScaleColorOptions/HueShift.tsx` |
-| **options:lightness_curve** | Lightness curve | `{ mode, value }` (scalar) or `{ mode, low, high }` (range) | `ScaleColorOptions/LightnessCurve.tsx` |
-| **options:lightness_curve_mode** | Lightness curve mode | `{ mode }` | `ScaleColorOptions/LightnessCurve.tsx` |
-| **options:lightness_curve_reset** | Reset Lightness Curve field | — | `ScaleColorOptions/LightnessCurve.tsx` |
-| **options:lightness_range** | Lightness range | `{ min, max }` | `ScaleColorOptions/LightnessRange.tsx` |
-| **options:lightness_range_reset** | Reset Lightness Range field | — | `ScaleColorOptions/LightnessRange.tsx` |
+| **options:chroma_curve** | Chroma curve | `{ mode, amount, peak }` (scalar) or `{ mode, low, high }` (range) | `ScaleAdjustments/ChromaCurve.tsx` |
+| **options:chroma_curve_mode** | Chroma curve mode | `{ mode }` | `ScaleAdjustments/ChromaCurve.tsx` |
+| **options:chroma_curve_reset** | Reset Chroma Curve field | — | `ScaleAdjustments/ChromaCurve.tsx` |
+| **options:hue_shift** | Hue shift | `{ mode, value }` (scalar) or `{ mode, low, high }` (range) | `ScaleAdjustments/HueShift.tsx` |
+| **options:hue_shift_mode** | Hue shift mode | `{ mode }` | `ScaleAdjustments/HueShift.tsx` |
+| **options:hue_shift_reset** | Reset Hue Shift field | — | `ScaleAdjustments/HueShift.tsx` |
+| **options:lightness_curve** | Lightness curve | `{ mode, value }` (scalar) or `{ mode, low, high }` (range) | `ScaleAdjustments/LightnessCurve.tsx` |
+| **options:lightness_curve_mode** | Lightness curve mode | `{ mode }` | `ScaleAdjustments/LightnessCurve.tsx` |
+| **options:lightness_curve_reset** | Reset Lightness Curve field | — | `ScaleAdjustments/LightnessCurve.tsx` |
+| **options:lightness_range** | Lightness range | `{ min, max }` | `ScaleAdjustments/LightnessRange.tsx` |
+| **options:lightness_range_reset** | Reset Lightness Range field | — | `ScaleAdjustments/LightnessRange.tsx` |
 | **options:lock** | Palette-level step lock | `{ value }` | `Palette/Options/index.tsx` |
 | **options:mode** | Scale mode select | `{ value }` | `Palette/Options/index.tsx` |
-| **options:reset_advanced** | Reset curves/range/hue shift (bulk) | — | `Generator/AdvancedOptions.tsx` |
+| **options:reset_advanced** | Reset curves/range/hue shift (bulk) | — | `Generator/Adjustments.tsx` |
 | **options:reset_basic** | Reset steps/saturation/mode/variant/lock (bulk) | — | `Palette/Options/index.tsx` |
 | **options:saturation** | Saturation slider | `{ value }` | `Palette/Options/index.tsx` |
 | **options:saturation_override** | Apply-to-all toggle | `{ enabled }` | `Palette/Options/index.tsx` |

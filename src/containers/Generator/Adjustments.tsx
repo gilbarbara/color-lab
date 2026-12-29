@@ -9,47 +9,48 @@ import { trackEvent } from '~/utils/analytics';
 import Badge from '~/components/Badge';
 import Button from '~/components/Button';
 import CollapsePanel from '~/components/CollapsePanel';
-import ScaleColorOptions from '~/components/ScaleColorOptions';
+import ColorPresets from '~/components/ColorPresets';
+import ScaleAdjustments from '~/components/ScaleAdjustments';
 
-function AdvancedOptions() {
-  const { showColorOptionsPanel, toggleColorOptionsPanel } = useApp(
-    'showColorOptionsPanel',
-    'toggleColorOptionsPanel',
+function Adjustments() {
+  const { showAdjustmentsPanel, toggleAdjustmentsPanel } = useApp(
+    'showAdjustmentsPanel',
+    'toggleAdjustmentsPanel',
   );
   const {
     defaultOptions,
     globalOptions,
     hasCustomCurves,
-    resetAdvancedOptions,
+    resetAdjustments,
     seedColor,
     updateGlobalOptions,
   } = useGenerator(
     'defaultOptions',
     'globalOptions',
     'hasCustomCurves',
-    'resetAdvancedOptions',
+    'resetAdjustments',
     'seedColor',
     'updateGlobalOptions',
   );
 
   const handleToggle = () => {
-    if (!showColorOptionsPanel) {
+    if (!showAdjustmentsPanel) {
       trackEvent('app:advanced_options');
     }
 
-    toggleColorOptionsPanel();
+    toggleAdjustmentsPanel();
   };
 
   const handleClickReset = () => {
-    resetAdvancedOptions();
+    resetAdjustments();
     trackEvent('options:reset_advanced');
   };
 
   return (
     <div>
-      <div className="px-4 py-2 text-sm/3">
+      <div className="flex items-center justify-between px-4 py-2 text-sm/3">
         <Button
-          aria-expanded={showColorOptionsPanel}
+          aria-expanded={showAdjustmentsPanel}
           className="text-foreground-600"
           onPress={handleToggle}
           size="menu"
@@ -58,18 +59,20 @@ function AdvancedOptions() {
               <SlidersHorizontalIcon className="text-lg" />
             </Badge>
           }
-          variant={showColorOptionsPanel ? 'solid' : 'flat'}
+          variant={showAdjustmentsPanel ? 'solid' : 'flat'}
         >
-          Advanced Options
+          Adjustments
         </Button>
+
+        <ColorPresets />
       </div>
       <CollapsePanel
-        data-testid="ColorOptions"
-        isOpen={showColorOptionsPanel}
-        openClassName="color-options-open:grid-rows-[1fr] color-options-open:opacity-100"
+        data-testid="Adjustments"
+        isOpen={showAdjustmentsPanel}
+        openClassName="adjustments-open:grid-rows-[1fr] adjustments-open:opacity-100"
       >
         <div className="p-4">
-          <ScaleColorOptions
+          <ScaleAdjustments
             defaultOptions={defaultOptions}
             disableReset={!hasCustomCurves}
             onReset={handleClickReset}
@@ -85,4 +88,4 @@ function AdvancedOptions() {
   );
 }
 
-export default memo(AdvancedOptions);
+export default memo(Adjustments);
