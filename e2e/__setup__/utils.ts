@@ -36,6 +36,36 @@ export function createScreenshotNamer() {
 }
 
 /**
+ * Drag the Lightness thumb away and back to where it was. It is released without a pause, so
+ * the last value is still on its way to the store: committing it too early adds a mid-drag entry.
+ */
+export async function dragLightnessOutAndBack(page: Page) {
+  const slider = page.getByRole('slider', { exact: true, name: 'Lightness' });
+  const value = await slider.inputValue();
+  // The input is visually hidden; its parent is the track. Lightness runs 0-1 across it.
+  const track = await slider.locator('..').boundingBox();
+
+  if (!track) {
+    throw new Error('The Lightness track is not measurable');
+  }
+
+  const x = track.x + track.width * Number(value);
+  const y = track.y + track.height / 2;
+
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 60, y, { steps: 5 });
+  await expect(slider).not.toHaveValue(value);
+  // Let the far value land, so only the way back is still pending on release.
+  await page.waitForTimeout(100);
+  // In steps: a single jump back can round the chroma to a different color, a legitimate entry.
+  await page.mouse.move(x, y, { steps: 5 });
+  await page.mouse.up();
+  // The URL is written two frames after release. Outwait it, so a wrong entry would be there.
+  await page.waitForTimeout(100);
+}
+
+/**
  * Drag a row in the Reorder panel to the top or bottom edge.
  *
  * framer-motion's Reorder needs a real pointer gesture: press, a small nudge to start the
@@ -125,6 +155,10 @@ export function lacksColorOptions(name: string, ...keys: string[]) {
 /** None of the given query params are present. */
 export function lacksParams(...keys: string[]) {
   return (url: URL) => keys.every(key => !url.searchParams.has(key));
+}
+
+export function readClipboard(page: Page) {
+  return page.evaluate(() => navigator.clipboard.readText());
 }
 
 /** Remove a color. The button is a click-again-to-confirm control. */

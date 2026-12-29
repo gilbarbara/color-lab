@@ -35,7 +35,7 @@ test.afterAll(async () => {
 });
 
 /**
- * Presets, Advanced Options and the palette options panel are three UIs onto the same
+ * Presets, Adjustments and the palette options panel are three UIs onto the same
  * GlobalScaleOptions (progressive discovery), so they live together.
  *
  * Step order is load-bearing: the presets assert with hasExactParams and reset asserts
@@ -104,20 +104,20 @@ test('scale', async () => {
     await expect(page).toHaveURL(hasNoQuery());
   });
 
-  await test.step('opens Advanced Options', async () => {
-    await page.getByRole('button', { name: 'Advanced Options' }).click();
+  await test.step('opens Adjustments', async () => {
+    await page.getByRole('button', { name: 'Adjustments' }).click();
     await page.waitForTimeout(collapseDuration);
 
-    await expect(page.getByTestId('ScaleColorOptions')).toBeVisible();
-    await expect(page.locator('html')).toHaveAttribute('data-color-options', 'open');
+    await expect(page.getByTestId('ScaleAdjustments')).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('data-adjustments', 'open');
 
     await scrollPanelTo(page);
 
-    await expect(page).toHaveScreenshot(screenshotName('advanced-options.png'));
+    await expect(page).toHaveScreenshot(screenshotName('adjustments.png'));
   });
 
   await test.step('change global simple curves', async () => {
-    const options = page.getByTestId('ScaleColorOptions');
+    const options = page.getByTestId('ScaleAdjustments');
 
     // Lightness Curve
     const lightnessCurve = options.locator('input[name="lightnessCurve"]');
@@ -165,11 +165,11 @@ test('scale', async () => {
     await expect(page).toHaveURL(hasParams({ h: '10' }));
     await expect(hueShift).toHaveValue('10');
 
-    await expect(page).toHaveScreenshot(screenshotName('advanced-color-simple-options.png'));
+    await expect(page).toHaveScreenshot(screenshotName('adjustments-simple.png'));
   });
 
   await test.step('change global range curves', async () => {
-    const options = page.getByTestId('ScaleColorOptions');
+    const options = page.getByTestId('ScaleAdjustments');
 
     // Switching Simple → Split seeds both endpoints from the current scalar; nudging High
     // splits them.
@@ -215,28 +215,28 @@ test('scale', async () => {
     await expect(options.locator('input[name="hueShiftHigh"]')).toHaveValue('10');
     await expect(page).toHaveURL(hasParams({ h: '-10_10' }));
 
-    await expect(page).toHaveScreenshot(screenshotName('advanced-color-split-options.png'));
+    await expect(page).toHaveScreenshot(screenshotName('adjustments-split.png'));
   });
 
-  await test.step('close Advanced Options', async () => {
-    await page.getByRole('button', { name: 'Advanced Options' }).click();
+  await test.step('close Adjustments', async () => {
+    await page.getByRole('button', { name: 'Adjustments' }).click();
 
-    await expect(page.getByTestId('ColorOptions')).toHaveAttribute('data-open', 'false');
-    await expect(page.locator('html')).toHaveAttribute('data-color-options', 'closed');
+    await expect(page.getByTestId('Adjustments')).toHaveAttribute('data-open', 'false');
+    await expect(page.locator('html')).toHaveAttribute('data-adjustments', 'closed');
 
-    await expect(page).toHaveScreenshot(screenshotName('post-advanced-color-options.png'));
+    await expect(page).toHaveScreenshot(screenshotName('post-adjustments.png'));
   });
 
-  await test.step('show Tertiary color options and update them', async () => {
+  await test.step('show Tertiary color adjustments and update them', async () => {
     const colorItem = page.getByTestId('ColorItem').nth(2);
 
-    // A ColorItem's actions live inside a Collapse gated on `isActive` (ColorItem.tsx:276), so
+    // A ColorItem's actions live inside a Collapse gated on `isActive` (ColorItem.tsx), so
     // Tertiary has to be selected before its options exist. A seeded palette activates the
     // first color, not the last.
     await page.getByRole('button', { name: 'Select Tertiary' }).click();
     await expect(colorItem).toHaveAttribute('aria-current', 'true');
 
-    await colorItem.getByRole('button', { name: 'Change color options' }).click();
+    await colorItem.getByRole('button', { name: 'Adjust Tertiary' }).click();
     await page.waitForTimeout(collapseDuration);
 
     const colorItemOffset = await colorItem.evaluate(el => (el as HTMLElement).offsetTop);
@@ -265,17 +265,17 @@ test('scale', async () => {
     await expect(page.getByTestId('ColorLockOptions')).toHaveText('400');
     await expect(page).toHaveURL(hasColorOptions('Tertiary', { f: '1.2', k: 400 }));
 
-    await expect(page).toHaveScreenshot(screenshotName('color-options.png'));
+    await expect(page).toHaveScreenshot(screenshotName('color-adjustments.png'));
   });
 
-  await test.step('closes Tertiary color options', async () => {
+  await test.step('closes Tertiary color adjustments', async () => {
     const colorItem = page.getByTestId('ColorItem').nth(2);
 
-    await colorItem.getByRole('button', { name: 'Change color options' }).click();
+    await colorItem.getByRole('button', { name: 'Adjust Tertiary' }).click();
 
     await expect(colorItem.locator('input[name="lightnessCurve"]')).not.toBeVisible();
 
-    await expect(page).toHaveScreenshot(screenshotName('post-color-options.png'));
+    await expect(page).toHaveScreenshot(screenshotName('post-color-adjustments.png'));
   });
 
   await test.step('opens palette options panel', async () => {

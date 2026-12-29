@@ -116,7 +116,7 @@ test('mobile', async () => {
     await expect(page.getByRole('tab', { name: 'Tailwind 4' })).not.toBeVisible();
   });
 
-  // === Bar OPEN: slider edits, Add Color, Advanced Options, Color Options ===
+  // === Bar OPEN: slider edits, Add Color, Adjustments, Color Adjustments ===
 
   await test.step('opens bottom bar', async () => {
     await toggleBottomBar();
@@ -168,20 +168,20 @@ test('mobile', async () => {
     await expect(ColorItem.nth(1)).toHaveAttribute('aria-current', 'true');
 
     // Adding a color auto-scrolls the bar to the new color; reset to top so
-    // the screenshot starts from Advanced Options + Primary.
+    // the screenshot starts from Adjustments + Primary.
     await scrollPanelToTop(page);
 
     await expect(page).toHaveScreenshot(getScreenshotName('two-colors.png'));
   });
 
-  await test.step('opens Advanced Options', async () => {
-    await page.getByRole('button', { name: 'Advanced Options' }).click();
+  await test.step('opens Adjustments', async () => {
+    await page.getByRole('button', { name: 'Adjustments' }).click();
 
-    await expect(page.getByTestId('ScaleColorOptions')).toBeVisible();
+    await expect(page.getByTestId('ScaleAdjustments')).toBeVisible();
 
     await scrollPanelToTop(page);
 
-    await expect(page).toHaveScreenshot(getScreenshotName('advanced-options.png'));
+    await expect(page).toHaveScreenshot(getScreenshotName('adjustments.png'));
   });
 
   await test.step('change global Lightness Curve', async () => {
@@ -193,19 +193,19 @@ test('mobile', async () => {
     await page.keyboard.press('PageDown');
     await expect(lightnessCurveSlider).toHaveValue('1.2');
 
-    await page.getByRole('button', { name: 'Advanced Options' }).click();
+    await page.getByRole('button', { name: 'Adjustments' }).click();
 
-    await expect(page.getByTestId('ColorOptions')).toHaveAttribute('data-open', 'false');
+    await expect(page.getByTestId('Adjustments')).toHaveAttribute('data-open', 'false');
 
     await scrollPanelToTop(page);
 
-    await expect(page).toHaveScreenshot(getScreenshotName('post-advanced-color-options.png'));
+    await expect(page).toHaveScreenshot(getScreenshotName('post-adjustments.png'));
   });
 
-  await test.step('opens color options', async () => {
+  await test.step('opens color adjustments', async () => {
     const colorItem = page.getByTestId('ColorItem').nth(1);
 
-    await colorItem.getByRole('button', { name: 'Change color options' }).click();
+    await colorItem.getByRole('button', { name: 'Adjust Secondary' }).click();
 
     const colorItemOffset = await colorItem.evaluate(el => (el as HTMLElement).offsetTop);
 
@@ -230,21 +230,21 @@ test('mobile', async () => {
     await expect(hueShiftSlider).toHaveValue('20');
 
     // Floating popover position varies a few px between runs, so allow a wider diff.
-    await expect(page).toHaveScreenshot(getScreenshotName('color-options.png'), {
+    await expect(page).toHaveScreenshot(getScreenshotName('color-adjustments.png'), {
       maxDiffPixelRatio: 0.1,
     });
   });
 
-  await test.step('closes color options', async () => {
+  await test.step('closes color adjustments', async () => {
     const colorItem = page.getByTestId('ColorItem').nth(1);
 
-    await colorItem.getByRole('button', { name: 'Change color options' }).click();
+    await colorItem.getByRole('button', { name: 'Adjust Secondary' }).click();
 
     const lightnessCurveSlider = colorItem.locator('input[name="lightnessCurve"]');
 
     await expect(lightnessCurveSlider).not.toBeVisible();
 
-    await expect(page).toHaveScreenshot(getScreenshotName('post-color-options.png'));
+    await expect(page).toHaveScreenshot(getScreenshotName('post-color-adjustments.png'));
   });
 
   await test.step('closes bottom bar', async () => {
@@ -462,5 +462,26 @@ test('mobile', async () => {
 
     await expect(chip).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByTestId('Scale')).toHaveCount(1);
+  });
+
+  await test.step('creates a draft and discards it', async () => {
+    const draftCard = page.getByRole('group', { name: 'Primary draft settings' });
+
+    await page.getByRole('button', { name: 'Create draft of Primary' }).click();
+
+    // Creating a draft goes to its card, which opens the bottom bar.
+    await expect(draftCard).toHaveAttribute('aria-current', 'true');
+    await expect(draftCard).toBeInViewport();
+    await expect(page).toHaveScreenshot(getScreenshotName('draft-card.png'));
+
+    await toggleBottomBar();
+    await expect(page.getByTestId('DraftBar')).toBeVisible();
+    await expect(page).toHaveScreenshot(getScreenshotName('draft-scale.png'));
+
+    await page
+      .getByTestId('DraftBar')
+      .getByRole('button', { name: 'Discard Primary draft' })
+      .click();
+    await expect(page.getByTestId('DraftBar')).toHaveCount(0);
   });
 });
