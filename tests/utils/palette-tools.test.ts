@@ -137,6 +137,12 @@ describe('utils/palette-tools', () => {
       expect(() => buildAddColor(setup(), input)).toThrow(PaletteInputError);
     });
 
+    it('rejects a name that exports like another', () => {
+      expect(() => buildAddColor(setup(), { name: 'primary', value: 'red' })).toThrow(
+        'name "primary" would export the same variables as "Primary"',
+      );
+    });
+
     it('rejects a color above the maximum', () => {
       const state = {
         ...setup(),
@@ -214,6 +220,14 @@ describe('utils/palette-tools', () => {
       expect(() => buildUpdateColor(state, { id: state.colors[0].id })).toThrow(
         'Nothing to update',
       );
+    });
+
+    it('rejects a name that is taken, but accepts its own', () => {
+      const state = setup();
+      const { id } = state.colors[1];
+
+      expect(() => buildUpdateColor(state, { id, name: 'PRIMARY' })).toThrow('same variables');
+      expect(buildUpdateColor(state, { id, name: 'SECONDARY' }).colors[1].name).toBe('SECONDARY');
     });
 
     it('targets the right color when names repeat', () => {
@@ -339,6 +353,37 @@ describe('utils/palette-tools', () => {
       ).toEqual(['Secondary', 'Primary', 'Tertiary']);
     });
 
+    it('rejects names that repeat, but lets colors swap them', () => {
+      const state = setup();
+      const [first, second] = state.colors;
+
+      expect(() =>
+        buildUpdatePalette(state, {
+          colors: [{ id: first.id }, { name: 'primary', value: 'red' }],
+        }),
+      ).toThrow('colors[1].name "primary" would export the same variables');
+      expect(
+        buildUpdatePalette(state, {
+          colors: [
+            { id: first.id, name: second.name },
+            { id: second.id, name: first.name },
+          ],
+        }).colors.map(({ name }) => name),
+      ).toEqual(['Secondary', 'Primary']);
+    });
+
+    it('keeps repeated names the palette already has', () => {
+      const state = setup();
+
+      state.colors[1].name = 'Primary';
+
+      expect(
+        buildUpdatePalette(state, {
+          colors: state.colors.map(({ id, name }) => ({ id, name })),
+        }).colors.map(({ name }) => name),
+      ).toEqual(['Primary', 'Primary']);
+    });
+
     it('lets options win over the preset', () => {
       expect(
         buildUpdatePalette(setup(), { options: { hueShift: 3 }, preset: 'material' }).globalOptions,
@@ -373,6 +418,17 @@ describe('utils/palette-tools', () => {
   });
 
   describe('buildCreatePalette', () => {
+    it('rejects names that repeat', () => {
+      expect(() =>
+        buildCreatePalette({
+          colors: [
+            { name: 'A B', value: 'red' },
+            { name: 'a-b', value: 'blue' },
+          ],
+        }),
+      ).toThrow('same variables');
+    });
+
     it('starts from the defaults', () => {
       const result = buildCreatePalette({
         colors: [{ value: BLUE }, { name: 'Gray', value: 'gray' }],

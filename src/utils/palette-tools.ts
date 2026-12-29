@@ -32,11 +32,12 @@ import {
 import {
   addColor,
   createPalette,
+  findNameConflict,
   getActivePreset,
-  getDefaultColorName,
   getDefaultGlobalOptions,
   getDraftEntry,
   getEffectiveOptions,
+  getFreeColorName,
   updateColor,
   updateGlobalOptions,
 } from '~/utils/generator';
@@ -111,6 +112,29 @@ function assertLightnessBounds(state: GeneratorState, drafts: Record<string, Col
   }
 }
 
+/** Only names being set are checked: a palette from an older URL can already have repeated ones. */
+function assertNameIsFree(
+  color: ColorEntry,
+  colors: ColorEntry[],
+  previousName: string | undefined,
+  label: string,
+): void {
+  if (
+    previousName !== undefined &&
+    normalizeColorName(previousName) === normalizeColorName(color.name)
+  ) {
+    return;
+  }
+
+  const conflict = findNameConflict(color.name, colors, color.id);
+
+  if (conflict) {
+    throw new PaletteInputError(
+      `${label}name "${color.name}" would export the same variables as "${conflict.name}". Use a different name.`,
+    );
+  }
+}
+
 function assertObject(value: unknown, keys: readonly string[], label: string): Input {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) {
     throw new PaletteInputError(`${label} must be an object.`);
@@ -174,20 +198,6 @@ function describeSteps(color: ColorEntry, globalOptions: GlobalScaleOptions) {
         },
       ];
     }),
-  );
-}
-
-/**
- * The default name for a position, or the first default that is free. Exports build variable names
- * from color names, so a repeated one would make a scale override another.
- */
-function getFreeColorName(index: number, names: string[]): string {
-  const used = new Set(names.map(normalizeColorName));
-  const candidates = [index, ...Array.from({ length: used.size + 1 }, (_, index_) => index_)];
-
-  return getDefaultColorName(
-    candidates.find(candidate => !used.has(normalizeColorName(getDefaultColorName(candidate)))) ??
-      index,
   );
 }
 
@@ -421,17 +431,11 @@ export function buildAddColor(
   }
 
   const { colors, globalOptions, name } = state;
-  const added = addColor(
-    { colors, globalOptions, name },
-    value,
-    fields.name ??
-      getFreeColorName(
-        colors.length,
-        colors.map(color => color.name),
-      ),
-  );
+  const added = addColor({ colors, globalOptions, name }, value, fields.name);
   const color = added.colors[added.colors.length - 1];
   const next = updateColor(added, color.id, mergeColorFields(color, { ...fields, overrides }));
+
+  assertNameIsFree(color, added.colors, undefined, '');
 
   return {
     id: color.id,
@@ -492,6 +496,12 @@ export function buildUpdateColor(state: PaletteToolState, rawInput: unknown): Ge
     globalOptions,
     name,
   };
+
+  if (fields.name !== undefined) {
+    const previous = colors.find(color => color.id === id);
+
+    assertNameIsFree({ ...previous!, name: fields.name }, colors, previous?.name, '');
+  }
 
   return validatePalette(next, state.drafts, {
     colors: new Map([[id, fields.overrides ?? {}]]),
@@ -575,6 +585,12 @@ export function buildUpdatePalette(state: PaletteToolState, rawInput: unknown): 
     // Named last, once every name in the list is known.
     for (const [index, color] of colors.entries()) {
       color.name ||= getFreeColorName(index, colors.map(entry => entry.name).filter(Boolean));
+    }
+
+    for (const [index, color] of colors.entries()) {
+      const previous = state.colors.find(({ id }) => id === color.id);
+
+      assertNameIsFree(color, colors, previous?.name, `colors[${index}].`);
     }
 
     next = { ...next, colors };

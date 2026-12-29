@@ -303,7 +303,7 @@ Called once alongside `useUrlSync`; owns the `?id=` query only (colors are `useU
 | `getDefaultGlobalOptions(color)` | Compute defaults from color's saturation |
 | `getDefaultColorName(index)` | Default name for new color slots (`Primary`, `Secondary`, …, `Color N`) |
 | `getEffectiveOptions(color, global)` | Merge global + per-color overrides; an invalid lock or crossed lightness range falls back to the global one |
-| `addColor(state, value, name?)` | Add color (max 10) |
+| `addColor(state, value, name?)` | Add color (max 10), with the first free default name when none is given |
 | `addColorAfter(state, id, color)` | Insert a color after another (max 10) |
 | `removeColor(state, id)` | Remove color (min 1) |
 | `reorderColors(state, orderedIds)` | Reorder by id — unknown ids skipped, ids missing from the list appended; returns the same ref on a no-op |
@@ -398,6 +398,8 @@ Tweaks to a draft are not undoable with Back, since they never reach the URL.
 **`applyPalette` commits a whole palette at once**, so any edit is one history entry. Chrome's Back button can still skip the previous one: it ignores entries a page added before the user clicked or typed on it, and a tool call counts as neither. That is why edits return `previousUrl`. It keeps the active, preview and chart selections and the drafts of the colors that are still there.
 
 **An id alone can't be trusted.** Hydration hands ids out by position, so after Back or Forward an id can name a different color. The hook remembers each color as the agent last saw it and refuses to edit one that no longer matches. Replacing the full list checks every color, since a color left out is removed.
+
+**A name being set can't repeat another color's.** Names are compared as exported (`findNameConflict`), and renaming a color in the sidebar follows the same rule. Neither accepts an empty name, which the URL parser would drop along with its color. Repeated names that a URL already holds are left alone, so shared links and saved palettes keep working.
 
 **`create_palette` detaches from the saved palette** (`clearPalette`), as the New Palette button does, so saving makes a new record. `update_palette` stays attached.
 

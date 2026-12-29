@@ -155,6 +155,77 @@ describe('ColorItem', () => {
       expect(screen.getByDisplayValue('Primary')).toBeInTheDocument();
     });
 
+    it('keeps the name when another color exports the same', () => {
+      const props = createDefaultProps();
+
+      setupStore([props.colorEntry, createColorEntry('My Red', BLUE)]);
+      render(<ColorItem {...props} />);
+
+      const input = screen.getByDisplayValue('Primary');
+
+      act(() => input.focus());
+      fireEvent.change(input, { target: { value: 'my-red' } });
+
+      expect(input).toHaveAttribute('aria-invalid', 'true');
+      expect(input).toHaveAccessibleDescription('"My Red" is already taken');
+
+      fireEvent.keyDown(input, { key: 'Enter' });
+
+      expect(input).toHaveFocus();
+      expect(input).toHaveValue('my-red');
+
+      act(() => input.blur());
+
+      expect(input).toHaveValue('Primary');
+      expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+      expect(getGeneratorStore().getState().colors[0].name).toBe('Primary');
+      expect(trackEvent).not.toHaveBeenCalledWith('color:rename', expect.anything());
+    });
+
+    it.each(['', '   '])('keeps the name when it is cleared to "%s"', value => {
+      renderActive();
+
+      const input = screen.getByDisplayValue('Primary');
+
+      act(() => input.focus());
+      fireEvent.change(input, { target: { value } });
+
+      expect(input).toHaveAccessibleDescription("Name can't be empty");
+
+      fireEvent.keyDown(input, { key: 'Enter' });
+      act(() => input.blur());
+
+      expect(input).toHaveValue('Primary');
+      expect(getGeneratorStore().getState().colors[0].name).toBe('Primary');
+    });
+
+    it('trims the name', () => {
+      renderActive();
+
+      const input = screen.getByDisplayValue('Primary');
+
+      act(() => input.focus());
+      fireEvent.change(input, { target: { value: ' New Name ' } });
+      fireEvent.keyDown(input, { key: 'Enter' });
+
+      expect(getGeneratorStore().getState().colors[0].name).toBe('New Name');
+    });
+
+    it('recases a name the palette already repeats', () => {
+      const props = createDefaultProps();
+
+      setupStore([props.colorEntry, createColorEntry('primary', BLUE)]);
+      render(<ColorItem {...props} />);
+
+      const input = screen.getByDisplayValue('Primary');
+
+      act(() => input.focus());
+      fireEvent.change(input, { target: { value: 'PRIMARY' } });
+      fireEvent.keyDown(input, { key: 'Enter' });
+
+      expect(getGeneratorStore().getState().colors[0].name).toBe('PRIMARY');
+    });
+
     it('shows remove confirmation on first click', () => {
       renderActive();
 
