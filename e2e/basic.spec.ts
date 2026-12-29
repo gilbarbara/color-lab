@@ -4,6 +4,7 @@ import { collapseDuration, seedSingle } from './__setup__/constants';
 import { createPage } from './__setup__/page';
 import {
   createScreenshotNamer,
+  dragLightnessOutAndBack,
   dragReorderRow,
   hasColor,
   lacksColor,
@@ -64,7 +65,7 @@ test('basic', async () => {
     await expect(page.locator('html')).toHaveAttribute('data-sidebar', 'open');
     await expect(page.locator('html')).toHaveAttribute('data-preview', 'open');
     await expect(page.locator('html')).toHaveAttribute('data-palette-options', 'closed');
-    await expect(page.locator('html')).toHaveAttribute('data-color-options', 'closed');
+    await expect(page.locator('html')).toHaveAttribute('data-adjustments', 'closed');
     await expect(page.locator('html')).toHaveAttribute('data-gamut', 'p3');
     await expect(page.locator('html')).toHaveAttribute('data-p3-supported', 'true');
 
@@ -149,6 +150,21 @@ test('basic', async () => {
     await expect(page).toHaveURL(hasColor('Primary', '60_0.21_150'));
 
     await expect(page).toHaveScreenshot(screenshotName('update-primary-hue.png'));
+  });
+
+  await test.step('dragging a slider out and back adds no history entry', async () => {
+    const lightnessSlider = page.getByRole('slider', { exact: true, name: 'Lightness' });
+    const historyLength = () =>
+      page.evaluate(
+        () => (window as unknown as { __historyStack: string[] }).__historyStack.length,
+      );
+    const before = await historyLength();
+
+    await dragLightnessOutAndBack(page);
+
+    await expect(lightnessSlider).toHaveValue('0.6');
+    await expect(page).toHaveURL(hasColor('Primary', '60_0.21_150'));
+    expect(await historyLength()).toBe(before);
   });
 
   await test.step('adds a secondary color', async () => {

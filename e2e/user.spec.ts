@@ -4,6 +4,7 @@ import { collapseDuration, seedSingle } from './__setup__/constants';
 import { FirebaseMockState, setupFirebaseMocks } from './__setup__/firebase-mock';
 import { createPage } from './__setup__/page';
 import { createScreenshotNamer, getParam, scrollToTop } from './__setup__/utils';
+import { callTool, setupWebMcp } from './__setup__/webmcp';
 
 const getScreenshotName = createScreenshotNamer();
 
@@ -22,7 +23,10 @@ test.beforeAll(async ({ browser }) => {
   mockState = new FirebaseMockState();
 
   page = await createPage(browser, {
-    setup: target => setupFirebaseMocks(target, mockState),
+    setup: async target => {
+      await setupFirebaseMocks(target, mockState);
+      await setupWebMcp(target);
+    },
     url: seedSingle,
   });
 
@@ -203,6 +207,38 @@ test('user', async () => {
 
   await test.step('verifies loaded palette has 4 colors', async () => {
     await expect(page.getByLabel('Export scale')).toHaveCount(4);
+  });
+
+  await test.step('an agent starts a new palette without touching the saved one', async () => {
+    const nameInput = page.locator('input[name="palette-name"]');
+    const savedUrl = page.url();
+    const savedPalette = { ...mockState.palettes[0] };
+
+    // The lookup sets the name; until then the palette isn't attached to its record.
+    await expect(nameInput).toHaveValue(paletteName);
+
+    const { ok, previousUrl } = await callTool(page, 'create_palette', {
+      colors: [{ value: 'gray' }],
+      name: 'Agent',
+    });
+
+    expect(ok).toBe(true);
+    expect(getParam(previousUrl, 'id')).toBe(getParam(savedUrl, 'id'));
+
+    await expect(nameInput).toHaveValue('Agent');
+    await expect(page).toHaveURL(url => !url.searchParams.has('id'));
+    // Save, not Update: the new palette is detached from the record.
+    await expect(page.getByRole('button', { name: 'Save palette' })).toBeVisible();
+
+    await expect(page).toHaveScreenshot(getScreenshotName('agent-palette.png'));
+
+    await page.goBack();
+
+    await expect(page).toHaveURL(savedUrl);
+    await expect(nameInput).toHaveValue(paletteName);
+    await expect(page.getByLabel('Export scale')).toHaveCount(4);
+    await expect(page.getByRole('button', { name: 'Update' })).toBeDisabled();
+    expect(mockState.palettes).toEqual([savedPalette]);
   });
 
   await test.step('renames palette', async () => {
