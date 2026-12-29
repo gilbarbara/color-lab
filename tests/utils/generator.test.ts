@@ -7,6 +7,7 @@ import {
   clearColorOverrides,
   createPalette,
   filterColorsByGroups,
+  findNameConflict,
   getActivePreset,
   getCopyName,
   getDefaultColorName,
@@ -103,6 +104,13 @@ describe('utils/generator', () => {
       expect(result.colors).toHaveLength(2);
       expect(result.colors[1].name).toBe('Secondary');
       expect(result.colors[1].value).toBe(GREEN);
+    });
+
+    it('skips a default name that is taken', () => {
+      const initial = createTestPalette(3);
+      const colors = [initial.colors[0], { ...initial.colors[2], name: 'tertiary' }];
+
+      expect(addColor({ ...initial, colors }, GREEN).colors[2].name).toBe('Secondary');
     });
 
     it('adds color with custom name', () => {
@@ -567,6 +575,19 @@ describe('utils/generator', () => {
       const result = filterColorsByGroups(colors, ['semantic', 'brand']);
 
       expect(result.map(color => color.name)).toEqual(['Brand', 'Semantic']);
+    });
+  });
+
+  describe('findNameConflict', () => {
+    const colors = [createColorEntry('My Red', CRIMSON), createColorEntry('Accent', GREEN)];
+
+    it.each(['My Red', 'my red', 'my-red', ' My  Red '])('matches "%s" as exported', name => {
+      expect(findNameConflict(name, colors)).toBe(colors[0]);
+    });
+
+    it('ignores free names and the color being named', () => {
+      expect(findNameConflict('Red', colors)).toBeUndefined();
+      expect(findNameConflict('MY RED', colors, colors[0].id)).toBeUndefined();
     });
   });
 

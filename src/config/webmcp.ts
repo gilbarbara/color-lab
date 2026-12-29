@@ -122,7 +122,11 @@ const optionProperties = (keys: readonly WebMcpOptionKey[]): JsonSchema =>
 
 const COLOR_PROPERTIES = {
   group: nullable({ enum: objectKeys(COLOR_GROUPS) }),
-  name: { type: 'string' },
+  name: {
+    description:
+      'Must differ from the other colors once exported: "My Red" and "my-red" count as the same.',
+    type: 'string',
+  },
   overrides: {
     ...nullable({
       additionalProperties: false,

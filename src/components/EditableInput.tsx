@@ -9,9 +9,13 @@ import {
 import { useSetState } from '@gilbarbara/hooks';
 import { Input, type InputProps, Spinner } from '@heroui/react';
 
+import Tooltip from '~/components/Tooltip';
+
 interface EditableInputProps extends Omit<InputProps, 'value' | 'onChange' | 'color'> {
   onCommit: (value: string, action: CommitAction) => void | Promise<unknown>;
   spinnerThreshold?: number;
+  /** Returns why a changed value can't be committed. Enter keeps editing, blur reverts. */
+  validate?: (value: string) => string | undefined;
   value: string;
 }
 
@@ -35,6 +39,7 @@ export default function EditableInput(props: EditableInputProps) {
     onFocus,
     onKeyDown,
     spinnerThreshold = DEFAULT_SPINNER_THRESHOLD,
+    validate,
     value,
     ...rest
   } = props;
@@ -57,6 +62,9 @@ export default function EditableInput(props: EditableInputProps) {
       }
     };
   }, []);
+
+  const isChanged = draft !== value;
+  const error = isEditing && !isPending && isChanged ? validate?.(draft) : undefined;
 
   const trackPending = (result: void | Promise<unknown>) => {
     if (!(result instanceof Promise)) {
@@ -93,7 +101,11 @@ export default function EditableInput(props: EditableInputProps) {
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === 'Enter') {
-      if (draft !== value) {
+      if (isChanged && validate?.(draft)) {
+        return;
+      }
+
+      if (isChanged) {
         committingRef.current = true;
         trackPending(onCommit(draft, 'enter'));
       }
@@ -113,7 +125,7 @@ export default function EditableInput(props: EditableInputProps) {
     } else if (revertedRef.current) {
       revertedRef.current = false;
       setState({ isEditing: false });
-    } else if (draft !== value) {
+    } else if (isChanged && !validate?.(draft)) {
       trackPending(onCommit(draft, 'blur'));
     } else {
       setState({ isEditing: false });
@@ -126,16 +138,19 @@ export default function EditableInput(props: EditableInputProps) {
     endContent ?? (showSpinner ? <Spinner size="sm" /> : undefined);
 
   return (
-    <Input
-      {...rest}
-      color={(isEditing || isPending) && draft !== value ? 'warning' : undefined}
-      endContent={resolvedEndContent}
-      isDisabled={isDisabled || isPending}
-      onBlur={handleBlur}
-      onChange={handleChange}
-      onFocus={handleFocus}
-      onKeyDown={handleKeyDown}
-      value={isEditing || isPending ? draft : value}
-    />
+    <Tooltip color="danger" content={error} isOpen={!!error} placement="top-start">
+      <Input
+        {...rest}
+        color={(isEditing || isPending) && isChanged ? 'warning' : undefined}
+        endContent={resolvedEndContent}
+        isDisabled={isDisabled || isPending}
+        isInvalid={!!error}
+        onBlur={handleBlur}
+        onChange={handleChange}
+        onFocus={handleFocus}
+        onKeyDown={handleKeyDown}
+        value={isEditing || isPending ? draft : value}
+      />
+    </Tooltip>
   );
 }

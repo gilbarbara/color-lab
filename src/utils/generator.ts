@@ -43,7 +43,12 @@ export function addColor(state: GeneratorState, value: OklchString, name?: strin
     return state;
   }
 
-  const colorName = name ?? getDefaultColorName(state.colors.length);
+  const colorName =
+    name ??
+    getFreeColorName(
+      state.colors.length,
+      state.colors.map(color => color.name),
+    );
   const newColor: ColorEntry = { id: uuid(), name: colorName, value };
 
   return {
@@ -106,6 +111,19 @@ export function filterColorsByGroups(colors: ColorEntry[], groups: ColorGroup[])
   const selected = new Set(groups);
 
   return colors.filter(color => color.group !== undefined && selected.has(color.group));
+}
+
+/**
+ * The color whose exported variables `name` would override, leaving out the color being named.
+ */
+export function findNameConflict(
+  name: string,
+  colors: ColorEntry[],
+  id?: string,
+): ColorEntry | undefined {
+  const normalized = normalizeColorName(name);
+
+  return colors.find(color => color.id !== id && normalizeColorName(color.name) === normalized);
 }
 
 /**
@@ -211,6 +229,20 @@ export function getEffectiveOptions(
   );
 
   return options;
+}
+
+/**
+ * The default name for a position, or the first default that is free. Exports build variable names
+ * from color names, so a repeated one would make a scale override another.
+ */
+export function getFreeColorName(index: number, names: string[]): string {
+  const used = new Set(names.map(normalizeColorName));
+  const candidates = [index, ...Array.from({ length: used.size + 1 }, (_, index_) => index_)];
+
+  return getDefaultColorName(
+    candidates.find(candidate => !used.has(normalizeColorName(getDefaultColorName(candidate)))) ??
+      index,
+  );
 }
 
 /**

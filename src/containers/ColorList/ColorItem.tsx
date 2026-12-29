@@ -12,6 +12,8 @@ import { useGeneratorStoreApi } from '~/hooks/useGeneratorStore';
 import useRafCallback from '~/hooks/useRafCallback';
 import { trackEvent } from '~/utils/analytics';
 import { getChromaAsPercentage, getRandomColor, toOklch } from '~/utils/color';
+import { normalizeColorName } from '~/utils/export';
+import { findNameConflict } from '~/utils/generator';
 
 import Button from '~/components/Button';
 import Collapse from '~/components/Collapse';
@@ -127,8 +129,26 @@ function ColorItem(props: ColorItemProps) {
   };
 
   const handleCommitName = (value: string) => {
-    updateColor(colorEntry.id, { name: value });
-    trackEvent('color:rename', { name: value });
+    const name = value.trim();
+
+    updateColor(colorEntry.id, { name });
+    trackEvent('color:rename', { name });
+  };
+
+  const validateName = (value: string) => {
+    // The URL can't hold an unnamed color: it would be gone on reload.
+    if (!value.trim()) {
+      return "Name can't be empty";
+    }
+
+    // A palette from an older URL can already have repeated names. Recasing one adds no conflict.
+    if (normalizeColorName(value) === normalizeColorName(colorEntry.name)) {
+      return undefined;
+    }
+
+    const conflict = findNameConflict(value, storeApi.getState().colors, colorEntry.id);
+
+    return conflict && `"${conflict.name}" is already taken`;
   };
 
   const handleClickMode = (value: ColorMode) => {
@@ -245,6 +265,7 @@ function ColorItem(props: ColorItemProps) {
                   name={`color-name-${index}`}
                   onCommit={handleCommitName}
                   size="sm"
+                  validate={validateName}
                   value={colorEntry.name}
                   variant="underlined"
                 />
