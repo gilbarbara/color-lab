@@ -1,4 +1,4 @@
-import { objectEntries } from '@gilbarbara/helpers';
+import { objectEntries, removeAccents } from '@gilbarbara/helpers';
 import { convertCSS, parseCSS } from 'colorizr';
 
 import { formatOklch } from '~/utils/color';
@@ -341,13 +341,14 @@ export function getAvailableColorFormats(formatType: ExportFormatType): ExportCo
 
 /**
  * Normalize a color name for use in CSS variables/SCSS.
- * Lowercases, collapses whitespace to hyphens, preserves Unicode letters and
- * digits, strips characters that would break CSS parsing, and collapses runs of
- * hyphens (left by stripped chars) into one. Falls back to 'color' when no
- * usable characters remain.
+ * Lowercases, removes accents (Tailwind ignores utilities with non-ASCII names),
+ * collapses whitespace to hyphens, preserves letters and digits of other scripts,
+ * strips characters that would break CSS parsing, and collapses runs of hyphens
+ * (left by stripped chars) into one. Falls back to 'color' when no usable
+ * characters remain.
  */
 export function normalizeColorName(name: string): string {
-  const cleaned = name
+  const cleaned = removeAccents(name)
     .toLowerCase()
     .replace(/\s+/g, '-')
     .replace(/[^\p{L}\p{N}_-]+/gu, '')
