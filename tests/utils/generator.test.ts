@@ -581,9 +581,12 @@ describe('utils/generator', () => {
   describe('findNameConflict', () => {
     const colors = [createColorEntry('My Red', CRIMSON), createColorEntry('Accent', GREEN)];
 
-    it.each(['My Red', 'my red', 'my-red', ' My  Red '])('matches "%s" as exported', name => {
-      expect(findNameConflict(name, colors)).toBe(colors[0]);
-    });
+    it.each(['My Red', 'my red', 'my-red', ' My  Red ', 'My Réd'])(
+      'matches "%s" as exported',
+      name => {
+        expect(findNameConflict(name, colors)).toBe(colors[0]);
+      },
+    );
 
     it('ignores free names and the color being named', () => {
       expect(findNameConflict('Red', colors)).toBeUndefined();

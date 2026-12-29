@@ -112,10 +112,17 @@ describe('utils/export', () => {
   });
 
   describe('normalizeColorName (via generateCSS)', () => {
-    it('preserves Unicode letters (accents)', () => {
-      const result = generateCSS('Açaí', PLUM_SCALE, 'hex');
+    it.each([
+      ['Açaí', 'acai'],
+      ['COMMÉ', 'comme'],
+      ['Comme\u0301', 'comme'],
+      ['Søren', 'soren'],
+    ])('removes the accents from "%s"', (name, expected) => {
+      expect(generateCSS(name, PLUM_SCALE, 'hex')).toContain(`--color-${expected}-50:`);
+    });
 
-      expect(result).toContain('--color-açaí-');
+    it('preserves the letters of other scripts', () => {
+      expect(generateCSS('日本', PLUM_SCALE, 'hex')).toContain('--color-日本-50:');
     });
 
     it('strips CSS-dangerous characters from variable names', () => {
