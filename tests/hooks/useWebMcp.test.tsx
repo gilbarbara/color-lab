@@ -212,6 +212,43 @@ describe('hooks/useWebMcp', () => {
     });
   });
 
+  describe('locked colors', () => {
+    it('refuses to edit or remove one until it is unlocked', async () => {
+      renderHook(() => useWebMcp());
+
+      const palette = await call('get_palette');
+      const { id } = palette.colors[0];
+      const error = expect.stringContaining('"Primary" is locked');
+
+      await expect(call('update_color', { id, locked: true })).resolves.toMatchObject({ ok: true });
+      await expect(call('update_color', { id, value: 'gray' })).resolves.toEqual({
+        error,
+        ok: false,
+      });
+      await expect(call('remove_color', { id })).resolves.toEqual({ error, ok: false });
+      expect(colors()[0]).toMatchObject({ isLocked: true, value: CRIMSON });
+
+      await call('update_color', { id, locked: false });
+      await expect(call('remove_color', { id })).resolves.toMatchObject({ ok: true });
+      expect(colors()).toHaveLength(1);
+    });
+
+    it('refuses to lift a lock set after the last read', async () => {
+      renderHook(() => useWebMcp());
+
+      const palette = await call('get_palette');
+      const { id } = palette.colors[0];
+
+      act(() => getGeneratorStore().getState().updateColor(id, { isLocked: true }));
+
+      await expect(call('update_color', { id, locked: false })).resolves.toMatchObject({
+        error: expect.stringContaining('changed since you last read it'),
+        ok: false,
+      });
+      expect(colors()[0].isLocked).toBe(true);
+    });
+  });
+
   describe('stale palettes', () => {
     it('refuses an id that was never returned', async () => {
       renderHook(() => useWebMcp());

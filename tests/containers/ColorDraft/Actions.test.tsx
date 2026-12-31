@@ -79,6 +79,21 @@ describe('DraftActions', () => {
       expect(replace).toBeEnabled();
     });
 
+    it('disables only Replace when the original is locked', () => {
+      const original = createTestPalette(1).colors[0];
+
+      getGeneratorStore().setState({ colors: [{ ...original, isLocked: true }] });
+
+      const { createDraft, updateColor } = getGeneratorStore().getState();
+
+      updateColor(createDraft(original.id)!, { value: BLUE });
+      render(<DraftActions original={{ ...original, isLocked: true }} source="scale" />);
+
+      expect(screen.getByRole('button', { name: /^Replace/ })).toBeDisabled();
+      expect(screen.getByRole('button', { name: /^Add/ })).toBeEnabled();
+      expect(screen.getByRole('button', { name: /^Discard/ })).toBeEnabled();
+    });
+
     it('disables only Add at MAX_COLORS', () => {
       setup({ count: MAX_COLORS });
 

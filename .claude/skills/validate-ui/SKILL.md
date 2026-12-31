@@ -100,6 +100,7 @@ Don't eyeball screenshots. Screenshots are for showing the human.
 | `v`       | variant             |     | `f`       | lightness curve           |
 | `c`       | chroma curve        |     | `h`       | hue shift                 |
 | `n` / `x` | min / max lightness |     | `g`       | group: `b`/`n`/`s`/`d`    |
+| `l`       | locked color (`1`)  |     |           |                           |
 
 Defaults are dropped from the URL entirely — so "reset" is asserted as _the param disappearing_, not as it returning to a value.
 
@@ -238,7 +239,7 @@ EOF
 
 Facts you cannot derive by looking — the rest is caught by the loop.
 
-- **A color's _editing_ controls only exist while it's active** — sliders, `Adjust <Name>`, `Color group`, `Random color`, `View Live Preview` live in a Collapse gated on `isActive`. Click `Select <Name>`, confirm `aria-current="true"`, _then_ look. The name input, color picker, color-value input and **Remove button are always rendered** — Remove is merely `disabled` when inactive, so its presence proves nothing.
+- **A color's _editing_ controls only exist while it's active** — sliders, `Adjust <Name>`, `Color group`, `Random color`, `View Live Preview` live in a Collapse gated on `isActive`. Click `Select <Name>`, confirm `aria-current="true"`, _then_ look. The name input, color picker, color-value input and **Lock and Remove buttons are always rendered** — both are merely `disabled` when inactive, so their presence proves nothing. Remove is also `disabled` on a locked color.
 - **`aria-current` is on the `ColorItem` wrapper**, not the `Select <Name>` button (whose own `aria-current` is `null`).
 - **Remove color** is click-again-to-confirm, and the **one exception** to the rule above: send both clicks with no snapshot between them, because a re-render disarms the confirm. The exception buys you nothing if you skip the checks around it — _before_, the color must be active and the button must **not** be `[disabled]` (a disabled Remove takes both clicks, prints `✓ Done` twice, and removes nothing); _after_, assert the segment is gone from the URL.
 - **Delete palette** is a Popconfirm — `Remove Palette (<name>)`, then `Confirm`.
@@ -280,7 +281,7 @@ Read the one file that matches. Each has: the seed URL, the flow as a step→dri
 
 | Say | Area | Covers |
 | --- | --- | --- |
-| "validate colors" | `references/colors.md` | add, select, rename, edit, randomize, color mode, reorder, remove, undo/redo |
+| "validate colors" | `references/colors.md` | add, select, rename, edit, randomize, color mode, reorder, remove, lock, undo/redo |
 | "validate scale" | `references/scale.md` | presets, curves, palette options, steps, variant, lock, per-color overrides |
 | "validate palette" | `references/palette.md` | rename, views (List/Grid/Preview), gamut, sidebar, swatch copy, Share |
 | "validate groups" | `references/groups.md` | assign groups, filter chips, filter retirement |

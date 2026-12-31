@@ -1272,6 +1272,27 @@ exports[`Panel > Render > renders correctly with panel closed 1`] = `
                   </div>
                 </div>
                 <button
+                  aria-label="Lock Primary"
+                  aria-pressed="false"
+                  class="z-0 group relative inline-flex items-center justify-center box-border appearance-none select-none whitespace-nowrap font-normal subpixel-antialiased overflow-hidden tap-highlight-transparent transform-gpu data-[pressed=true]:scale-[0.97] cursor-pointer outline-solid outline-transparent data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-focus data-[focus-visible=true]:outline-offset-2 !gap-0 transition-transform-colors-opacity motion-reduce:transition-none bg-transparent text-default-foreground data-[hover=true]:bg-default/40 h-6 text-tiny gap-1 rounded-small px-0 min-w-6 w-6"
+                  data-react-aria-pressable="true"
+                  tabindex="0"
+                  type="button"
+                >
+                  <svg
+                    class="text-base"
+                    fill="currentColor"
+                    height="1em"
+                    viewBox="0 0 256 256"
+                    width="1em"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M208,80H96V56a32,32,0,0,1,32-32c15.37,0,29.2,11,32.16,25.59a8,8,0,0,0,15.68-3.18C171.32,24.15,151.2,8,128,8A48.05,48.05,0,0,0,80,56V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80Zm0,128H48V96H208V208Zm-68-56a12,12,0,1,1-12-12A12,12,0,0,1,140,152Z"
+                    />
+                  </svg>
+                </button>
+                <button
                   aria-label="Remove Primary color"
                   class="z-0 group relative inline-flex items-center justify-center box-border appearance-none select-none whitespace-nowrap font-normal subpixel-antialiased overflow-hidden tap-highlight-transparent transform-gpu data-[pressed=true]:scale-[0.97] cursor-pointer outline-solid outline-transparent data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-focus data-[focus-visible=true]:outline-offset-2 !gap-0 transition-transform-colors-opacity motion-reduce:transition-none bg-transparent text-default-foreground data-[hover=true]:bg-default/40 h-6 text-tiny gap-1 rounded-small px-0 min-w-6 w-6"
                   data-react-aria-pressable="true"
@@ -1320,7 +1341,7 @@ exports[`Panel > Render > renders correctly with panel closed 1`] = `
                         data-has-end-content="true"
                         data-slot="input"
                         data-type="text"
-                        id="react-aria-_r_2e_"
+                        id="react-aria-_r_2f_"
                         tabindex="0"
                         title=""
                         type="text"
@@ -1613,7 +1634,7 @@ exports[`Panel > Render > renders correctly with panel closed 1`] = `
                         class="group relative inline-flex items-center justify-center box-border appearance-none select-none whitespace-nowrap font-normal overflow-hidden tap-highlight-transparent transform-gpu data-[pressed=true]:scale-[0.97] cursor-pointer outline-solid outline-transparent data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-focus data-[focus-visible=true]:outline-offset-2 !gap-0 transition-transform-colors-opacity motion-reduce:transition-none bg-transparent text-default-foreground data-[hover=true]:bg-default/40 h-8 text-small gap-2 rounded-medium px-0 min-w-8 w-8 z-10 aria-expanded:scale-[0.97] aria-expanded:opacity-70 subpixel-antialiased max-xs:button-menu-square"
                         data-react-aria-pressable="true"
                         data-slot="trigger"
-                        id="react-aria-_r_2q_"
+                        id="react-aria-_r_2r_"
                         tabindex="0"
                         type="button"
                       >
@@ -1647,7 +1668,7 @@ exports[`Panel > Render > renders correctly with panel closed 1`] = `
                       class="group relative inline-flex items-center justify-center box-border appearance-none select-none whitespace-nowrap font-normal overflow-hidden tap-highlight-transparent transform-gpu data-[pressed=true]:scale-[0.97] cursor-pointer outline-solid outline-transparent data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-focus data-[focus-visible=true]:outline-offset-2 [&>svg]:max-w-[theme(spacing.8)] transition-transform-colors-opacity motion-reduce:transition-none bg-default/40 text-default-700 data-[hover=true]:opacity-hover px-2 min-w-16 h-8 text-small gap-2 rounded-medium z-10 aria-expanded:scale-[0.97] aria-expanded:opacity-70 subpixel-antialiased"
                       data-react-aria-pressable="true"
                       data-slot="trigger"
-                      id="react-aria-_r_2v_"
+                      id="react-aria-_r_30_"
                       tabindex="0"
                       type="button"
                     >
@@ -1728,7 +1749,7 @@ exports[`Panel > Render > renders correctly with panel closed 1`] = `
                           data-filled="true"
                           data-filled-within="true"
                           data-slot="input"
-                          id="react-aria-_r_38_"
+                          id="react-aria-_r_39_"
                           name="color-name-1"
                           tabindex="0"
                           title=""
@@ -1739,6 +1760,28 @@ exports[`Panel > Render > renders correctly with panel closed 1`] = `
                     </div>
                   </div>
                 </div>
+                <button
+                  aria-label="Lock Secondary"
+                  aria-pressed="false"
+                  class="z-0 group relative inline-flex items-center justify-center box-border appearance-none select-none whitespace-nowrap font-normal subpixel-antialiased overflow-hidden tap-highlight-transparent transform-gpu data-[pressed=true]:scale-[0.97] cursor-pointer outline-solid outline-transparent data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-focus data-[focus-visible=true]:outline-offset-2 opacity-disabled pointer-events-none !gap-0 transition-transform-colors-opacity motion-reduce:transition-none bg-transparent text-default-foreground data-[hover=true]:bg-default/40 h-6 text-tiny gap-1 rounded-small px-0 min-w-6 w-6"
+                  data-disabled="true"
+                  data-react-aria-pressable="true"
+                  disabled=""
+                  type="button"
+                >
+                  <svg
+                    class="text-base"
+                    fill="currentColor"
+                    height="1em"
+                    viewBox="0 0 256 256"
+                    width="1em"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M208,80H96V56a32,32,0,0,1,32-32c15.37,0,29.2,11,32.16,25.59a8,8,0,0,0,15.68-3.18C171.32,24.15,151.2,8,128,8A48.05,48.05,0,0,0,80,56V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80Zm0,128H48V96H208V208Zm-68-56a12,12,0,1,1-12-12A12,12,0,0,1,140,152Z"
+                    />
+                  </svg>
+                </button>
                 <button
                   aria-label="Remove Secondary color"
                   class="z-0 group relative inline-flex items-center justify-center box-border appearance-none select-none whitespace-nowrap font-normal subpixel-antialiased overflow-hidden tap-highlight-transparent transform-gpu data-[pressed=true]:scale-[0.97] cursor-pointer outline-solid outline-transparent data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-focus data-[focus-visible=true]:outline-offset-2 opacity-disabled pointer-events-none !gap-0 transition-transform-colors-opacity motion-reduce:transition-none bg-transparent text-default-foreground data-[hover=true]:bg-default/40 h-6 text-tiny gap-1 rounded-small px-0 min-w-6 w-6"
@@ -1789,7 +1832,7 @@ exports[`Panel > Render > renders correctly with panel closed 1`] = `
                         data-has-end-content="true"
                         data-slot="input"
                         data-type="text"
-                        id="react-aria-_r_3e_"
+                        id="react-aria-_r_3g_"
                         tabindex="0"
                         title=""
                         type="text"
@@ -2085,7 +2128,7 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
             class="group relative inline-flex items-center justify-center box-border appearance-none select-none whitespace-nowrap font-normal overflow-hidden tap-highlight-transparent transform-gpu data-[pressed=true]:scale-[0.97] cursor-pointer outline-solid outline-transparent data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-focus data-[focus-visible=true]:outline-offset-2 [&>svg]:max-w-[theme(spacing.8)] transition-transform-colors-opacity motion-reduce:transition-none bg-default/40 text-default-700 data-[hover=true]:opacity-hover px-2 min-w-16 h-8 text-small gap-2 rounded-medium z-10 aria-expanded:scale-[0.97] aria-expanded:opacity-70 subpixel-antialiased"
             data-react-aria-pressable="true"
             data-slot="trigger"
-            id="react-aria-_r_3s_"
+            id="react-aria-_r_3u_"
             tabindex="0"
             type="button"
           >
@@ -2140,12 +2183,12 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                 class="flex flex-col gap-6"
               >
                 <div
-                  aria-labelledby="react-aria-_r_40_"
+                  aria-labelledby="react-aria-_r_42_"
                   class="flex flex-col w-full gap-1"
                   data-hover="false"
                   data-orientation="horizontal"
                   data-slot="base"
-                  id="react-aria-_r_3v_"
+                  id="react-aria-_r_41_"
                   role="group"
                 >
                   <div
@@ -2155,7 +2198,7 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                     <label
                       class="flex gap-2 items-center"
                       data-slot="label"
-                      id="react-aria-_r_40_"
+                      id="react-aria-_r_42_"
                     >
                       <span
                         class="text-base/5"
@@ -2203,7 +2246,7 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                       aria-live="off"
                       class="flex gap-2 text-small"
                       data-slot="value"
-                      for="react-aria-_r_40_-0 react-aria-_r_40_-1"
+                      for="react-aria-_r_42_-0 react-aria-_r_42_-1"
                     >
                       <span
                         class="relative min-w-min inline-flex items-center justify-between box-border whitespace-nowrap px-1 text-tiny rounded-full bg-default text-default-foreground h-5 w-12 max-w-none text-center"
@@ -2278,10 +2321,10 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                           <input
                             aria-describedby=""
                             aria-details=""
-                            aria-labelledby="react-aria-_r_40_"
+                            aria-labelledby="react-aria-_r_42_"
                             aria-orientation="horizontal"
                             aria-valuetext="0.26"
-                            id="react-aria-_r_40_-0"
+                            id="react-aria-_r_42_-0"
                             max="0.97"
                             min="0"
                             name="lightness"
@@ -2307,10 +2350,10 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                           <input
                             aria-describedby=""
                             aria-details=""
-                            aria-labelledby="react-aria-_r_40_"
+                            aria-labelledby="react-aria-_r_42_"
                             aria-orientation="horizontal"
                             aria-valuetext="0.97"
-                            id="react-aria-_r_40_-1"
+                            id="react-aria-_r_42_-1"
                             max="1"
                             min="0.26"
                             name="lightness"
@@ -2325,7 +2368,7 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                   </div>
                 </div>
                 <div
-                  aria-labelledby="_r_4a_"
+                  aria-labelledby="_r_4c_"
                   class="flex flex-col gap-2"
                   role="group"
                 >
@@ -2337,7 +2380,7 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                     >
                       <span
                         class="text-base/5"
-                        id="_r_4a_"
+                        id="_r_4c_"
                       >
                         Lightness Curve
                       </span>
@@ -2387,9 +2430,9 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                         aria-label="Lightness curve mode"
                         aria-orientation="horizontal"
                         class="relative flex h-fit gap-2 items-center flex-nowrap scrollbar-hide bg-default-100 rounded-full p-0 overflow-visible"
-                        data-collection="react-aria-_r_4d_"
+                        data-collection="react-aria-_r_4f_"
                         data-slot="tabList"
-                        id="react-aria-_r_4e_"
+                        id="react-aria-_r_4g_"
                         role="tablist"
                       >
                         <span
@@ -2399,12 +2442,12 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                         <button
                           aria-selected="true"
                           class="z-0 w-full px-3 py-1 flex group relative justify-center items-center cursor-pointer transition-opacity tap-highlight-transparent data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-30 data-[hover-unselected=true]:opacity-disabled outline-solid outline-transparent data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-focus data-[focus-visible=true]:outline-offset-2 text-tiny rounded-full h-5"
-                          data-collection="react-aria-_r_4d_"
+                          data-collection="react-aria-_r_4f_"
                           data-key="scalar"
                           data-react-aria-pressable="true"
                           data-selected="true"
                           data-slot="tab"
-                          id="react-aria-_r_4e_-tab-scalar"
+                          id="react-aria-_r_4g_-tab-scalar"
                           role="tab"
                           tabindex="0"
                           type="button"
@@ -2419,11 +2462,11 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                         <button
                           aria-selected="false"
                           class="z-0 w-full px-3 py-1 flex group relative justify-center items-center cursor-pointer transition-opacity tap-highlight-transparent data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-30 data-[hover-unselected=true]:opacity-disabled outline-solid outline-transparent data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-focus data-[focus-visible=true]:outline-offset-2 text-tiny rounded-full h-5"
-                          data-collection="react-aria-_r_4d_"
+                          data-collection="react-aria-_r_4f_"
                           data-key="range"
                           data-react-aria-pressable="true"
                           data-slot="tab"
-                          id="react-aria-_r_4e_-tab-range"
+                          id="react-aria-_r_4g_-tab-range"
                           role="tab"
                           tabindex="-1"
                           type="button"
@@ -2440,12 +2483,12 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                   </div>
                   <div
                     aria-label="Lightness Curve"
-                    aria-labelledby="react-aria-_r_4k_ react-aria-_r_4l_"
+                    aria-labelledby="react-aria-_r_4m_ react-aria-_r_4n_"
                     class="flex flex-col w-full gap-1"
                     data-hover="false"
                     data-orientation="horizontal"
                     data-slot="base"
-                    id="react-aria-_r_4k_"
+                    id="react-aria-_r_4m_"
                     role="group"
                   >
                     <div
@@ -2455,7 +2498,7 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                       <label
                         class="flex gap-2 items-center"
                         data-slot="label"
-                        id="react-aria-_r_4l_"
+                        id="react-aria-_r_4n_"
                       >
                         <span
                           class="text-sm/5 text-foreground-500"
@@ -2467,7 +2510,7 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                         aria-live="off"
                         class="text-small"
                         data-slot="value"
-                        for="react-aria-_r_4l_-0"
+                        for="react-aria-_r_4n_-0"
                       >
                         <span
                           class="relative min-w-min inline-flex items-center justify-between box-border whitespace-nowrap px-1 text-tiny rounded-full bg-default text-default-foreground h-5 w-12 max-w-none text-center"
@@ -2533,10 +2576,10 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                             <input
                               aria-describedby=""
                               aria-details=""
-                              aria-labelledby="react-aria-_r_4l_"
+                              aria-labelledby="react-aria-_r_4n_"
                               aria-orientation="horizontal"
                               aria-valuetext="1.3"
-                              id="react-aria-_r_4l_-0"
+                              id="react-aria-_r_4n_-0"
                               max="5"
                               min="0.1"
                               name="lightnessCurve"
@@ -2552,7 +2595,7 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                   </div>
                 </div>
                 <div
-                  aria-labelledby="_r_4q_"
+                  aria-labelledby="_r_4s_"
                   class="flex flex-col gap-2"
                   role="group"
                 >
@@ -2564,7 +2607,7 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                     >
                       <span
                         class="text-base/5"
-                        id="_r_4q_"
+                        id="_r_4s_"
                       >
                         Chroma Curve
                       </span>
@@ -2614,9 +2657,9 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                         aria-label="Chroma curve mode"
                         aria-orientation="horizontal"
                         class="relative flex h-fit gap-2 items-center flex-nowrap scrollbar-hide bg-default-100 rounded-full p-0 overflow-visible"
-                        data-collection="react-aria-_r_4t_"
+                        data-collection="react-aria-_r_4v_"
                         data-slot="tabList"
-                        id="react-aria-_r_4u_"
+                        id="react-aria-_r_50_"
                         role="tablist"
                       >
                         <span
@@ -2626,12 +2669,12 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                         <button
                           aria-selected="true"
                           class="z-0 w-full px-3 py-1 flex group relative justify-center items-center cursor-pointer transition-opacity tap-highlight-transparent data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-30 data-[hover-unselected=true]:opacity-disabled outline-solid outline-transparent data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-focus data-[focus-visible=true]:outline-offset-2 text-tiny rounded-full h-5"
-                          data-collection="react-aria-_r_4t_"
+                          data-collection="react-aria-_r_4v_"
                           data-key="scalar"
                           data-react-aria-pressable="true"
                           data-selected="true"
                           data-slot="tab"
-                          id="react-aria-_r_4u_-tab-scalar"
+                          id="react-aria-_r_50_-tab-scalar"
                           role="tab"
                           tabindex="0"
                           type="button"
@@ -2646,11 +2689,11 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                         <button
                           aria-selected="false"
                           class="z-0 w-full px-3 py-1 flex group relative justify-center items-center cursor-pointer transition-opacity tap-highlight-transparent data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-30 data-[hover-unselected=true]:opacity-disabled outline-solid outline-transparent data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-focus data-[focus-visible=true]:outline-offset-2 text-tiny rounded-full h-5"
-                          data-collection="react-aria-_r_4t_"
+                          data-collection="react-aria-_r_4v_"
                           data-key="range"
                           data-react-aria-pressable="true"
                           data-slot="tab"
-                          id="react-aria-_r_4u_-tab-range"
+                          id="react-aria-_r_50_-tab-range"
                           role="tab"
                           tabindex="-1"
                           type="button"
@@ -2670,12 +2713,12 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                   >
                     <div
                       aria-label="Chroma Curve"
-                      aria-labelledby="react-aria-_r_54_ react-aria-_r_55_"
+                      aria-labelledby="react-aria-_r_56_ react-aria-_r_57_"
                       class="flex flex-col w-full gap-1"
                       data-hover="false"
                       data-orientation="horizontal"
                       data-slot="base"
-                      id="react-aria-_r_54_"
+                      id="react-aria-_r_56_"
                       role="group"
                     >
                       <div
@@ -2685,7 +2728,7 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                         <label
                           class="flex gap-2 items-center"
                           data-slot="label"
-                          id="react-aria-_r_55_"
+                          id="react-aria-_r_57_"
                         >
                           <span
                             class="text-sm/5 text-foreground-500"
@@ -2697,7 +2740,7 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                           aria-live="off"
                           class="text-small"
                           data-slot="value"
-                          for="react-aria-_r_55_-0"
+                          for="react-aria-_r_57_-0"
                         >
                           <span
                             class="relative min-w-min inline-flex items-center justify-between box-border whitespace-nowrap px-1 text-tiny rounded-full bg-default text-default-foreground h-5 w-12 max-w-none text-center"
@@ -2763,10 +2806,10 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                               <input
                                 aria-describedby=""
                                 aria-details=""
-                                aria-labelledby="react-aria-_r_55_"
+                                aria-labelledby="react-aria-_r_57_"
                                 aria-orientation="horizontal"
                                 aria-valuetext="0"
-                                id="react-aria-_r_55_-0"
+                                id="react-aria-_r_57_-0"
                                 max="1"
                                 min="0"
                                 name="chromaAmount"
@@ -2781,12 +2824,12 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                       </div>
                     </div>
                     <div
-                      aria-labelledby="react-aria-_r_5b_"
+                      aria-labelledby="react-aria-_r_5d_"
                       class="flex flex-col w-full gap-1 opacity-disabled"
                       data-hover="false"
                       data-orientation="horizontal"
                       data-slot="base"
-                      id="react-aria-_r_5a_"
+                      id="react-aria-_r_5c_"
                       role="group"
                     >
                       <div
@@ -2796,7 +2839,7 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                         <label
                           class="flex gap-2 items-center"
                           data-slot="label"
-                          id="react-aria-_r_5b_"
+                          id="react-aria-_r_5d_"
                         >
                           <span
                             class="text-sm/5 text-foreground-500"
@@ -2808,7 +2851,7 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                           aria-live="off"
                           class="text-small"
                           data-slot="value"
-                          for="react-aria-_r_5b_-0"
+                          for="react-aria-_r_5d_-0"
                         >
                           <span
                             class="relative min-w-min inline-flex items-center justify-between box-border whitespace-nowrap px-1 text-tiny rounded-full bg-default text-default-foreground h-5 w-12 max-w-none text-center"
@@ -2854,11 +2897,11 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                               <input
                                 aria-describedby=""
                                 aria-details=""
-                                aria-labelledby="react-aria-_r_5b_"
+                                aria-labelledby="react-aria-_r_5d_"
                                 aria-orientation="horizontal"
                                 aria-valuetext="0.5"
                                 disabled=""
-                                id="react-aria-_r_5b_-0"
+                                id="react-aria-_r_5d_-0"
                                 max="0.99"
                                 min="0.01"
                                 name="chromaPeak"
@@ -2875,7 +2918,7 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                   </div>
                 </div>
                 <div
-                  aria-labelledby="_r_5g_"
+                  aria-labelledby="_r_5i_"
                   class="flex flex-col gap-2"
                   role="group"
                 >
@@ -2887,7 +2930,7 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                     >
                       <span
                         class="text-base/5"
-                        id="_r_5g_"
+                        id="_r_5i_"
                       >
                         Hue Shift
                       </span>
@@ -2937,9 +2980,9 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                         aria-label="Hue shift mode"
                         aria-orientation="horizontal"
                         class="relative flex h-fit gap-2 items-center flex-nowrap scrollbar-hide bg-default-100 rounded-full p-0 overflow-visible"
-                        data-collection="react-aria-_r_5j_"
+                        data-collection="react-aria-_r_5l_"
                         data-slot="tabList"
-                        id="react-aria-_r_5k_"
+                        id="react-aria-_r_5m_"
                         role="tablist"
                       >
                         <span
@@ -2949,12 +2992,12 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                         <button
                           aria-selected="true"
                           class="z-0 w-full px-3 py-1 flex group relative justify-center items-center cursor-pointer transition-opacity tap-highlight-transparent data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-30 data-[hover-unselected=true]:opacity-disabled outline-solid outline-transparent data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-focus data-[focus-visible=true]:outline-offset-2 text-tiny rounded-full h-5"
-                          data-collection="react-aria-_r_5j_"
+                          data-collection="react-aria-_r_5l_"
                           data-key="scalar"
                           data-react-aria-pressable="true"
                           data-selected="true"
                           data-slot="tab"
-                          id="react-aria-_r_5k_-tab-scalar"
+                          id="react-aria-_r_5m_-tab-scalar"
                           role="tab"
                           tabindex="0"
                           type="button"
@@ -2969,11 +3012,11 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                         <button
                           aria-selected="false"
                           class="z-0 w-full px-3 py-1 flex group relative justify-center items-center cursor-pointer transition-opacity tap-highlight-transparent data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-30 data-[hover-unselected=true]:opacity-disabled outline-solid outline-transparent data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-focus data-[focus-visible=true]:outline-offset-2 text-tiny rounded-full h-5"
-                          data-collection="react-aria-_r_5j_"
+                          data-collection="react-aria-_r_5l_"
                           data-key="range"
                           data-react-aria-pressable="true"
                           data-slot="tab"
-                          id="react-aria-_r_5k_-tab-range"
+                          id="react-aria-_r_5m_-tab-range"
                           role="tab"
                           tabindex="-1"
                           type="button"
@@ -2990,12 +3033,12 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                   </div>
                   <div
                     aria-label="Hue Shift"
-                    aria-labelledby="react-aria-_r_5q_ react-aria-_r_5r_"
+                    aria-labelledby="react-aria-_r_5s_ react-aria-_r_5t_"
                     class="flex flex-col w-full gap-1"
                     data-hover="false"
                     data-orientation="horizontal"
                     data-slot="base"
-                    id="react-aria-_r_5q_"
+                    id="react-aria-_r_5s_"
                     role="group"
                   >
                     <div
@@ -3005,7 +3048,7 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                       <label
                         class="flex gap-2 items-center"
                         data-slot="label"
-                        id="react-aria-_r_5r_"
+                        id="react-aria-_r_5t_"
                       >
                         <span
                           class="text-sm/5 text-foreground-500"
@@ -3017,7 +3060,7 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                         aria-live="off"
                         class="text-small"
                         data-slot="value"
-                        for="react-aria-_r_5r_-0"
+                        for="react-aria-_r_5t_-0"
                       >
                         <span
                           class="relative min-w-min inline-flex items-center justify-between box-border whitespace-nowrap px-1 text-tiny rounded-full bg-default text-default-foreground h-5 w-12 max-w-none text-center"
@@ -3063,10 +3106,10 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                             <input
                               aria-describedby=""
                               aria-details=""
-                              aria-labelledby="react-aria-_r_5r_"
+                              aria-labelledby="react-aria-_r_5t_"
                               aria-orientation="horizontal"
                               aria-valuetext="0"
-                              id="react-aria-_r_5r_-0"
+                              id="react-aria-_r_5t_-0"
                               max="90"
                               min="-90"
                               name="hueShift"
@@ -3186,7 +3229,7 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                           data-filled="true"
                           data-filled-within="true"
                           data-slot="input"
-                          id="react-aria-_r_63_"
+                          id="react-aria-_r_65_"
                           name="color-name-0"
                           tabindex="0"
                           title=""
@@ -3197,6 +3240,27 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                     </div>
                   </div>
                 </div>
+                <button
+                  aria-label="Lock Primary"
+                  aria-pressed="false"
+                  class="z-0 group relative inline-flex items-center justify-center box-border appearance-none select-none whitespace-nowrap font-normal subpixel-antialiased overflow-hidden tap-highlight-transparent transform-gpu data-[pressed=true]:scale-[0.97] cursor-pointer outline-solid outline-transparent data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-focus data-[focus-visible=true]:outline-offset-2 !gap-0 transition-transform-colors-opacity motion-reduce:transition-none bg-transparent text-default-foreground data-[hover=true]:bg-default/40 h-6 text-tiny gap-1 rounded-small px-0 min-w-6 w-6"
+                  data-react-aria-pressable="true"
+                  tabindex="0"
+                  type="button"
+                >
+                  <svg
+                    class="text-base"
+                    fill="currentColor"
+                    height="1em"
+                    viewBox="0 0 256 256"
+                    width="1em"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M208,80H96V56a32,32,0,0,1,32-32c15.37,0,29.2,11,32.16,25.59a8,8,0,0,0,15.68-3.18C171.32,24.15,151.2,8,128,8A48.05,48.05,0,0,0,80,56V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80Zm0,128H48V96H208V208Zm-68-56a12,12,0,1,1-12-12A12,12,0,0,1,140,152Z"
+                    />
+                  </svg>
+                </button>
                 <button
                   aria-label="Remove Primary color"
                   class="z-0 group relative inline-flex items-center justify-center box-border appearance-none select-none whitespace-nowrap font-normal subpixel-antialiased overflow-hidden tap-highlight-transparent transform-gpu data-[pressed=true]:scale-[0.97] cursor-pointer outline-solid outline-transparent data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-focus data-[focus-visible=true]:outline-offset-2 !gap-0 transition-transform-colors-opacity motion-reduce:transition-none bg-transparent text-default-foreground data-[hover=true]:bg-default/40 h-6 text-tiny gap-1 rounded-small px-0 min-w-6 w-6"
@@ -3246,7 +3310,7 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                         data-has-end-content="true"
                         data-slot="input"
                         data-type="text"
-                        id="react-aria-_r_69_"
+                        id="react-aria-_r_6c_"
                         tabindex="0"
                         title=""
                         type="text"
@@ -3539,7 +3603,7 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                         class="group relative inline-flex items-center justify-center box-border appearance-none select-none whitespace-nowrap font-normal overflow-hidden tap-highlight-transparent transform-gpu data-[pressed=true]:scale-[0.97] cursor-pointer outline-solid outline-transparent data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-focus data-[focus-visible=true]:outline-offset-2 !gap-0 transition-transform-colors-opacity motion-reduce:transition-none bg-transparent text-default-foreground data-[hover=true]:bg-default/40 h-8 text-small gap-2 rounded-medium px-0 min-w-8 w-8 z-10 aria-expanded:scale-[0.97] aria-expanded:opacity-70 subpixel-antialiased max-xs:button-menu-square"
                         data-react-aria-pressable="true"
                         data-slot="trigger"
-                        id="react-aria-_r_6l_"
+                        id="react-aria-_r_6o_"
                         tabindex="0"
                         type="button"
                       >
@@ -3573,7 +3637,7 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                       class="group relative inline-flex items-center justify-center box-border appearance-none select-none whitespace-nowrap font-normal overflow-hidden tap-highlight-transparent transform-gpu data-[pressed=true]:scale-[0.97] cursor-pointer outline-solid outline-transparent data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-focus data-[focus-visible=true]:outline-offset-2 [&>svg]:max-w-[theme(spacing.8)] transition-transform-colors-opacity motion-reduce:transition-none bg-default/40 text-default-700 data-[hover=true]:opacity-hover px-2 min-w-16 h-8 text-small gap-2 rounded-medium z-10 aria-expanded:scale-[0.97] aria-expanded:opacity-70 subpixel-antialiased"
                       data-react-aria-pressable="true"
                       data-slot="trigger"
-                      id="react-aria-_r_6q_"
+                      id="react-aria-_r_6t_"
                       tabindex="0"
                       type="button"
                     >
@@ -3654,7 +3718,7 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                           data-filled="true"
                           data-filled-within="true"
                           data-slot="input"
-                          id="react-aria-_r_73_"
+                          id="react-aria-_r_76_"
                           name="color-name-1"
                           tabindex="0"
                           title=""
@@ -3665,6 +3729,28 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                     </div>
                   </div>
                 </div>
+                <button
+                  aria-label="Lock Secondary"
+                  aria-pressed="false"
+                  class="z-0 group relative inline-flex items-center justify-center box-border appearance-none select-none whitespace-nowrap font-normal subpixel-antialiased overflow-hidden tap-highlight-transparent transform-gpu data-[pressed=true]:scale-[0.97] cursor-pointer outline-solid outline-transparent data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-focus data-[focus-visible=true]:outline-offset-2 opacity-disabled pointer-events-none !gap-0 transition-transform-colors-opacity motion-reduce:transition-none bg-transparent text-default-foreground data-[hover=true]:bg-default/40 h-6 text-tiny gap-1 rounded-small px-0 min-w-6 w-6"
+                  data-disabled="true"
+                  data-react-aria-pressable="true"
+                  disabled=""
+                  type="button"
+                >
+                  <svg
+                    class="text-base"
+                    fill="currentColor"
+                    height="1em"
+                    viewBox="0 0 256 256"
+                    width="1em"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M208,80H96V56a32,32,0,0,1,32-32c15.37,0,29.2,11,32.16,25.59a8,8,0,0,0,15.68-3.18C171.32,24.15,151.2,8,128,8A48.05,48.05,0,0,0,80,56V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80Zm0,128H48V96H208V208Zm-68-56a12,12,0,1,1-12-12A12,12,0,0,1,140,152Z"
+                    />
+                  </svg>
+                </button>
                 <button
                   aria-label="Remove Secondary color"
                   class="z-0 group relative inline-flex items-center justify-center box-border appearance-none select-none whitespace-nowrap font-normal subpixel-antialiased overflow-hidden tap-highlight-transparent transform-gpu data-[pressed=true]:scale-[0.97] cursor-pointer outline-solid outline-transparent data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-focus data-[focus-visible=true]:outline-offset-2 opacity-disabled pointer-events-none !gap-0 transition-transform-colors-opacity motion-reduce:transition-none bg-transparent text-default-foreground data-[hover=true]:bg-default/40 h-6 text-tiny gap-1 rounded-small px-0 min-w-6 w-6"
@@ -3715,7 +3801,7 @@ exports[`Panel > Render > renders correctly with panel open 1`] = `
                         data-has-end-content="true"
                         data-slot="input"
                         data-type="text"
-                        id="react-aria-_r_79_"
+                        id="react-aria-_r_7d_"
                         tabindex="0"
                         title=""
                         type="text"

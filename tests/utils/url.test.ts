@@ -781,6 +781,33 @@ describe('utils/url', () => {
     expect(color.overrides).toBeUndefined();
   });
 
+  describe('locked color (l:1)', () => {
+    it.each([
+      ['l:1', true],
+      ['x:0.95,g:b,l:1', true],
+      ['l:0', undefined],
+      ['l:x', undefined],
+      ['k:500', undefined],
+    ])('parses "%s" as %s', (chunk, isLocked) => {
+      const [color] = parsePaletteFromUrl(`/p/Primary-FF0044-${chunk}`)!.state.colors;
+
+      expect(color.isLocked).toBe(isLocked);
+      expect(color.overrides ?? {}).not.toHaveProperty('isLocked');
+    });
+
+    it('does not create an empty overrides object', () => {
+      const [color] = parsePaletteFromUrl('/p/Primary-FF0044-l:1')!.state.colors;
+
+      expect(color.overrides).toBeUndefined();
+    });
+
+    it.each(['-l:1', '-x:0.95,g:b,l:1'])('round-trips "%s"', chunk => {
+      const url = `/p/Primary-${urlFor(hex)}${chunk}`;
+
+      expect(serializePaletteToUrl(parsePaletteFromUrl(url)!.state)).toBe(url);
+    });
+  });
+
   describe('decoratePaletteUrl', () => {
     describe('id', () => {
       it('adds ID to URL without query params', () => {

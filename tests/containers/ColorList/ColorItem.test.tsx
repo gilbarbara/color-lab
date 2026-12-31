@@ -287,6 +287,75 @@ describe('ColorItem', () => {
       expect(removeButton).toBeDisabled();
     });
 
+    it('locks and unlocks the color', () => {
+      const { props, rerender } = renderActive();
+      const button = screen.getByRole('button', { name: 'Lock Primary' });
+
+      expect(button).toHaveAttribute('aria-pressed', 'false');
+
+      fireEvent.click(button);
+
+      const [locked] = getGeneratorStore().getState().colors;
+
+      expect(locked.isLocked).toBe(true);
+      expect(trackEvent).toHaveBeenCalledWith('color:protect', { enabled: true });
+
+      rerender(<ColorItem {...props} colorEntry={locked} />);
+      expect(button).toHaveAttribute('aria-pressed', 'true');
+
+      fireEvent.click(button);
+
+      expect(getGeneratorStore().getState().colors[0].isLocked).toBeUndefined();
+      expect(trackEvent).toHaveBeenCalledWith('color:protect', { enabled: false });
+    });
+
+    it('disables what edits a locked color, and keeps the rest', () => {
+      const colorEntry = { ...createColorEntry('Primary', CRIMSON), isLocked: true };
+
+      renderActive({ colorEntry });
+
+      for (const name of [/^remove primary/i, /^adjust primary/i, /^random color/i]) {
+        expect(screen.getByRole('button', { name })).toBeDisabled();
+      }
+
+      expect(screen.getByLabelText(/color value/i)).toHaveAttribute('readonly');
+
+      const sliders = screen.getAllByRole('slider');
+
+      expect(sliders).toHaveLength(3);
+      sliders.forEach(slider => expect(slider).toHaveAttribute('aria-disabled', 'true'));
+
+      fireEvent.click(screen.getByRole('button', { name: 'Color picker for Primary' }));
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+      expect(trackEvent).not.toHaveBeenCalledWith('color:picker');
+
+      for (const name of [/^lock primary/i, /^color group/i, /^color mode/i, /live preview/i]) {
+        expect(screen.getByRole('button', { name })).toBeEnabled();
+      }
+
+      expect(screen.getByDisplayValue('Primary')).toBeEnabled();
+    });
+
+    it('keeps the picker closed on unlock when the lock arrived while it was open', () => {
+      const { props, rerender } = renderActive();
+      const picker = screen.getByLabelText('Color picker for Primary');
+
+      fireEvent.click(picker);
+      expect(picker).toHaveAttribute('aria-expanded', 'true');
+
+      rerender(<ColorItem {...props} colorEntry={{ ...props.colorEntry, isLocked: true }} />);
+      expect(picker).toHaveAttribute('aria-expanded', 'false');
+
+      rerender(<ColorItem {...props} />);
+      expect(picker).toHaveAttribute('aria-expanded', 'false');
+    });
+
+    it('has no lock on a draft', () => {
+      renderActive({ original: createColorEntry('Primary', CRIMSON) });
+
+      expect(screen.queryByRole('button', { name: /^lock/i })).not.toBeInTheDocument();
+    });
+
     it('opens adjustments on toggle click and tracks the event', () => {
       renderActive();
 

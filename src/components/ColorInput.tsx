@@ -10,6 +10,7 @@ import CopyCode from '~/components/CopyCode';
 
 interface ColorInputProps {
   color: string;
+  isReadOnly?: boolean;
   mode: ColorMode;
   name: string;
   onChange: (value: string) => void;
@@ -43,7 +44,7 @@ function parseColorInput(value: string): string | null {
 }
 
 export default function ColorInput(props: ColorInputProps) {
-  const { color, mode, name, onChange } = props;
+  const { color, isReadOnly = false, mode, name, onChange } = props;
   const [{ editInput, isEditingInput, isSettled }, setState] = useSetState<ColorInputState>({
     editInput: '',
     isEditingInput: false,
@@ -94,6 +95,7 @@ export default function ColorInput(props: ColorInputProps) {
         />
       }
       isInvalid={isInvalid}
+      isReadOnly={isReadOnly}
       onBlur={handleBlur}
       onFocus={handleFocus}
       onValueChange={handleChange}

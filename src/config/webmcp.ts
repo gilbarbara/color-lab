@@ -46,7 +46,7 @@ export const WEBMCP_OPTION_RULES = {
 
 export type WebMcpOptionKey = keyof typeof WEBMCP_OPTION_RULES;
 
-export const WEBMCP_COLOR_FIELDS = ['group', 'name', 'overrides', 'value'];
+export const WEBMCP_COLOR_FIELDS = ['group', 'locked', 'name', 'overrides', 'value'];
 export const WEBMCP_CURVE_KEYS: string[] = ['chromaCurve', 'hueShift', 'lightnessCurve'];
 export const WEBMCP_OPTION_KEYS = objectKeys(WEBMCP_OPTION_RULES);
 export const WEBMCP_PALETTE_FIELDS = ['colors', 'name', 'options', 'preset'];
@@ -122,6 +122,11 @@ const optionProperties = (keys: readonly WebMcpOptionKey[]): JsonSchema =>
 
 const COLOR_PROPERTIES = {
   group: nullable({ enum: objectKeys(COLOR_GROUPS) }),
+  locked: {
+    description:
+      "A locked color's value and overrides can't be edited, and it can't be removed. Send false to unlock it.",
+    type: 'boolean',
+  },
   name: {
     description:
       'Must differ from the other colors once exported: "My Red" and "my-red" count as the same.',
@@ -226,21 +231,22 @@ export const WEBMCP_TOOLS = {
   },
   get_palette: {
     description:
-      'Read the current palette: name, share URL, options, and each color with its id, value, group, overrides and generated scale. Each step has its OKLCH and hex value and its APCA contrast on white and black. Call it before editing existing colors.',
+      'Read the current palette: name, share URL, options, and each color with its id, value, group, overrides, locked state and generated scale. Each step has its OKLCH and hex value and its APCA contrast on white and black. Call it before editing existing colors.',
     inputSchema: objectSchema(),
     name: 'get_palette',
     outputSchema: PALETTE_OUTPUT,
     readOnly: true,
   },
   remove_color: {
-    description: 'Remove one color. The last color cannot be removed.',
+    description: 'Remove one color. The last color and locked ones cannot be removed.',
     inputSchema: objectSchema({ id: { type: 'string' } }, ['id']),
     name: 'remove_color',
     outputSchema: EDIT_OUTPUT,
     readOnly: false,
   },
   update_color: {
-    description: 'Edit one color. Omitted fields stay as they are; null clears one.',
+    description:
+      'Edit one color. Omitted fields stay as they are; null clears one. To change the value or overrides of a locked color, send locked: false too.',
     inputSchema: objectSchema({ id: { type: 'string' }, ...COLOR_PROPERTIES }, ['id']),
     name: 'update_color',
     outputSchema: EDIT_OUTPUT,
@@ -262,7 +268,7 @@ export const WEBMCP_TOOLS = {
       colors: {
         ...PALETTE_PROPERTIES.colors,
         description:
-          'The full list of colors, in order: any color left out is removed. Include an id to keep a color and the fields you omit; without an id it is a new color and needs a value.',
+          'The full list of colors, in order: any color left out is removed, which a locked one refuses. Include an id to keep a color and the fields you omit; without an id it is a new color and needs a value.',
         items: objectSchema({ id: { type: 'string' }, ...COLOR_PROPERTIES }),
       },
     }),

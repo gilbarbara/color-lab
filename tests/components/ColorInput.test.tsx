@@ -52,6 +52,13 @@ describe('ColorInput', () => {
       expect(getInput()).toHaveValue(CRIMSON);
     });
 
+    it('can be read-only', () => {
+      setup({ isReadOnly: true });
+
+      expect(getInput()).toHaveAttribute('readonly');
+      expect(getInput()).toBeEnabled();
+    });
+
     it('shows hex in HSL mode', () => {
       setup({ mode: 'hsl' });
 

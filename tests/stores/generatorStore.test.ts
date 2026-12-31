@@ -15,6 +15,15 @@ function setupDraft() {
   return { draftId, ids, original: store.getState().colors[1], store };
 }
 
+function setupLocked() {
+  const { ids, store } = setupThree();
+
+  store.getState().setColorOverride(ids[1], { minLightness: 0.1 });
+  store.getState().updateColor(ids[1], { isLocked: true });
+
+  return { id: ids[1], ids, store };
+}
+
 function setupThree() {
   const store = createGeneratorStore();
 
@@ -220,6 +229,71 @@ describe('stores/generatorStore', () => {
 
       expect(store.getState().drafts).toEqual({});
       expect(store.getState().activeColorId).toBe(ids[2]);
+    });
+  });
+
+  describe('locked color', () => {
+    const value = 'oklch(50% 0.1 20)' as never;
+
+    it('ignores edits and removal', () => {
+      const { id, store } = setupLocked();
+      const before = store.getState();
+
+      before.updateColor(id, { value });
+      before.updateColor(id, { overrides: undefined });
+      before.setColorOverride(id, { minLightness: 0.2 });
+      before.clearColorOverrides(id);
+
+      expect(before.removeColor(id)).toBeNull();
+      expect(store.getState()).toBe(before);
+    });
+
+    it('can be renamed, grouped, reordered and unlocked', () => {
+      const { id, ids, store } = setupLocked();
+
+      store.getState().updateColor(id, { name: 'Accent' });
+      store.getState().updateColor(id, { group: 'brand' });
+      store.getState().reorderColors([id, ids[0], ids[2]]);
+
+      expect(store.getState().colors[0]).toMatchObject({
+        group: 'brand',
+        id,
+        isLocked: true,
+        name: 'Accent',
+      });
+
+      store.getState().updateColor(id, { isLocked: undefined });
+      store.getState().updateColor(id, { value });
+
+      expect(store.getState().colors[0].value).toBe(value);
+    });
+
+    it('leaves the other colors editable', () => {
+      const { ids, store } = setupLocked();
+
+      store.getState().updateColor(ids[0], { value });
+      store.getState().removeColor(ids[2]);
+
+      expect(store.getState().colors).toHaveLength(2);
+      expect(store.getState().colors[0].value).toBe(value);
+    });
+
+    it('has a draft that can be edited and added, but not replace it', () => {
+      const { id, store } = setupLocked();
+      const draftId = store.getState().createDraft(id)!;
+
+      store.getState().updateColor(draftId, { value });
+
+      const before = store.getState();
+
+      expect(before.drafts[id].value).toBe(value);
+
+      before.replaceWithDraft(id);
+      expect(store.getState()).toBe(before);
+
+      before.addDraft(id);
+      expect(store.getState().colors[2]).toMatchObject({ id: draftId, value });
+      expect(store.getState().colors[2].isLocked).toBeUndefined();
     });
   });
 

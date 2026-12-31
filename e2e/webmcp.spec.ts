@@ -172,6 +172,39 @@ test('webmcp', async ({ browser }) => {
     await expect(page).toHaveURL(previousUrl);
   });
 
+  await test.step('refuses to edit or remove a locked color', async () => {
+    const lock = page.getByRole('button', { name: 'Lock Accent' });
+    const locked = await callTool(page, 'update_color', {
+      id: await getColorId('Accent'),
+      locked: true,
+    });
+
+    expect(locked.ok).toBe(true);
+    await expect(lock).toHaveAttribute('aria-pressed', 'true');
+
+    await page.reload();
+    await expect.poll(() => getToolNames(page)).toHaveLength(8);
+    await expect(lock).toHaveAttribute('aria-pressed', 'true');
+
+    const url = page.url();
+    const id = await getColorId('Accent');
+
+    for (const result of [
+      await callTool(page, 'update_color', { id, value: 'gray' }),
+      await callTool(page, 'remove_color', { id }),
+    ]) {
+      expect(result.ok).toBe(false);
+      expect(result.error).toContain('is locked');
+    }
+
+    expect(page.url()).toBe(url);
+
+    const unlocked = await callTool(page, 'update_color', { id, locked: false });
+
+    expect(unlocked.ok).toBe(true);
+    await expect(lock).toHaveAttribute('aria-pressed', 'false');
+  });
+
   await test.step('removes a color', async () => {
     const { ok } = await callTool(page, 'remove_color', { id: await getColorId('Accent') });
 

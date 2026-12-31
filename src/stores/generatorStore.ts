@@ -110,6 +110,11 @@ function editColor(
   };
 }
 
+/** Whether the id is a locked palette color. Drafts are never locked. */
+function isColorLocked(state: GeneratorStore, id: string): boolean {
+  return state.colors.some(color => color.id === id && color.isLocked);
+}
+
 function omitDraft(
   drafts: Record<string, ColorDraft>,
   originalId: string,
@@ -206,7 +211,11 @@ export function createGeneratorStore(initialState?: GeneratorInitialState) {
       }),
 
     clearColorOverrides: id =>
-      set(state => editColor(state, id, current => clearColorOverridesFn(current, id))),
+      set(state =>
+        isColorLocked(state, id)
+          ? state
+          : editColor(state, id, current => clearColorOverridesFn(current, id)),
+      ),
 
     createDraft: originalId => {
       let draftId: string | null = null;
@@ -250,6 +259,10 @@ export function createGeneratorStore(initialState?: GeneratorInitialState) {
       let nextActiveId: string | null = null;
 
       set(state => {
+        if (isColorLocked(state, id)) {
+          return state;
+        }
+
         // The neighbor that inherits the active/preview selection is positional,
         // so resolve the slot before the color is gone.
         const index = state.colors.findIndex(color => color.id === id);
@@ -318,7 +331,7 @@ export function createGeneratorStore(initialState?: GeneratorInitialState) {
       set(state => {
         const draft = state.drafts[originalId];
 
-        if (!draft) {
+        if (!draft || isColorLocked(state, originalId)) {
           return state;
         }
 
@@ -404,10 +417,22 @@ export function createGeneratorStore(initialState?: GeneratorInitialState) {
       }),
 
     updateColor: (id, updates) =>
-      set(state => editColor(state, id, current => updateColorFn(current, id, updates))),
+      set(state => {
+        const editsColor = 'value' in updates || 'overrides' in updates;
+
+        if (editsColor && isColorLocked(state, id)) {
+          return state;
+        }
+
+        return editColor(state, id, current => updateColorFn(current, id, updates));
+      }),
 
     setColorOverride: (id, updates) =>
-      set(state => editColor(state, id, current => setColorOverrideFn(current, id, updates))),
+      set(state =>
+        isColorLocked(state, id)
+          ? state
+          : editColor(state, id, current => setColorOverrideFn(current, id, updates)),
+      ),
 
     updateGlobalOptions: updates =>
       set(state =>

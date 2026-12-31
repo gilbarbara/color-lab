@@ -60,8 +60,9 @@ OKLCH lightness in URLs is a percentage (`64` = `64%`), except at 1% and below, 
 | `k`   | lock               | number          | -             |
 | `v`   | variant            | enum            | -             |
 | `g`   | group              | `b`/`n`/`s`/`d` | - (ungrouped) |
+| `l`   | isLocked           | `1`             | - (unlocked)  |
 
-All keys except `s` and `o` are valid in both places they can appear: the query string (global) and a color segment (per-color override). `s`/`o` are query-only — saturation is palette-wide, so `ColorOverrides` has no such key and a `s:` chunk in a color segment is ignored.
+All keys except `s`, `o`, `g` and `l` are valid in both places they can appear: the query string (global) and a color segment (per-color override). `s`/`o` are query-only — saturation is palette-wide, so `ColorOverrides` has no such key and a `s:` chunk in a color segment is ignored. `g`/`l` are color-only.
 
 **`m` (mode)** — `l` = light, `d` = dark, `r` = reversed. `MODE_SHORT` in `../src/utils/url.ts` is the single source of truth for the codes; `SCALE_MODES` in `../src/config/scale.ts` lists the modes.
 
@@ -81,7 +82,7 @@ All keys except `s` and `o` are valid in both places they can appear: the query 
 
 For `h` (hueShift), a scalar means symmetric drift. See `serializeCurveOptionValue` / the curve parser in `../src/utils/url.ts`.
 
-`g` rides in the same chunk but is **not a scale option**: it is organizational metadata (see [Color Groups](#color-groups)), parsed by `parseGroup` and never routed through `OPTION_KEYS` or fed to `scale()`. An unknown code parses as ungrouped.
+`g` rides in the same chunk but is **not a scale option**: it is organizational metadata (see [Color Groups](#color-groups)), parsed by `parseGroup` and never routed through `OPTION_KEYS` or fed to `scale()`. An unknown code parses as ungrouped. `l` works the same way (see [Locked Colors](#locked-colors)); anything but `1` parses as unlocked.
 
 Out-of-range and unparseable options are dropped silently rather than clamped, so a hand-edited URL can never put type-violating state into the store. Color values are more lenient: hue wraps to 0–360 and chroma clamps to the P3 gamut, while lightness outside 0–100% drops the color.
 
@@ -138,6 +139,7 @@ Out-of-range and unparseable options are dropped silently rather than clamped, s
 interface ColorEntry {
   group?: ColorGroup; // 'brand' | 'neutral' | 'semantic' | 'decorative'
   id: string; // UUID, assigned on creation
+  isLocked?: boolean; // undefined when unlocked, never false
   name: string;
   overrides?: Partial<ScaleOptions>;
   value: OklchString; // branded; minted only via toOklch()
@@ -366,6 +368,20 @@ The filter also self-heals in two layers, because a group can vanish from the pa
 
 - `useGroupFilteredColors` intersects the filter with the used groups, so an all-vanished filter collapses back to "show all" instead of rendering an empty view the user can't recover from (the chip is already gone).
 - `useGroupFilterSync` (called in `Generator`, alongside the other sync hooks) then _retires_ the dead group from `appStore` via `pruneGroupFilter`. Without it, re-assigning that group to any color would silently re-apply a filter the user believes they cleared. It lives in `Generator` rather than `GroupToolbar` because the toolbar unmounts in the preview view, which would leave the filter unpruned.
+
+---
+
+## Locked Colors
+
+A locked color (`ColorEntry.isLocked`, `l:1` in the URL) can't have its value or overrides edited, and can't be removed. It can still be renamed, grouped and reordered. Not to be confused with `lock` (`k`), which pins a step of the scale.
+
+The palette-wide options still apply, so they reshape its scale. They can also drop one of its overrides from the URL, as for any color: one that equals the new shared value, a step lock the new step count doesn't have, or lightness bounds that cross the new shared ones.
+
+**The store is the guard**, not the disabled controls: `updateColor`, `setColorOverride`, `clearColorOverrides`, `removeColor` and `replaceWithDraft` return the same state for a locked color, so nothing reaches the URL. `applyPalette` has no guard, because it also builds new palettes: the agent tools check the lock themselves.
+
+Agents can lock and unlock like the user can, but must unlock a color they have read as locked before editing it. A draft of a locked color can be edited and added, but can't replace its original, and it is never locked itself.
+
+Locking is a palette edit, so Back undoes it.
 
 ---
 

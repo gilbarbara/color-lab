@@ -193,6 +193,10 @@ function parseColorSegment(
       color.group = group;
     }
 
+    if (parseIsLocked(optionsString)) {
+      color.isLocked = true;
+    }
+
     // Empty stays undefined, never `{}` — `setColorOverride` normalizes the same way, and the UI
     // reads `overrides` as a boolean ("this color is customized"), so a truthy empty object shows
     // the ColorActions badge and enables its Reset for a color with nothing overridden. Chunks that
@@ -283,6 +287,14 @@ function parseGroup(optString: string): ColorGroup | undefined {
   }
 
   return undefined;
+}
+
+/**
+ * Whether an options chunk marks its color as locked (`l:1`). Metadata like the group, unrelated
+ * to `k`, which locks a step of the scale.
+ */
+function parseIsLocked(optString: string): boolean {
+  return optString.split(',').includes('l:1');
 }
 
 function parseLock(value?: string): number | undefined {
@@ -895,10 +907,11 @@ export function serializePaletteToUrl(state: GeneratorState): string {
     let part = `${encodedName}-${colorValueToUrl(color.value)}`;
 
     // serializeOptions is group-unaware (iterates OPTION_KEYS only); append the
-    // group metadata to the same chunk here so it rides in the color segment.
+    // group and locked metadata to the same chunk here so they ride in the color segment.
     const options = serializeOptions(color.overrides, state.globalOptions);
     const group = color.group ? `g:${COLOR_GROUPS[color.group].code}` : '';
-    const optionsChunk = [options, group].filter(Boolean).join(',');
+    const locked = color.isLocked ? 'l:1' : '';
+    const optionsChunk = [options, group, locked].filter(Boolean).join(',');
 
     if (optionsChunk) {
       part += `-${optionsChunk}`;

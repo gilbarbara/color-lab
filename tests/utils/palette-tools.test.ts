@@ -3,6 +3,7 @@ import { convertCSS } from 'colorizr';
 import { DEFAULT_PALETTE_NAME, MAX_COLORS } from '~/config/globals';
 import { DESIGN_SYSTEM_PRESETS } from '~/config/presets';
 import { BLUE, createColorEntry, CRIMSON, GRAY, PALETTE } from '~/test-fixtures';
+import { toOklch } from '~/utils/color';
 import { colorFormats, formatTypes, getAvailableColorFormats } from '~/utils/export';
 import { getDefaultGlobalOptions } from '~/utils/generator';
 import {
@@ -19,7 +20,7 @@ import {
 } from '~/utils/palette-tools';
 import { parsePaletteFromUrl, serializePaletteToUrl } from '~/utils/url';
 
-import type { ColorOverrides, GlobalScaleOptions } from '~/types';
+import type { ColorOverrides, GlobalScaleOptions, OklchString } from '~/types';
 
 function setup(
   options: Partial<GlobalScaleOptions> = {},
@@ -34,6 +35,14 @@ function setup(
     globalOptions: { ...getDefaultGlobalOptions(CRIMSON), ...options },
     name: 'Test',
   };
+}
+
+function setupLocked() {
+  const state = setup({}, { hueShift: { high: 10, low: -5 } });
+
+  state.colors[0].isLocked = true;
+
+  return { id: state.colors[0].id, other: state.colors[1].id, state };
 }
 
 describe('utils/palette-tools', () => {
@@ -414,6 +423,102 @@ describe('utils/palette-tools', () => {
       const { id } = state.colors[0];
 
       expect(() => buildUpdatePalette(state, { colors: [{ id }, { id }] })).toThrow('repeated');
+    });
+  });
+
+  describe('locked colors', () => {
+    it('locks, unlocks, and reports it', () => {
+      const state = setup();
+      const { id } = state.colors[0];
+      const locked = buildUpdateColor(state, { id, locked: true });
+
+      expect(locked.colors[0].isLocked).toBe(true);
+      expect(describePalette(locked, false).colors.map(color => color.locked)).toEqual([
+        true,
+        false,
+      ]);
+      expect(
+        buildUpdateColor({ ...locked, drafts: {} }, { id, locked: false }).colors[0],
+      ).not.toHaveProperty('isLocked');
+      expect(buildAddColor(state, { locked: true, value: 'gray' }).state.colors[2].isLocked).toBe(
+        true,
+      );
+    });
+
+    it.each([
+      { value: 'gray' },
+      { locked: true, value: 'gray' },
+      { overrides: { hueShift: 5 } },
+      { overrides: { lightnessCurve: 2 } },
+      { overrides: { hueShift: null } },
+      { overrides: null },
+    ])('refuses %j', fields => {
+      const { id, other, state } = setupLocked();
+
+      expect(() => buildUpdateColor(state, { id, ...fields })).toThrow('"Primary" is locked');
+      expect(() =>
+        buildUpdatePalette(state, { colors: [{ id, ...fields }, { id: other }] }),
+      ).toThrow('"Primary" is locked');
+    });
+
+    it('unlocks and edits in one call', () => {
+      const { id, state } = setupLocked();
+      const [color] = buildUpdateColor(state, { id, locked: false, value: 'gray' }).colors;
+
+      expect(color.value).toBe(GRAY);
+      expect(color.isLocked).toBeUndefined();
+    });
+
+    it('accepts what it already has, and keeps the lock through other edits', () => {
+      const { id, state } = setupLocked();
+      const { overrides, value } = describePalette(state, false).colors[0];
+      const [color] = buildUpdateColor(state, {
+        group: 'neutral',
+        id,
+        name: 'Accent',
+        overrides,
+        value,
+      }).colors;
+
+      expect(color).toMatchObject({ group: 'neutral', isLocked: true, name: 'Accent' });
+      expect(buildUpdateOptions(state, { steps: 5 }).colors[0].isLocked).toBe(true);
+    });
+
+    it('accepts other edits when an override is undefined', () => {
+      const { id, state } = setupLocked();
+
+      state.colors[0].overrides = { lock: undefined };
+
+      expect(buildUpdateColor(state, { group: 'neutral', id }).colors[0].group).toBe('neutral');
+    });
+
+    it('accepts its own value when parsing it again moves the last digit', () => {
+      const { id, state } = setupLocked();
+      const value = 'oklch(37.76% 0.152 34.28)' as OklchString;
+
+      state.colors[0].value = value;
+
+      expect(toOklch(value)).not.toBe(value);
+      expect(buildUpdateColor(state, { id, value }).colors[0].isLocked).toBe(true);
+    });
+
+    it('refuses a full list that leaves it out', () => {
+      const { id, other, state } = setupLocked();
+
+      expect(() => buildUpdatePalette(state, { colors: [{ id: other }] })).toThrow(
+        '"Primary" is locked',
+      );
+      expect(
+        buildUpdatePalette(state, { colors: [{ id: other }, { id }] }).colors[1].isLocked,
+      ).toBe(true);
+    });
+
+    it('rejects a value that is not a boolean', () => {
+      const { id, state } = setupLocked();
+
+      expect(() => buildUpdateColor(state, { id, locked: null })).toThrow(
+        'locked must be true or false.',
+      );
     });
   });
 

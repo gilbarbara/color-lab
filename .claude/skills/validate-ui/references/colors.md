@@ -1,6 +1,6 @@
 # Validate: colors
 
-The sidebar loop — the palette's base colors. Add, select, rename, edit, reorder, remove. Plus history, which is undo/redo for free because the palette is the URL.
+The sidebar loop — the palette's base colors. Add, select, rename, edit, reorder, remove, lock. Plus history, which is undo/redo for free because the palette is the URL.
 
 **Seed:** single — `/p/Primary-73.0_0.23001_321`
 
@@ -9,14 +9,14 @@ Max 10 colors. New colors are named `Primary`, `Secondary`, `Tertiary`, `Accent`
 ## Selectors
 
 - Cards: testid `ColorItem`, one per color. Active card has `aria-current="true"`.
-- `Add Color` · `Reorder colors` · `Select <Name>` · `Remove <Name> color` · `Adjust <Name>`
+- `Add Color` · `Reorder colors` · `Select <Name>` · `Remove <Name> color` · `Lock <Name>` · `Adjust <Name>`
 - Channel sliders: `input[type=range][aria-label="Lightness"]` / `"Chroma"` / `"Hue"`, or by `@ref`. They show up as `slider` in a `snapshot`, but they are 1px and **`find role slider --name "Hue"` does not resolve them** — see the slider trap in SKILL.md before touching one.
 - Name inputs: `input[name="color-name-0"]`, `-1`, `-2`, …
 - Reorder panel: testid `ReorderColors`
 
 **Only the active color shows its *editing* actions.** The sliders, `Adjust <Name>`, `Color group`, and `Random color` live in a Collapse gated on `isActive`. Clicking an inactive card activates it. So: `Select <Name>` → confirm `aria-current="true"` (on the `ColorItem` wrapper, **not** on the `Select` button) → *then* those controls exist.
 
-The **Remove button is not gated** — it renders for every color at all times and is merely `disabled` on the inactive ones. Seeing it in a snapshot does not mean the color is active.
+The **Lock and Remove buttons are not gated** — they render for every color at all times and are merely `disabled` on the inactive ones. Seeing them in a snapshot does not mean the color is active.
 
 ## Opening state
 
@@ -79,6 +79,27 @@ Reordering re-bases the palette: `colors[0]` is the seed that defines the palett
 
 Reorder also supports **keyboard**: focus a row's grip and use ArrowUp/ArrowDown/Home/End. Nothing about the drag path is special to assert — but if drag is flaky in your session, keyboard is the reliable route.
 
+## Lock
+
+Locking blocks edits to a color's value and adjustments, and its removal. Name, group and order stay editable.
+
+Not the step lock: that one is `k:` in the URL, and its trigger is named `Lock Color Lock`. Use the exact name `Lock <Name>`.
+
+| Step | Drive | Expect |
+|---|---|---|
+| lock | `Select <Name>` → button `Lock <Name>` | `aria-pressed="true"` (the name doesn't change) · its segment gains `l:1` |
+| undo | Back, then Forward | `l:1` goes, then returns |
+| blocked | snapshot the card | `disabled`: the three channel sliders and their inputs, `Adjust`, `Random color`, `Remove` · `Color value for <Name>` is read-only, and `fill` on it errors |
+| picker | click `Color picker for <Name>` | prints `✓ Done` but nothing opens: assert `aria-expanded="false"` |
+| still editable | rename, `Color group`, `Reorder colors` | the segment changes or moves, and keeps `l:1` |
+| palette options | change Steps | its scale follows · `l:1` stays |
+| draft | `Create draft of <Name>` → edit the draft | `Replace <Name> with its draft` stays `disabled` · `Add` works, and the copy has no `l:1` |
+| reload | reload | still `aria-pressed="true"` |
+| unlock | button `Lock <Name>` | `aria-pressed="false"` · `l:1` is gone |
+| agent | lock it again → `webmcp invoke get_palette`, then `update_color` with a new `value`, and `remove_color` | both `ok: false`, error says `is locked` · after `update_color` with `locked: false`, both work |
+
+Draft cards have no Lock button.
+
 ## Drafts
 
 A draft is a temporary copy of a color, shown directly under it. It is not part of the palette, so the URL must not move until it is replaced or added.
@@ -116,4 +137,5 @@ Sliders are exempt from this: a drag is paused (`data-interacting`) and flushes 
 - The **color text input** (`Color value for <name>`) — every e2e edit goes through sliders, so typing a hex or oklch string directly is untested.
 - **`Random color`** — never clicked.
 - **`New Palette`** in the header — never clicked.
+- The **draft of a locked color** (`Replace` stays disabled) — only unit tests cover it.
 - Renaming a color via `color-name-N` is only exercised inside the auth flow, not here.

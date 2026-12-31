@@ -61,6 +61,7 @@ type OptionUpdates = Partial<Record<WebMcpOptionKey, unknown>>;
 
 interface ColorFields {
   group?: ColorGroup | null;
+  locked?: boolean;
   name?: string;
   overrides?: OptionUpdates | null;
   value?: OklchString;
@@ -109,6 +110,20 @@ function assertLightnessBounds(state: GeneratorState, drafts: Record<string, Col
         `minLightness must be below maxLightness, but "${entry.name}" would get ${minLightness} and ${maxLightness}. A color's overrides win over the shared options.`,
       );
     }
+  }
+}
+
+/** Resending what a locked color already has is fine, so agents can send back what they read. */
+function assertLockAllows(previous: ColorEntry, next: ColorEntry): void {
+  if (!previous.isLocked || !next.isLocked) {
+    return;
+  }
+
+  // Parsing a stored value again can move its last digit, so a resent one may not match exactly.
+  const isSameValue = next.value === previous.value || next.value === toOklch(previous.value);
+
+  if (!isSameValue || !isSameOverrides(previous.overrides, next.overrides)) {
+    throw new PaletteInputError(getLockedMessage(previous));
   }
 }
 
@@ -175,6 +190,7 @@ function describeColor(color: ColorEntry) {
     group: color.group ?? null,
     hex: convertCSS(color.value, 'hex'),
     id: color.id,
+    locked: !!color.isLocked,
     name: color.name,
     overrides: color.overrides ?? {},
     value: color.value,
@@ -201,13 +217,26 @@ function describeSteps(color: ColorEntry, globalOptions: GlobalScaleOptions) {
   );
 }
 
+function getLockedMessage(color: ColorEntry): string {
+  return `"${color.name}" is locked. Send locked: false with update_color to unlock it first.`;
+}
+
 function isFiniteNumber(value: unknown): value is number {
   return typeof value === 'number' && Number.isFinite(value);
 }
 
+/** An undefined override counts as absent: the store can hold one, but a merged entry never does. */
+function isSameOverrides(a: ColorOverrides = {}, b: ColorOverrides = {}): boolean {
+  return [...new Set([...objectKeys(a), ...objectKeys(b)])].every(key =>
+    a[key] === undefined || b[key] === undefined
+      ? a[key] === b[key]
+      : isSameOptionValue(key, a[key], b[key]),
+  );
+}
+
 /** Apply color fields the way every tool reads them: omitted stays, null clears. */
 function mergeColorFields(color: ColorEntry, fields: ColorFields): ColorEntry {
-  const { group, name, overrides, value } = fields;
+  const { group, locked, name, overrides, value } = fields;
   const next: ColorEntry = {
     id: color.id,
     name: name ?? color.name,
@@ -217,6 +246,10 @@ function mergeColorFields(color: ColorEntry, fields: ColorFields): ColorEntry {
 
   if (nextGroup) {
     next.group = nextGroup;
+  }
+
+  if (locked ?? color.isLocked) {
+    next.isLocked = true;
   }
 
   if (overrides !== null) {
@@ -251,6 +284,14 @@ function parseColorFields(input: Input, label: string): ColorFields {
       input.group === null
         ? null
         : assertChoice(input.group, objectKeys(COLOR_GROUPS), `${label}group`);
+  }
+
+  if (input.locked !== undefined) {
+    if (typeof input.locked !== 'boolean') {
+      throw new PaletteInputError(`${label}locked must be true or false.`);
+    }
+
+    fields.locked = input.locked;
   }
 
   if (input.overrides !== undefined) {
@@ -413,6 +454,12 @@ function withGlobalOptions(state: GeneratorState, updates: OptionUpdates): Gener
   return updateGlobalOptions(state, next as Partial<GlobalScaleOptions>);
 }
 
+export function assertRemovable(color: ColorEntry): void {
+  if (color.isLocked) {
+    throw new PaletteInputError(getLockedMessage(color));
+  }
+}
+
 export function buildAddColor(
   state: PaletteToolState,
   rawInput: unknown,
@@ -492,7 +539,17 @@ export function buildUpdateColor(state: PaletteToolState, rawInput: unknown): Ge
   const fields = parseColorFields(input, '');
   const { colors, globalOptions, name } = state;
   const next = {
-    colors: colors.map(color => (color.id === id ? mergeColorFields(color, fields) : color)),
+    colors: colors.map(color => {
+      if (color.id !== id) {
+        return color;
+      }
+
+      const merged = mergeColorFields(color, fields);
+
+      assertLockAllows(color, merged);
+
+      return merged;
+    }),
     globalOptions,
     name,
   };
@@ -573,6 +630,10 @@ export function buildUpdatePalette(state: PaletteToolState, rawInput: unknown): 
         fields,
       );
 
+      if (existing) {
+        assertLockAllows(existing, entry);
+      }
+
       if (requested.colors.has(entry.id)) {
         throw new PaletteInputError(`${label}id is repeated.`);
       }
@@ -581,6 +642,12 @@ export function buildUpdatePalette(state: PaletteToolState, rawInput: unknown): 
 
       return entry;
     });
+
+    for (const color of state.colors) {
+      if (!requested.colors.has(color.id)) {
+        assertRemovable(color);
+      }
+    }
 
     // Named last, once every name in the list is known.
     for (const [index, color] of colors.entries()) {
@@ -636,11 +703,12 @@ export function describePalette(state: GeneratorState, withSteps: boolean) {
 }
 
 /** Identity of a color's content, to tell whether it changed since an agent last read it. */
-export function getColorSignature({ group, name, overrides, value }: ColorEntry): string {
+export function getColorSignature({ group, isLocked, name, overrides, value }: ColorEntry): string {
   return JSON.stringify([
     name,
     value,
     group,
+    !!isLocked,
     Object.entries(overrides ?? {}).sort(([a], [b]) => a.localeCompare(b)),
   ]);
 }
