@@ -567,7 +567,9 @@ function scalarOptionEntry(
       return variant ? { variant } : {};
     }
     case 'lock': {
-      return { lock: parseLock(value) };
+      const lock = parseLock(value);
+
+      return lock === undefined ? {} : { lock };
     }
     default: {
       const numberValue = parseScalarOptionValue(key, value);
