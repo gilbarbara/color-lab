@@ -775,6 +775,12 @@ describe('utils/url', () => {
     });
   });
 
+  it('ignores a step lock that is not a number', () => {
+    const [color] = parsePaletteFromUrl('/p/Primary-FF0044-k:abc')!.state.colors;
+
+    expect(color.overrides).toBeUndefined();
+  });
+
   describe('decoratePaletteUrl', () => {
     describe('id', () => {
       it('adds ID to URL without query params', () => {
