@@ -42,7 +42,9 @@ export default function ColorActions(props: ColorActionsProps) {
     'setColorOverride',
   );
   const { toggleBottomBar } = useApp('toggleBottomBar');
-  const [showAdjustments, { toggle }] = useToggle(false);
+  const [isExpanded, { toggle }] = useToggle(false);
+  const { isLocked } = colorEntry;
+  const showAdjustments = isExpanded && !isLocked;
 
   const handleClickOptions = () => {
     toggle();
@@ -70,6 +72,7 @@ export default function ColorActions(props: ColorActionsProps) {
             <Button
               aria-expanded={showAdjustments}
               aria-label={`Adjust ${colorEntry.name}`}
+              isDisabled={isLocked}
               isIconOnly
               onPress={handleClickOptions}
               size="sm"
@@ -92,6 +95,7 @@ export default function ColorActions(props: ColorActionsProps) {
           <Tooltip content="Random color" placement="bottom">
             <Button
               aria-label={`Random color for ${colorEntry.name}`}
+              isDisabled={isLocked}
               isIconOnly
               onPress={onClickRandom}
               size="sm"

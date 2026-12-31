@@ -61,7 +61,7 @@ exports[`ColorItem > Render > renders correctly in HSL mode 1`] = `
                       data-filled="true"
                       data-filled-within="true"
                       data-slot="input"
-                      id="react-aria-_r_13_"
+                      id="react-aria-_r_14_"
                       name="color-name-0"
                       tabindex="0"
                       title=""
@@ -72,6 +72,27 @@ exports[`ColorItem > Render > renders correctly in HSL mode 1`] = `
                 </div>
               </div>
             </div>
+            <button
+              aria-label="Lock Primary"
+              aria-pressed="false"
+              class="z-0 group relative inline-flex items-center justify-center box-border appearance-none select-none whitespace-nowrap font-normal subpixel-antialiased overflow-hidden tap-highlight-transparent transform-gpu data-[pressed=true]:scale-[0.97] cursor-pointer outline-solid outline-transparent data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-focus data-[focus-visible=true]:outline-offset-2 !gap-0 transition-transform-colors-opacity motion-reduce:transition-none bg-transparent text-default-foreground data-[hover=true]:bg-default/40 h-6 text-tiny gap-1 rounded-small px-0 min-w-6 w-6"
+              data-react-aria-pressable="true"
+              tabindex="0"
+              type="button"
+            >
+              <svg
+                class="text-base"
+                fill="currentColor"
+                height="1em"
+                viewBox="0 0 256 256"
+                width="1em"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M208,80H96V56a32,32,0,0,1,32-32c15.37,0,29.2,11,32.16,25.59a8,8,0,0,0,15.68-3.18C171.32,24.15,151.2,8,128,8A48.05,48.05,0,0,0,80,56V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80Zm0,128H48V96H208V208Zm-68-56a12,12,0,1,1-12-12A12,12,0,0,1,140,152Z"
+                />
+              </svg>
+            </button>
             <button
               aria-label="Remove Primary color"
               class="z-0 group relative inline-flex items-center justify-center box-border appearance-none select-none whitespace-nowrap font-normal subpixel-antialiased overflow-hidden tap-highlight-transparent transform-gpu data-[pressed=true]:scale-[0.97] cursor-pointer outline-solid outline-transparent data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-focus data-[focus-visible=true]:outline-offset-2 !gap-0 transition-transform-colors-opacity motion-reduce:transition-none bg-transparent text-default-foreground data-[hover=true]:bg-default/40 h-6 text-tiny gap-1 rounded-small px-0 min-w-6 w-6"
@@ -121,7 +142,7 @@ exports[`ColorItem > Render > renders correctly in HSL mode 1`] = `
                     data-has-end-content="true"
                     data-slot="input"
                     data-type="text"
-                    id="react-aria-_r_19_"
+                    id="react-aria-_r_1b_"
                     tabindex="0"
                     title=""
                     type="text"
@@ -413,7 +434,7 @@ exports[`ColorItem > Render > renders correctly in HSL mode 1`] = `
                     class="group relative inline-flex items-center justify-center box-border appearance-none select-none whitespace-nowrap font-normal overflow-hidden tap-highlight-transparent transform-gpu data-[pressed=true]:scale-[0.97] cursor-pointer outline-solid outline-transparent data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-focus data-[focus-visible=true]:outline-offset-2 !gap-0 transition-transform-colors-opacity motion-reduce:transition-none bg-transparent text-default-foreground data-[hover=true]:bg-default/40 h-8 text-small gap-2 rounded-medium px-0 min-w-8 w-8 z-10 aria-expanded:scale-[0.97] aria-expanded:opacity-70 subpixel-antialiased max-xs:button-menu-square"
                     data-react-aria-pressable="true"
                     data-slot="trigger"
-                    id="react-aria-_r_1l_"
+                    id="react-aria-_r_1n_"
                     tabindex="0"
                     type="button"
                   >
@@ -447,7 +468,7 @@ exports[`ColorItem > Render > renders correctly in HSL mode 1`] = `
                   class="group relative inline-flex items-center justify-center box-border appearance-none select-none whitespace-nowrap font-normal overflow-hidden tap-highlight-transparent transform-gpu data-[pressed=true]:scale-[0.97] cursor-pointer outline-solid outline-transparent data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-focus data-[focus-visible=true]:outline-offset-2 [&>svg]:max-w-[theme(spacing.8)] transition-transform-colors-opacity motion-reduce:transition-none bg-default/40 text-default-700 data-[hover=true]:opacity-hover px-2 min-w-16 h-8 text-small gap-2 rounded-medium z-10 aria-expanded:scale-[0.97] aria-expanded:opacity-70 subpixel-antialiased"
                   data-react-aria-pressable="true"
                   data-slot="trigger"
-                  id="react-aria-_r_1q_"
+                  id="react-aria-_r_1s_"
                   style="user-select: none;"
                   tabindex="0"
                   type="button"
@@ -554,6 +575,27 @@ exports[`ColorItem > Render > renders correctly in OKLCH mode 1`] = `
               </div>
             </div>
             <button
+              aria-label="Lock Primary"
+              aria-pressed="false"
+              class="z-0 group relative inline-flex items-center justify-center box-border appearance-none select-none whitespace-nowrap font-normal subpixel-antialiased overflow-hidden tap-highlight-transparent transform-gpu data-[pressed=true]:scale-[0.97] cursor-pointer outline-solid outline-transparent data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-focus data-[focus-visible=true]:outline-offset-2 !gap-0 transition-transform-colors-opacity motion-reduce:transition-none bg-transparent text-default-foreground data-[hover=true]:bg-default/40 h-6 text-tiny gap-1 rounded-small px-0 min-w-6 w-6"
+              data-react-aria-pressable="true"
+              tabindex="0"
+              type="button"
+            >
+              <svg
+                class="text-base"
+                fill="currentColor"
+                height="1em"
+                viewBox="0 0 256 256"
+                width="1em"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M208,80H96V56a32,32,0,0,1,32-32c15.37,0,29.2,11,32.16,25.59a8,8,0,0,0,15.68-3.18C171.32,24.15,151.2,8,128,8A48.05,48.05,0,0,0,80,56V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80Zm0,128H48V96H208V208Zm-68-56a12,12,0,1,1-12-12A12,12,0,0,1,140,152Z"
+                />
+              </svg>
+            </button>
+            <button
               aria-label="Remove Primary color"
               class="z-0 group relative inline-flex items-center justify-center box-border appearance-none select-none whitespace-nowrap font-normal subpixel-antialiased overflow-hidden tap-highlight-transparent transform-gpu data-[pressed=true]:scale-[0.97] cursor-pointer outline-solid outline-transparent data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-focus data-[focus-visible=true]:outline-offset-2 !gap-0 transition-transform-colors-opacity motion-reduce:transition-none bg-transparent text-default-foreground data-[hover=true]:bg-default/40 h-6 text-tiny gap-1 rounded-small px-0 min-w-6 w-6"
               data-react-aria-pressable="true"
@@ -602,7 +644,7 @@ exports[`ColorItem > Render > renders correctly in OKLCH mode 1`] = `
                     data-has-end-content="true"
                     data-slot="input"
                     data-type="text"
-                    id="react-aria-_r_9_"
+                    id="react-aria-_r_a_"
                     tabindex="0"
                     title=""
                     type="text"
@@ -895,7 +937,7 @@ exports[`ColorItem > Render > renders correctly in OKLCH mode 1`] = `
                     class="group relative inline-flex items-center justify-center box-border appearance-none select-none whitespace-nowrap font-normal overflow-hidden tap-highlight-transparent transform-gpu data-[pressed=true]:scale-[0.97] cursor-pointer outline-solid outline-transparent data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-focus data-[focus-visible=true]:outline-offset-2 !gap-0 transition-transform-colors-opacity motion-reduce:transition-none bg-transparent text-default-foreground data-[hover=true]:bg-default/40 h-8 text-small gap-2 rounded-medium px-0 min-w-8 w-8 z-10 aria-expanded:scale-[0.97] aria-expanded:opacity-70 subpixel-antialiased max-xs:button-menu-square"
                     data-react-aria-pressable="true"
                     data-slot="trigger"
-                    id="react-aria-_r_l_"
+                    id="react-aria-_r_m_"
                     tabindex="0"
                     type="button"
                   >
@@ -929,7 +971,7 @@ exports[`ColorItem > Render > renders correctly in OKLCH mode 1`] = `
                   class="group relative inline-flex items-center justify-center box-border appearance-none select-none whitespace-nowrap font-normal overflow-hidden tap-highlight-transparent transform-gpu data-[pressed=true]:scale-[0.97] cursor-pointer outline-solid outline-transparent data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-focus data-[focus-visible=true]:outline-offset-2 [&>svg]:max-w-[theme(spacing.8)] transition-transform-colors-opacity motion-reduce:transition-none bg-default/40 text-default-700 data-[hover=true]:opacity-hover px-2 min-w-16 h-8 text-small gap-2 rounded-medium z-10 aria-expanded:scale-[0.97] aria-expanded:opacity-70 subpixel-antialiased"
                   data-react-aria-pressable="true"
                   data-slot="trigger"
-                  id="react-aria-_r_q_"
+                  id="react-aria-_r_r_"
                   tabindex="0"
                   type="button"
                 >
@@ -1019,7 +1061,7 @@ exports[`ColorItem > Render > renders correctly in RGB mode 1`] = `
                       data-filled="true"
                       data-filled-within="true"
                       data-slot="input"
-                      id="react-aria-_r_2p_"
+                      id="react-aria-_r_2r_"
                       name="color-name-0"
                       tabindex="0"
                       title=""
@@ -1030,6 +1072,27 @@ exports[`ColorItem > Render > renders correctly in RGB mode 1`] = `
                 </div>
               </div>
             </div>
+            <button
+              aria-label="Lock Primary"
+              aria-pressed="false"
+              class="z-0 group relative inline-flex items-center justify-center box-border appearance-none select-none whitespace-nowrap font-normal subpixel-antialiased overflow-hidden tap-highlight-transparent transform-gpu data-[pressed=true]:scale-[0.97] cursor-pointer outline-solid outline-transparent data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-focus data-[focus-visible=true]:outline-offset-2 !gap-0 transition-transform-colors-opacity motion-reduce:transition-none bg-transparent text-default-foreground data-[hover=true]:bg-default/40 h-6 text-tiny gap-1 rounded-small px-0 min-w-6 w-6"
+              data-react-aria-pressable="true"
+              tabindex="0"
+              type="button"
+            >
+              <svg
+                class="text-base"
+                fill="currentColor"
+                height="1em"
+                viewBox="0 0 256 256"
+                width="1em"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M208,80H96V56a32,32,0,0,1,32-32c15.37,0,29.2,11,32.16,25.59a8,8,0,0,0,15.68-3.18C171.32,24.15,151.2,8,128,8A48.05,48.05,0,0,0,80,56V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80Zm0,128H48V96H208V208Zm-68-56a12,12,0,1,1-12-12A12,12,0,0,1,140,152Z"
+                />
+              </svg>
+            </button>
             <button
               aria-label="Remove Primary color"
               class="z-0 group relative inline-flex items-center justify-center box-border appearance-none select-none whitespace-nowrap font-normal subpixel-antialiased overflow-hidden tap-highlight-transparent transform-gpu data-[pressed=true]:scale-[0.97] cursor-pointer outline-solid outline-transparent data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-focus data-[focus-visible=true]:outline-offset-2 !gap-0 transition-transform-colors-opacity motion-reduce:transition-none bg-transparent text-default-foreground data-[hover=true]:bg-default/40 h-6 text-tiny gap-1 rounded-small px-0 min-w-6 w-6"
@@ -1079,7 +1142,7 @@ exports[`ColorItem > Render > renders correctly in RGB mode 1`] = `
                     data-has-end-content="true"
                     data-slot="input"
                     data-type="text"
-                    id="react-aria-_r_2v_"
+                    id="react-aria-_r_32_"
                     tabindex="0"
                     title=""
                     type="text"
@@ -1366,7 +1429,7 @@ exports[`ColorItem > Render > renders correctly in RGB mode 1`] = `
                     class="group relative inline-flex items-center justify-center box-border appearance-none select-none whitespace-nowrap font-normal overflow-hidden tap-highlight-transparent transform-gpu data-[pressed=true]:scale-[0.97] cursor-pointer outline-solid outline-transparent data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-focus data-[focus-visible=true]:outline-offset-2 !gap-0 transition-transform-colors-opacity motion-reduce:transition-none bg-transparent text-default-foreground data-[hover=true]:bg-default/40 h-8 text-small gap-2 rounded-medium px-0 min-w-8 w-8 z-10 aria-expanded:scale-[0.97] aria-expanded:opacity-70 subpixel-antialiased max-xs:button-menu-square"
                     data-react-aria-pressable="true"
                     data-slot="trigger"
-                    id="react-aria-_r_3b_"
+                    id="react-aria-_r_3e_"
                     tabindex="0"
                     type="button"
                   >
@@ -1400,7 +1463,7 @@ exports[`ColorItem > Render > renders correctly in RGB mode 1`] = `
                   class="group relative inline-flex items-center justify-center box-border appearance-none select-none whitespace-nowrap font-normal overflow-hidden tap-highlight-transparent transform-gpu data-[pressed=true]:scale-[0.97] cursor-pointer outline-solid outline-transparent data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-focus data-[focus-visible=true]:outline-offset-2 [&>svg]:max-w-[theme(spacing.8)] transition-transform-colors-opacity motion-reduce:transition-none bg-default/40 text-default-700 data-[hover=true]:opacity-hover px-2 min-w-16 h-8 text-small gap-2 rounded-medium z-10 aria-expanded:scale-[0.97] aria-expanded:opacity-70 subpixel-antialiased"
                   data-react-aria-pressable="true"
                   data-slot="trigger"
-                  id="react-aria-_r_3g_"
+                  id="react-aria-_r_3j_"
                   style="user-select: none;"
                   tabindex="0"
                   type="button"

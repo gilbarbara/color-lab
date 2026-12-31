@@ -62,7 +62,7 @@ export default function DraftActions(props: DraftActionsProps) {
       <Button
         aria-label={`Replace ${original.name} with its draft`}
         className={className}
-        isDisabled={!hasChanges}
+        isDisabled={!hasChanges || original.isLocked}
         onPress={handleReplace}
         size="menu"
         startContent={<CheckIcon />}

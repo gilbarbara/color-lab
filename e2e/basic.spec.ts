@@ -7,6 +7,7 @@ import {
   dragLightnessOutAndBack,
   dragReorderRow,
   hasColor,
+  hasColorOptions,
   lacksColor,
   removeColor,
   scrollPanelToTop,
@@ -26,6 +27,8 @@ const sessionStack = [
   '/p/Primary-60_0.21_150/Secondary-60_0.139_227',
   '/p/Primary-60_0.21_150/Secondary-60_0.139_227/Tertiary-60_0.266_304',
   '/p/Tertiary-60_0.266_304/Primary-60_0.21_150/Secondary-60_0.139_227',
+  '/p/Tertiary-60_0.266_304/Secondary-60_0.139_227/Primary-60_0.21_150',
+  '/p/Tertiary-60_0.266_304-l:1/Secondary-60_0.139_227/Primary-60_0.21_150',
   '/p/Tertiary-60_0.266_304/Secondary-60_0.139_227/Primary-60_0.21_150',
   '/p/Secondary-60_0.139_227/Primary-60_0.21_150',
   '/p/Primary-60_0.21_150',
@@ -248,6 +251,43 @@ test('basic', async () => {
     await expect(page).toHaveScreenshot(screenshotName('reordered-colors.png'));
   });
 
+  await test.step('locks the Tertiary color, then unlocks it', async () => {
+    // Tertiary is first after the reorder above.
+    const card = page.getByTestId('ColorItem').nth(0);
+    const lock = card.getByRole('button', { name: 'Lock Tertiary' });
+    const remove = card.getByRole('button', { name: 'Remove Tertiary color' });
+
+    await page.getByRole('button', { name: 'Select Tertiary' }).click();
+    await expect(card).toHaveAttribute('aria-current', 'true');
+    await expect(remove).toBeEnabled();
+
+    await lock.click();
+
+    await expect(lock).toHaveAttribute('aria-pressed', 'true');
+    await expect(page).toHaveURL(hasColorOptions('Tertiary', { l: 1 }));
+
+    for (const name of ['Lightness', 'Chroma', 'Hue']) {
+      await expect(card.getByRole('slider', { exact: true, name })).toBeDisabled();
+    }
+
+    await expect(card.getByLabel('Color value for Tertiary')).not.toBeEditable();
+    await expect(card.getByRole('button', { name: 'Adjust Tertiary' })).toBeDisabled();
+    await expect(card.getByRole('button', { name: 'Random color' })).toBeDisabled();
+    await expect(remove).toBeDisabled();
+
+    await page.waitForTimeout(collapseDuration);
+    await scrollPanelToTop(page);
+    await scrollToTop(page);
+
+    await expect(page).toHaveScreenshot(screenshotName('locked-color.png'));
+
+    await lock.click();
+
+    await expect(lock).toHaveAttribute('aria-pressed', 'false');
+    await expect(page).toHaveURL(url => !url.pathname.includes('l:1'));
+    await expect(remove).toBeEnabled();
+  });
+
   await test.step('removes the Tertiary color with confirmation', async () => {
     await page.getByRole('button', { name: 'Select Tertiary' }).click();
 
@@ -294,7 +334,7 @@ test('basic', async () => {
       () => (window as unknown as { __historyStack: string[] }).__historyStack,
     );
 
-    expect(stack.length).toBe(11);
+    expect(stack.length).toBe(13);
     expect(JSON.stringify(sessionStack)).toBe(JSON.stringify(stack));
 
     await expect(page).toHaveURL(url => url.pathname + url.search === stack.at(-1));

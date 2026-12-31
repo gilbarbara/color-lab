@@ -6,7 +6,7 @@ import type { SetOptional, Simplify } from './utilities';
  * A temporary copy of a palette color, tweaked next to its original. Name and group are read from
  * the original (see `getDraftEntry`), so they can't go stale.
  */
-export type ColorDraft = Omit<ColorEntry, 'group' | 'name'>;
+export type ColorDraft = Omit<ColorEntry, 'group' | 'isLocked' | 'name'>;
 export type ColorGroup = 'brand' | 'neutral' | 'semantic' | 'decorative';
 export type ColorGroupOption = { code: string; description: string; label: string };
 
@@ -96,6 +96,8 @@ export type ScaleSteps = Record<string, string>;
 export interface ColorEntry {
   group?: ColorGroup;
   id: string;
+  /** Blocks edits to the value and overrides, and removal. Unlocked is undefined, never false. */
+  isLocked?: boolean;
   name: string;
   overrides?: ColorOverrides;
   value: OklchString;

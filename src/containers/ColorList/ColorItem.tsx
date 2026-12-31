@@ -2,7 +2,7 @@ import { memo, type SyntheticEvent, useEffect, useRef } from 'react';
 import { flushSync } from 'react-dom';
 import { useSetState } from '@gilbarbara/hooks';
 import { cn, Popover, PopoverContent, PopoverTrigger, useDisclosure } from '@heroui/react';
-import { TrashIcon } from '@phosphor-icons/react';
+import { LockIcon, LockOpenIcon, TrashIcon } from '@phosphor-icons/react';
 import * as Sentry from '@sentry/nextjs';
 import { ChannelSliders, type ColorMode, ColorPicker } from '@transience/color-picker';
 
@@ -22,6 +22,7 @@ import ColorInput from '~/components/ColorInput';
 import ConfirmTooltip from '~/components/ConfirmTooltip';
 import DraftTag from '~/components/DraftTag';
 import EditableInput from '~/components/EditableInput';
+import Tooltip from '~/components/Tooltip';
 import TooltipClickable from '~/components/TooltipClickable';
 
 import type { ColorEntry } from '~/types';
@@ -70,7 +71,7 @@ function ColorItem(props: ColorItemProps) {
   const [{ mode }, setState] = useSetState<ColorItemState>({
     mode: 'oklch',
   });
-  const { isOpen, onOpenChange } = useDisclosure();
+  const { isOpen, onClose, onOpenChange } = useDisclosure();
   const isAnimatingRef = useRef(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
@@ -83,6 +84,16 @@ function ColorItem(props: ColorItemProps) {
     },
     [decrementCollapseAnimation],
   );
+
+  const isLocked = !!colorEntry.isLocked;
+
+  // An agent or Back can lock the color while its picker is open. Without this, it would reopen
+  // on unlock.
+  useEffect(() => {
+    if (isLocked) {
+      onClose();
+    }
+  }, [isLocked, onClose]);
 
   const handleCollapseStart = () => {
     if (!isAnimatingRef.current) {
@@ -168,6 +179,18 @@ function ColorItem(props: ColorItemProps) {
     handleChangeColor(randomColor);
   };
 
+  const handleClickLock = () => {
+    trackEvent('color:protect', { enabled: !isLocked });
+    updateColor(colorEntry.id, { isLocked: isLocked ? undefined : true });
+  };
+
+  // The trigger still fires while locked. Ignored here, or the picker would open on unlock.
+  const handleOpenChange = () => {
+    if (!isLocked) {
+      onOpenChange();
+    }
+  };
+
   const handleCaptureInactive = (event: SyntheticEvent) => {
     if (isActive) {
       return;
@@ -205,8 +228,8 @@ function ColorItem(props: ColorItemProps) {
             content: 'bg-white dark:bg-black',
             trigger: 'aria-expanded:opacity-100 aria-expanded:scale-[1]',
           }}
-          isOpen={isOpen}
-          onOpenChange={onOpenChange}
+          isOpen={isOpen && !isLocked}
+          onOpenChange={handleOpenChange}
           placement="bottom-start"
           shouldCloseOnInteractOutside={element =>
             !element.closest('[data-color-picker-portal]') && !triggerRef.current?.contains(element)
@@ -216,15 +239,20 @@ function ColorItem(props: ColorItemProps) {
           <PopoverTrigger>
             <ColorBox
               ref={triggerRef}
+              aria-disabled={isLocked || undefined}
               aria-label={`Color picker for ${colorEntry.name}`}
               color={color}
-              onClick={() => {
-                if (isOpen) {
-                  return;
-                }
+              onClick={
+                isLocked
+                  ? undefined
+                  : () => {
+                      if (isOpen) {
+                        return;
+                      }
 
-                trackEvent('color:picker');
-              }}
+                      trackEvent('color:picker');
+                    }
+              }
               size="lg"
             />
           </PopoverTrigger>
@@ -269,9 +297,27 @@ function ColorItem(props: ColorItemProps) {
                   value={colorEntry.name}
                   variant="underlined"
                 />
+                <Tooltip content={isLocked ? 'Unlock color' : 'Lock color'}>
+                  <Button
+                    aria-label={`Lock ${colorEntry.name}`}
+                    aria-pressed={isLocked}
+                    className={isLocked ? 'bg-default-400' : undefined}
+                    isDisabled={!isActive}
+                    isIconOnly
+                    onPress={handleClickLock}
+                    size="xs"
+                    variant={isLocked ? 'solid' : 'light'}
+                  >
+                    {isLocked ? (
+                      <LockIcon className="text-base" />
+                    ) : (
+                      <LockOpenIcon className="text-base" />
+                    )}
+                  </Button>
+                </Tooltip>
                 <ConfirmTooltip
                   confirmMessage="Click again to remove"
-                  isDisabled={isOnlyColor || !isActive}
+                  isDisabled={isOnlyColor || !isActive || isLocked}
                   onConfirm={() => {
                     trackEvent('color:remove');
 
@@ -286,7 +332,7 @@ function ColorItem(props: ColorItemProps) {
                 >
                   <Button
                     aria-label={`Remove ${colorEntry.name} color`}
-                    isDisabled={isOnlyColor || !isActive}
+                    isDisabled={isOnlyColor || !isActive || isLocked}
                     isIconOnly
                     size="xs"
                     variant="light"
@@ -300,6 +346,7 @@ function ColorItem(props: ColorItemProps) {
 
           <ColorInput
             color={color}
+            isReadOnly={isLocked}
             mode={mode}
             name={colorEntry.name}
             onChange={handleInputChange}
@@ -318,11 +365,16 @@ function ColorItem(props: ColorItemProps) {
           <ChannelSliders
             channels={{
               s: {
-                disabled: saturationOverride,
+                disabled: saturationOverride || isLocked,
               },
               c: {
-                disabled: saturationOverride,
+                disabled: saturationOverride || isLocked,
               },
+              l: { disabled: isLocked },
+              h: { disabled: isLocked },
+              r: { disabled: isLocked },
+              g: { disabled: isLocked },
+              b: { disabled: isLocked },
             }}
             color={color}
             labels={{

@@ -8,6 +8,7 @@ import { useAppStore } from '~/stores/appStore';
 import type { GeneratorStoreApi } from '~/stores/generatorStore';
 import { trackEvent } from '~/utils/analytics';
 import {
+  assertRemovable,
   buildAddColor,
   buildCreatePalette,
   buildExport,
@@ -121,9 +122,13 @@ function createHandlers(storeApi: GeneratorStoreApi): Record<WebMcpToolName, Han
     remove_color: edit(input => {
       const id = assertFreshColor((input as { id?: unknown } | null)?.id);
 
-      if (storeApi.getState().colors.length === 1) {
+      const { colors } = storeApi.getState();
+
+      if (colors.length === 1) {
         throw new PaletteInputError("The last color can't be removed.");
       }
+
+      assertRemovable(colors.find(color => color.id === id)!);
 
       storeApi.getState().removeColor(id);
     }),

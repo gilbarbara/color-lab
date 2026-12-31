@@ -138,6 +138,7 @@ Per-color actions from the sidebar card, including per-color overrides of the `o
 | **color:options** | Open per-color overrides | — | `ColorList/ColorActions.tsx` |
 | **color:picker** | Open native picker | — | `ColorList/ColorItem.tsx` |
 | **color:preview** | Preview the color (sidebar card) | — | `Preview/Button.tsx` (`source="color"`) |
+| **color:protect** | Lock or unlock the color (`color:lock` is the step lock) | `{ enabled }` | `ColorList/ColorItem.tsx` |
 | **color:randomize** | Randomize one color | — | `ColorList/ColorItem.tsx` |
 | **color:remove** | Remove color (confirmed) | — | `ColorList/ColorItem.tsx` |
 | **color:rename** | Commit color name | `{ name }` | `ColorList/ColorItem.tsx` |

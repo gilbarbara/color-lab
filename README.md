@@ -47,7 +47,7 @@ Open a palette in a browser with [WebMCP](https://webmachinelearning.github.io/w
 | `create_palette` | Start a new palette from colors, options, or a preset |
 | `update_palette` | Change several parts of the current palette in one step |
 | `add_color` | Add a color |
-| `update_color` | Edit a color's value, name, group, or overrides |
+| `update_color` | Edit a color's value, name, group, or overrides, or lock it |
 | `remove_color` | Remove a color |
 | `update_options` | Edit the options shared by every color |
 | `export_palette` | Get the palette as Tailwind CSS 4 / 3, CSS, SCSS, or SVG |
